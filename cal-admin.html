@@ -13,7 +13,7 @@ h1{font-family:'Cormorant Garamond',Georgia,serif;color:var(--gold);font-size:32
 .card{background:var(--card);border:1px solid rgba(212,168,67,.25);border-radius:10px;padding:18px;margin-bottom:18px}
 h2{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
 input,button,select{font:inherit}
-input{width:100%;padding:11px 12px;border-radius:6px;border:1px solid rgba(168,110,60,.3);background:var(--cream);color:#2b1810}
+input,select{width:100%;padding:11px 12px;border-radius:6px;border:1px solid rgba(168,110,60,.3);background:var(--cream);color:#2b1810}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 button{background:var(--gold);color:#2b1810;border:none;border-radius:6px;padding:11px 16px;font-weight:700;cursor:pointer}
 button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
@@ -34,7 +34,7 @@ button.small{padding:6px 10px;font-size:12px}
 </style></head>
 <body><div class="wrap">
 <h1>Booking Calendar</h1>
-<p class="sub">One calendar for the coffee cart and events. Up to 2 bookings per date. Private page, not linked anywhere on the site.</p>
+<p class="sub">One calendar for the coffee cart and events. Up to <b id="capn">2</b> bookings per date, one per cart, at any time of day. Private page, not linked anywhere on the site.</p>
 
 <div class="card" id="login">
 <h2>Your key</h2>
@@ -43,6 +43,14 @@ button.small{padding:6px 10px;font-size:12px}
 </div>
 
 <div id="app" style="display:none">
+<div class="card">
+<h2>Carts per day</h2>
+<p class="sub" style="margin-bottom:10px">How many events you can take on the same date. Each booking uses one cart and one team. Raise it when another cart is ready.</p>
+<div class="row"><select id="c-cap"><option value="1">1 cart</option><option value="2">2 carts</option><option value="3">3 carts</option><option value="4">4 carts</option><option value="5">5 carts</option></select><button onclick="setCap()">Save</button></div>
+<div class="msg" id="c-msg"></div>
+<p class="sub" style="margin-top:10px">Every new booking is emailed to info@kahoa.shop with a one-tap link to add it to your Google Calendar, then again a week before and the day before.</p>
+</div>
+
 <div class="card">
 <h2>Close a date</h2>
 <p class="sub" style="margin-bottom:10px">Customers can't book a closed date. Use it for travel, personal days or anything else.</p>
@@ -53,7 +61,7 @@ button.small{padding:6px 10px;font-size:12px}
 
 <div class="card">
 <h2>Add a booking made outside the site</h2>
-<p class="sub" style="margin-bottom:10px">For Signature or Flagship events, phone bookings or anything paid by invoice. Each one takes one of the 2 spots that day.</p>
+<p class="sub" style="margin-bottom:10px">For Signature or Flagship events, phone bookings or anything paid by invoice. Each one takes one spot that day.</p>
 <div class="row"><input id="a-date" type="date"><input id="a-name" placeholder="Client or company"></div>
 <input id="a-detail" placeholder="Details (package, time, venue)" style="margin-bottom:10px">
 <button onclick="act('add',{date:v('a-date'),name:v('a-name'),detail:v('a-detail')})">Add booking</button>
@@ -78,6 +86,7 @@ function forget(){try{localStorage.removeItem('kahoa_cal_key');}catch(e){}locati
 function open(d){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';render(d);}
 function list(){call({action:'list'}).then(function(r){render(r.d);});}
 function render(d){
+  if(d.capacity){document.getElementById('capn').textContent=d.capacity;document.getElementById('c-cap').value=String(d.capacity);}
   var days={};(d.bookings||[]).forEach(function(b){(days[b.date]=days[b.date]||{b:[],c:null}).b.push(b);});
   (d.blocks||[]).forEach(function(b){(days[b.date]=days[b.date]||{b:[],c:null}).c=b;});
   var keys=Object.keys(days).sort();
@@ -89,6 +98,7 @@ function render(d){
     x.b.forEach(function(b){h+='<div class="bk"><span>'+(b.status==='held'?'<i>Paying now</i>: ':'')+esc(b.name||'(no name)')+' <small>'+esc(b.source||'')+(b.detail?' · '+esc(b.detail):'')+(b.email?' · '+esc(b.email):'')+'</small></span>'+(b.status==='booked'?'<button class="ghost small" onclick="if(confirm(\'Cancel this booking and free the spot? This does not refund the customer; do that in Square.\'))act(\'cancel\',{id:\''+b.id+'\'})">Cancel</button>':'')+'</div>';});
     return h+'</div>';}).join('');
 }
+function setCap(){var n=Number(v('c-cap'));call({action:'capacity',capacity:n}).then(function(r){var m=document.getElementById('c-msg');m.textContent=r.d.ok?'Saved. Customers can now book '+n+' event'+(n>1?'s':'')+' on the same date.':'Something went wrong: '+(r.d.error||'');m.style.color=r.d.ok?'#6fcf8a':'#e06a6a';list();});}
 function act(action,extra){var body=Object.assign({action:action},extra);var m=action==='block'?'b-msg':action==='add'?'a-msg':null;
   if((action==='block'||action==='add')&&!body.date){if(m){document.getElementById(m).textContent='Pick a date first.';}return;}
   call(body).then(function(r){if(m){document.getElementById(m).textContent=r.d.ok?'Done.':'Something went wrong: '+(r.d.error||'');document.getElementById(m).style.color=r.d.ok?'#6fcf8a':'#e06a6a';}list();});}
