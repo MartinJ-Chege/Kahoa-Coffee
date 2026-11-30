@@ -110,7 +110,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
   <div id=cb-packages style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
     <div class="prod-card cb-pkg" data-pkg="break" onclick="cbSelectPkg('break')" style="cursor:pointer;">
       <div class=prod-name>Coffee Break <span style="color:var(--gold);float:right;">$500</span></div>
-      <div class=prod-detail>1 hour &middot; up to ~30 guests &middot; 1 barista &middot; drip coffee, hot cocoa &amp; Kenyan hot tea with our house syrups (honey cardamom, salted caramel, vanilla, mocha) &middot; cold brew available as an add-on</div>
+      <div class=prod-detail>1 hour &middot; up to ~30 guests &middot; 1 barista &middot; drip coffee, plain hot cocoa &amp; plain Kenyan hot tea with our house syrups (honey cardamom, salted caramel, vanilla, mocha) &middot; cold brew available as an add-on</div>
     </div>
     <div class="prod-card cb-pkg" data-pkg="essentials" onclick="cbSelectPkg('essentials')" style="cursor:pointer;">
       <div class=prod-name>Essentials <span style="color:var(--gold);float:right;">$750</span></div>
@@ -161,7 +161,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
 <label style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;color:#fff;"><input type=checkbox class=cb-drink onchange=cbCalc()  value="Vanilla Bean Kenyan Latte"> <span>Vanilla Bean Kenyan Latte <span style="color:rgba(255,255,255,0.5);font-size:11px;">&mdash; Kenyan espresso, milk &amp; real vanilla bean syrup</span></span></label>
 <label style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;color:#fff;"><input type=checkbox class=cb-drink onchange=cbCalc()  value="Spiced Mocha"> <span>Spiced Mocha <span style="color:rgba(255,255,255,0.5);font-size:11px;">&mdash; espresso, dark chocolate and milk with a pinch of Kifaru spices</span></span></label>
 <label style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;color:#fff;"><input type=checkbox class=cb-drink onchange=cbCalc()  value="Espresso Tonic"> <span>Espresso Tonic <span style="color:rgba(255,255,255,0.5);font-size:11px;">&mdash; Kenyan espresso over tonic water and ice</span></span></label>
-<p style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin:12px 0 0;font-weight:700;">Teas, hot chocolates &amp; caffeine-free</p>
+<p style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin:12px 0 0;font-weight:700;">Specialty teas &amp; hot chocolates</p>
 <label style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;color:#fff;"><input type=checkbox class=cb-drink onchange=cbCalc()  value="Kenyan Masala Chai"> <span>Kenyan Masala Chai <span style="color:rgba(255,255,255,0.5);font-size:11px;">&mdash; Kenyan black tea steeped with ginger, cardamom, clove and cinnamon, with steamed milk</span></span></label>
 <label style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;color:#fff;"><input type=checkbox class=cb-drink onchange=cbCalc()  value="Mombasa Wildflower Black Tea"> <span>Mombasa Wildflower Black Tea <span style="color:rgba(255,255,255,0.5);font-size:11px;">&mdash; Kenyan black tea with wildflower honey &amp; cardamom</span></span></label>
 <label style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;color:#fff;"><input type=checkbox class=cb-drink onchange=cbCalc()  value="Mombasa Honey Cardamom Cocoa"> <span>Mombasa Honey Cardamom Cocoa <span style="color:rgba(255,255,255,0.5);font-size:11px;">&mdash; rich dark cocoa, steamed milk, Texas wildflower honey and green cardamom</span></span></label>
@@ -169,7 +169,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
 <label style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;color:#fff;"><input type=checkbox class=cb-drink onchange=cbCalc()  value="Lavender Vanilla Herbal Steamer"> <span>Lavender Vanilla Herbal Steamer <span style="color:rgba(255,255,255,0.5);font-size:11px;">&mdash; caffeine-free steamed milk with lavender &amp; vanilla</span></span></label>
  </div>
  <p class=sub id=cb-drinks-note style="font-size:11px;margin-bottom:20px;">Pick the ones you would like on your menu. Essentials includes 1, Premium 2 and Full Experience 3; each extra is $50. We will confirm the final menu with you before the event.</p>
- <p class=sub style="font-size:11px;margin:-12px 0 20px;">With Kifaru Spice Nitro on your taps, any coffee drink can be made as a nitro version at no extra cost.</p>
+ <p class=sub style="font-size:11px;margin:-12px 0 20px;">Plain hot tea and plain hot cocoa are free and don&rsquo;t count as signature drinks (tick them in Add-Ons below). With Kifaru Spice Nitro on your taps, any coffee drink can be made as a nitro version at no extra cost.</p>
 
  <p class=sec-label>Add-Ons</p>
   <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:20px;">
@@ -177,7 +177,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
       <span><input type=checkbox id=cb-addon-coldbrew onchange=cbCalc()> Kifaru Spice Cold Brew<small class=cb-ad>Add our Kenyan spiced cold brew on tap to your Coffee Break. It's included in every other package.</small></span><span id=cb-price-coldbrew style="color:var(--gold);">+$75.00</span>
     </label>
     <label style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;color:#fff;">
-      <span><input type=checkbox id=cb-addon-tea checked disabled style="display:none"> Hot Tea &amp; Hot Cocoa<small class=cb-ad>Classic hot tea and hot cocoa for guests who skip coffee. Always included.</small></span><span id=cb-price-tea style="color:var(--gold);">Included</span>
+      <span><input type=checkbox id=cb-addon-tea onchange=cbCalc()> Plain Hot Tea &amp; Hot Cocoa<small class=cb-ad>Plain hot tea and plain hot cocoa for guests who skip coffee. Free with every package: tick it and we bring it. Specialty teas and hot chocolates (like Masala Chai or Salted Caramel Velvet Cocoa) are signature drinks, picked above. The Coffee Break hot bar always has them.</small></span><span id=cb-price-tea style="color:var(--gold);">Free</span>
     </label>
     <label style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;color:#fff;">
       <span><input type=checkbox id=cb-addon-sig onchange=cbCalc()> Custom Signature Drink<small class=cb-ad>A brand-new drink we create just for you, like a couple's wedding latte or a drink named after your company, with its own sign on the menu. The $50 covers creating and testing the recipe and the extra ingredients. Free with Full Experience. (Drinks from our menu above are different: your package includes some, and each extra is $50.)</small></span><span id=cb-price-sig style="color:var(--gold);">+$50.00</span>
@@ -275,7 +275,7 @@ var cbSelectedPkg=null;
 var BA_DRAFT_KEY='kahoa_ba_draft_cart',BA_SIGNED_KEY='kahoa_ba_signed_cart';
 var BA_DEFAULT_MSG='Next step: review and sign your Service Agreement. Your booking details fill in automatically — you only type your name — then you’ll come right back here to pay.';
 var CB_ADDON_IDS={coldbrew:'cb-addon-coldbrew',tea:'cb-addon-tea',sig:'cb-addon-sig',sticker:'cb-addon-sticker',sleeve:'cb-addon-sleeve',print:'cb-addon-print',dj:'cb-addon-dj',latte:'cb-addon-latte',mandazi:'cb-addon-mandazi'};
-var CB_ADDON_NAMES={coldbrew:'Kifaru Spice Cold Brew (Coffee Break add-on)',mandazi:'Mother\'s Love Bites & Kenyan Chai',tea:'Hot Tea & Hot Cocoa',sig:'Custom Signature Drinks',sticker:'Logo Stickers on Cups',sleeve:'Custom Logo Sleeves',print:'Full Custom-Printed Cups',dj:'Event DJ',latte:'Latte Art Printer'};
+var CB_ADDON_NAMES={coldbrew:'Kifaru Spice Cold Brew (Coffee Break add-on)',mandazi:'Mother\'s Love Bites & Kenyan Chai',tea:'Plain Hot Tea & Hot Cocoa (free)',sig:'Custom Signature Drinks',sticker:'Logo Stickers on Cups',sleeve:'Custom Logo Sleeves',print:'Full Custom-Printed Cups',dj:'Event DJ',latte:'Latte Art Printer'};
 function baLoad(k){try{var s=sessionStorage.getItem(k);return s?JSON.parse(s):null;}catch(e){return null;}}
 function baSave(k,v){try{sessionStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
 function baClear(){try{sessionStorage.removeItem(BA_DRAFT_KEY);sessionStorage.removeItem(BA_SIGNED_KEY);}catch(e){}}
@@ -430,7 +430,7 @@ function cbCalc(){
   var djPrice=cbSelectedPkg?DJ_PRICE[cbSelectedPkg]:0;
   var lattePrice=latteIncluded?0:ADDON_LATTE;
 
-  document.getElementById('cb-price-tea').textContent='Included';
+  document.getElementById('cb-price-tea').textContent='Free';
   document.getElementById('cb-price-sticker').textContent='+$'+stickerPrice.toFixed(2);
   document.getElementById('cb-price-sleeve').textContent='+$'+sleevePrice.toFixed(2);
   document.getElementById('cb-price-print').textContent='+$'+printPrice.toFixed(2);
@@ -581,7 +581,7 @@ async function cbSubmit(){
   var chargeNow=(payType==='deposit'?serviceTotal*cbDepPct():serviceTotal*(1-CB_FULLPAY_DISCOUNT))+brandingChargeNow;
 
   var addonList=[];
-  if(teaOn)addonList.push('Hot Tea & Cocoa (included)');
+  if(teaOn)addonList.push('Plain hot tea & hot cocoa (free)');
   if(sigOn)addonList.push(sigIncluded?'Custom Signature Drinks (Included with Full Experience)':'Custom Signature Drinks ($'+sigPrice.toFixed(2)+')');
   if(sleeveOn)addonList.push('Custom Logo Sleeves ($'+sleevePrice.toFixed(2)+', billed in full at booking)');
   if(stickerOn)addonList.push('Logo Stickers ($'+stickerPrice.toFixed(2)+', billed in full at booking)');
