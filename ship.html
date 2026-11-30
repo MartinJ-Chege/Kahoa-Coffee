@@ -82,6 +82,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .photo-pick input{position:absolute;opacity:0;width:1px;height:1px}
 .pp-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mid)}
 #app .pp-in svg{width:30px;height:30px}.pp-in small{color:var(--muted);font-size:12.5px}
+.ppbtns{display:flex;gap:8px;margin-top:8px}.ppbtns .btn{flex:1;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;padding:12px 8px;cursor:pointer}#app .ppbtns svg{width:18px;height:18px}.ppbtns input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.pphint{font-size:12.5px;color:var(--muted);margin:6px 2px 4px;line-height:1.45}
 .photo-pick.has{border:0}.photo-pick.has .pp-in{inset:auto 10px 10px auto;flex-direction:row;background:rgba(28,14,6,.78);color:#fff;padding:7px 12px;border-radius:20px;gap:6px;font-size:13px}
 #app .photo-pick.has .pp-in svg{width:16px;height:16px}.photo-pick.busy{opacity:.55}
 .paybar{margin:4px 0 10px;padding:10px 12px;background:var(--soft);border-radius:12px}.paybar .due{font-size:14px}.paybar .due small{display:block;color:var(--muted);font-size:12.5px}.paybar .obtns{margin-top:10px}.paybar .btn{text-decoration:none;font-size:14px;padding:11px 10px}.paybar .btn.ghost{background:#fff}
@@ -285,7 +286,7 @@ function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{
 function $(i){return document.getElementById(i)}
 function auth(){return{person_id:ME.id,token:ME.token}}
 function call(a,b){return fetch(API+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.json()}).then(function(d){
-  if(d&&d.forget&&b&&b.token){saveMe(null);setTimeout(function(){show('who')},10)}return d}).catch(function(){return{ok:false,error:"Couldn't connect. Check your signal and try again."}})}
+  if(d&&d.forget&&b&&b.token){saveMe(null);setTimeout(function(){show('who')},10)}return d}).catch(function(){return{ok:false,net:true,error:"Couldn't connect. Check your signal and try again."}})}
 function A(op,x){return call('admin',Object.assign(auth(),{op:op},x||{}))}
 function t(ms){return new Date(ms).toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'})}
 function dt(ms){return new Date(ms).toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
@@ -297,7 +298,8 @@ function localInput(ms){var d=new Date(ms);d.setMinutes(d.getMinutes()-d.getTime
 function initial(n){return E(String(n||'?').trim().charAt(0).toUpperCase())}
 function av(p,cls){cls='av'+(cls?' '+cls:'');return p&&p.pv?'<span class="'+cls+'"><img src="'+API+'avatar/'+p.id+'?v='+p.pv+'" alt=""></span>':'<span class="'+cls+'">'+initial(p&&p.name)+'</span>'}
 function pv(id){var p=PEOPLE.filter(function(x){return x.id===id})[0];return p?p.pv:0}
-function shrink(file,max,square,q){return new Promise(function(res,rej){var img=new Image();img.onload=function(){var w=img.naturalWidth,h=img.naturalHeight,sx=0,sy=0,sw=w,sh=h;
+function shrink(file,max,square,q){if(window.createImageBitmap&&!square){return createImageBitmap(file,{imageOrientation:'from-image'}).then(function(bm){var w=bm.width,h=bm.height,s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);if(bm.close)bm.close();return c.toDataURL('image/jpeg',q||0.75)}).catch(function(){return shrinkImg(file,max,square,q)})}return shrinkImg(file,max,square,q)}
+function shrinkImg(file,max,square,q){return new Promise(function(res,rej){var img=new Image();img.onload=function(){var w=img.naturalWidth,h=img.naturalHeight,sx=0,sy=0,sw=w,sh=h;
   if(square){var m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;sw=sh=m}var s=Math.min(1,max/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.round(sw*s);c.height=Math.round(sh*s);
   c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',q||0.75))};img.onerror=function(){rej(new Error('bad image'))};img.src=URL.createObjectURL(file)})}
 function hourCT(){return Number(new Date().toLocaleString('en-US',{timeZone:TZ,hour:'numeric',hour12:false}))%24}
@@ -309,6 +311,7 @@ var IC={
  back:'<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',
  del:'<svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6z"/><path d="m12 10 4 4m0-4-4 4"/></svg>',
  cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ pic:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
  pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
  pen:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4M3 21h18"/></svg>',
  doc:'<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
@@ -447,19 +450,22 @@ function shipIt(r){var o=ORDERS.filter(function(x){return x.row===r})[0],b=$('b'
 
 var SPOTS=['Front door','Back door','Porch','Mailbox','Front desk','Handed to them','Neighbor'];
 function openDeliver(id,row){var k=id||('r'+row),box=$(id?'df'+id:'dfr'+row);if(!box)return;if(id&&$('db'+id))$('db'+id).style.display='none';DPHOTO[k]=null;
-  box.innerHTML='<div class="shipf"><label class="photo-pick" id="pp'+k+'"><input type="file" accept="image/*" capture="environment" onchange="gotPhoto(\''+k+'\',this)"><span class="pp-in">'+IC.cam+'<b>Take a photo</b><small>Show where you left it</small></span></label>'+
+  box.innerHTML='<div class="shipf"><div class="photo-pick" id="pp'+k+'"><span class="pp-in">'+IC.cam+'<b>Add a photo</b><small>Show where you left it</small></span></div>'+
+   '<div class="ppbtns"><label class="btn ghost">'+IC.cam+'Take photo<input type="file" accept="image/*" capture="environment" onchange="gotPhoto(\''+k+'\',this)"></label><label class="btn ghost">'+IC.pic+'From gallery<input type="file" accept="image/*" onchange="gotPhoto(\''+k+'\',this)"></label></div>'+
+   '<p class="pphint">Weak signal, or the camera closes this page? Take the picture with your camera first, then tap From gallery.</p>'+
    '<div class="lbl2">Where did you leave it?</div><div class="spots" id="sp'+k+'">'+SPOTS.map(function(x){return '<button class="chip" onclick="spot(\''+k+'\',this)">'+x+'</button>'}).join('')+'</div>'+
    '<input type="text" id="lf'+k+'" placeholder="Or type it, e.g. by the side gate" maxlength="120"><input type="text" id="dn'+k+'" placeholder="Note for the customer (optional)" maxlength="300">'+
    '<label class="chk"><input type="checkbox" id="de'+k+'" checked> Email the customer</label><button class="btn wide" id="ds'+k+'" onclick="sendDeliver(\''+(id||'')+'\','+(row||0)+')">Send delivered email</button><div class="err" id="dr'+k+'"></div></div>'}
-function gotPhoto(k,inp){var f=inp.files&&inp.files[0];if(!f)return;var pp=$('pp'+k);pp.classList.add('busy');
-  shrink(f,1280,false,0.72).then(function(u){DPHOTO[k]=u;pp.classList.remove('busy');pp.classList.add('has');pp.style.backgroundImage='url('+u+')';pp.querySelector('.pp-in').innerHTML=IC.cam+'<b>Retake</b>'}).catch(function(){pp.classList.remove('busy');$('dr'+k).textContent="That photo didn't work. Try again."})}
+function gotPhoto(k,inp){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;var pp=$('pp'+k);pp.classList.add('busy');$('dr'+k).textContent='';
+  shrink(f,1280,false,0.72).then(function(u){if(u.length>1400000)return shrink(f,960,false,0.6);return u}).then(function(u){DPHOTO[k]=u;pp.classList.remove('busy');pp.classList.add('has');pp.style.backgroundImage='url('+u+')';pp.querySelector('.pp-in').innerHTML=IC.check+'<b>Photo added</b>'}).catch(function(){pp.classList.remove('busy');$('dr'+k).textContent="That photo didn't open. Try another one, or take a new photo."})}
 function spot(k,el){var bs=$('sp'+k).children;for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i]===el);$('lf'+k).value=el.textContent}
 function sendDeliver(id,row){var k=id||('r'+row),b=$('ds'+k),e=$('dr'+k);e.textContent='';var left=$('lf'+k).value.trim();
   if(!DPHOTO[k]&&!left){e.textContent='Add a photo or say where you left it.';return}
   var body=Object.assign(auth(),{id:id,photo:DPHOTO[k]||'',left_at:left,note:$('dn'+k).value.trim(),email_customer:$('de'+k).checked});
   if(!id){var o=ORDERS.filter(function(x){return x.row===row})[0];body.order={row:row,name:o.name,email:o.email,product:o.product,address:o.address}}
   b.disabled=true;b.textContent='Sending…';
-  call('deliver',body).then(function(d){if(!d.ok){e.textContent=d.error||'Try again.';b.disabled=false;b.textContent='Send delivered email';return}
+  call('deliver',body).then(function(d){if(!d.ok&&d.net&&dqAdd(body)){var y=DELIV.filter(function(z){return z.id===id})[0];if(y){y.delivered_at=Date.now();y.delivered_by=ME.name;y.left_at=left;y.queued=1}drawOrders();done('Saved on your phone','No signal right now. It sends by itself as soon as you are back online. Just open this page again if it is closed.');return}
+    if(!d.ok){e.textContent=d.error||'Try again.';b.disabled=false;b.textContent='Send delivered email';return}
     var x=DELIV.filter(function(z){return z.id===d.id})[0];if(!x){x={id:d.id,order_row:row};DELIV.unshift(x)}x.delivered_at=Date.now();x.delivered_by=ME.name;x.left_at=left;
     drawOrders();done('Delivered',d.emailed?'The customer was emailed'+(DPHOTO[k]?' with your photo.':'.'):(body.email_customer?"Saved, but the email didn't send. Try again later.":'Marked delivered.'))})}
 
@@ -661,6 +667,14 @@ function savePerson(id){var k=id||'new',cs;if(id)cs=$('ps'+k).checked;else{var o
       if(nh!==(p.pay_handle||'')||(nh&&nm!==p.pay_method)){A('payinfo_set',nh?{staff_id:id,method:nm,handle:nh}:{staff_id:id,remove:true}).then(function(r){if(!r.ok)alert(r.error);admTeam()});return}}
     PEOPLE=[];call('people').then(function(x){if(x.ok)PEOPLE=x.people||[]});admTeam()})}
 
+/* deliveries saved while offline */
+function dqGet(){try{return JSON.parse(localStorage.getItem('kahoa_deliv_q')||'[]')}catch(e){return[]}}
+function dqPut(q){try{q.length?localStorage.setItem('kahoa_deliv_q',JSON.stringify(q)):localStorage.removeItem('kahoa_deliv_q');return true}catch(e){return false}}
+function dqAdd(body){var q=dqGet();q.push(Object.assign({},body,{queued_at:Date.now()}));if(dqPut(q))return true;var b2=Object.assign({},body,{photo:''});q[q.length-1]=b2;return dqPut(q)}
+var DQBUSY=false;function dqFlush(){if(DQBUSY||!ME)return;var q=dqGet();if(!q.length)return;DQBUSY=true;var it=q[0];
+  call('deliver',Object.assign({},it,auth())).then(function(d){DQBUSY=false;if(d.net)return;var r=dqGet();r.shift();dqPut(r);
+    if(VIEW==='ship'&&d.ok)done('Delivery sent',d.emailed?'The customer was emailed'+(it.photo?' with your photo.':'.'):'Marked delivered.');if(r.length)setTimeout(dqFlush,1500)})}
+window.addEventListener('online',function(){setTimeout(dqFlush,1500)});setInterval(dqFlush,60000);setTimeout(dqFlush,3000);
 show(ME?'home':'who');
 
 /* ---------- Quotes & invoices (admin) ---------- */
