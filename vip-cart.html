@@ -239,10 +239,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
   <p class=sec-label style="margin-top:16px;">Service Agreement</p>
   <div id=cb-agreement-box style="border:1px solid rgba(212,168,67,0.3);background:rgba(212,168,67,0.06);padding:14px 16px;margin-bottom:16px;font-size:12px;line-height:1.6;color:rgba(255,255,255,0.75);">Next step: review and sign your Service Agreement. Your booking details fill in automatically &mdash; you only type your name &mdash; then you'll come right back here to pay.</div>
   <div id=cb-pay-section style="display:none;">
-    <label style="display:flex;align-items:flex-start;gap:8px;font-size:11px;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:16px;">
-      <input type=checkbox id=cb-agree-overage style="margin-top:2px;">
-      <span>If my event runs long ($140 per extra hour) or more than 15% extra guests come ($7 each), Kahoa can charge this card after the event, as the Service Agreement says.</span>
-    </label>
+    <p style="font-size:11px;color:rgba(255,255,255,0.55);line-height:1.6;margin:0 0 16px;">Running long or more guests than planned? Extra time is $140 per hour, and guests beyond 15% over your count are $7 each, as your agreement says. We only add these if they happen, and we email you a link to pay afterward.</p>
     <div id=cb-card-el style="background:#fff;border-radius:4px;padding:4px;margin:12px 0;min-height:44px;"></div>
   </div>
   <div id=cb-err style="color:#e06a6a;font-size:12px;margin-bottom:8px;display:none;"></div>
@@ -547,7 +544,7 @@ async function cbSubmit(){
   var guests=Math.max(1,parseInt(document.getElementById('cb-guests').value)||1);
   var flavorChoice=document.getElementById('cb-flavor').value;var drinkChoice=cbDrinks();
   var styleChoice=(document.getElementById('cb-style')||{}).value||'Espresso Bar';
-  var agreedOverage=document.getElementById('cb-agree-overage').checked;
+
   var errEl=document.getElementById('cb-err');
   errEl.style.display='none';
   if(!name||!email||!location||!date||!time){errEl.textContent='Please fill in your name, email, event date, start time, and location.';errEl.style.display='block';return;}
@@ -557,7 +554,7 @@ async function cbSubmit(){
   var signedRec=cbSignedRecord();
   if(!signedRec){cbGoSign();return;}
   var signature=signedRec.signature;
-  if(!agreedOverage){errEl.textContent='Please check the authorization box to continue.';errEl.style.display='block';return;}
+
   if(!cbCardReady){await cbInitCard();if(!cbCardReady){errEl.textContent='Payment form still loading, please try again in a moment.';errEl.style.display='block';return;}}
 
   var pkgPrice=CART_PKG[cbSelectedPkg];
@@ -638,7 +635,7 @@ async function cbSubmit(){
       }catch(e){}}
       if(typeof emailjs!=='undefined'){
         emailjs.init(EJKEY);
-        var notes=calNote+' Package: '+pkgName+' ($'+pkgPrice.toFixed(2)+'). Service Style: '+styleChoice+'. Cold Brew on Tap: '+flavorChoice+'. Signature Drinks: '+(drinkChoice||'None selected')+'. Add-ons: '+addonSummary+'. Subtotal: $'+preTax.toFixed(2)+'. Tax (8.25%): $'+taxTotal.toFixed(2)+'. Event total: $'+grandTotal.toFixed(2)+'. Charged today ('+(payType==='deposit'?Math.round(cbDepPct()*100)+'% deposit':'paid in full, 5% discount applied')+'): $'+chargeNow.toFixed(2)+'. '+(payType==='deposit'?'Balance due 7 days before event: $'+(grandTotal-chargeNow).toFixed(2)+'.':'Discount savings: $'+(grandTotal-chargeNow).toFixed(2)+'.')+' Event time: '+time+'. Signed: '+signature+'. Overage/overtime authorization: '+(agreedOverage?'YES':'NO')+'.';
+        var notes=calNote+' Package: '+pkgName+' ($'+pkgPrice.toFixed(2)+'). Service Style: '+styleChoice+'. Cold Brew on Tap: '+flavorChoice+'. Signature Drinks: '+(drinkChoice||'None selected')+'. Add-ons: '+addonSummary+'. Subtotal: $'+preTax.toFixed(2)+'. Tax (8.25%): $'+taxTotal.toFixed(2)+'. Event total: $'+grandTotal.toFixed(2)+'. Charged today ('+(payType==='deposit'?Math.round(cbDepPct()*100)+'% deposit':'paid in full, 5% discount applied')+'): $'+chargeNow.toFixed(2)+'. '+(payType==='deposit'?'Balance due 7 days before event: $'+(grandTotal-chargeNow).toFixed(2)+'.':'Discount savings: $'+(grandTotal-chargeNow).toFixed(2)+'.')+' Event time: '+time+'. Signed: '+signature+'.';
         var tp={to_email:'info@kahoa.shop',checkout_url:data.receipt_url||'',order_type:'VIP COFFEE CART BOOKING',customer_name:name,customer_email:email,customer_phone:phone,customer_address:location,product_name:'Coffee Cart \u2014 '+pkgName,grind:date+' '+time,price:'$'+chargeNow.toFixed(2)+' charged today',notes:notes};
         emailjs.send(EJSVC,EJTMPL,tp).catch(function(e){console.error('Cart booking email error',e);});
         var custTp=Object.assign({},tp,{to_email:email,order_type:'Your Kahoa Coffee Cart Booking'});
