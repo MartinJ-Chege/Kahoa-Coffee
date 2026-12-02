@@ -313,7 +313,7 @@ async function initCard(){
 var calAttached=false;
 window.evReserveOpen=function(){
   var s=$('ev-reserve');s.style.display='block';render();s.scrollIntoView({behavior:'smooth'});initCard();
-  if(!calAttached&&window.KahoaCal){calAttached=true;KahoaCal.attach('rs-date');}
+  if(!calAttached&&window.KahoaCal){calAttached=true;KahoaCal.attach('rs-date',{leadDays:8,soonMsg:'This date is too close to reserve online. Request a quote below and we\'ll reply the same day with full-payment pricing.'});}
   try{if(typeof kahoaTrack==='function')kahoaTrack('begin_checkout',{item_name:'events-hosted-deposit'});}catch(e){}
 };
 ['rs-date','rs-guests','rs-cups','rs-cups-qty'].forEach(function(i){document.addEventListener('DOMContentLoaded',function(){var el=$(i);if(el){el.addEventListener('input',render);el.addEventListener('change',render);}});});
@@ -324,7 +324,7 @@ window.evReservePay=async function(){
   var f={fname:v('rs-fname'),lname:v('rs-lname'),company:v('rs-company'),email:v('rs-email'),phone:v('rs-phone'),date:v('rs-date'),time:v('rs-time'),guests:v('rs-guests'),loc:v('rs-location'),notes:v('rs-notes')};
   if(!f.fname||!f.lname||!f.company||!f.email||!f.phone||!f.date||!f.time||!f.guests||!f.loc)return err('Please fill in every field marked *.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))return err('Please enter a valid email address.');
-  var d=daysOut();if(d!==null&&d<1)return err('Please choose an event date from tomorrow onward. For same-day events, email info@kahoa.shop.');
+  var d=daysOut();if(d!==null&&d<8)return err('Your event is less than 8 days away, so it can\'t be reserved online. Request a quote below and we\'ll reply the same day.');
   if(!$('rs-agree').checked)return err('Please agree to the Kahoa Coffee LLC event terms to continue.');
   if(!card){await initCard();if(!card)return err('The payment form is still loading. Please try again in a moment.');}
   var c=calc(),btn=$('rs-pay');btn.disabled=true;btn.textContent='Checking your date...';

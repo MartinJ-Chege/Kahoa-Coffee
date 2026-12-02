@@ -264,6 +264,8 @@ var ADDON_COLDBREW_BREAK=75;
 var CB_TAX_RATE=0.0825;
 var CB_FULLPAY_DISCOUNT=0.05;
 function cbDepPct(){return cbSelectedPkg==='break'?0.5:0.3;}
+function cbDaysOut(){var d=(document.getElementById('cb-date')||{}).value;if(!d)return null;var t=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});return Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(t+'T12:00:00Z'))/86400000);}
+function cbShort(){var n=cbDaysOut();return n!==null&&n<=7;}
 var SQUARE_APP_ID='sq0idp-khlBwyn6FQYmXDU8zxjAiQ';
 var SQUARE_LOC='L2M4GT1KDJZPY';
 var WORKER='https://kahoa-checkoutout.chegekibuthu1.workers.dev/charge';
@@ -464,12 +466,15 @@ function cbCalc(){
   var fullPayAmt=serviceTotal*(1-CB_FULLPAY_DISCOUNT)+brandingChargeNow;
   document.getElementById('cb-deposit-amt').textContent='$'+depositAmt.toFixed(2);
   document.getElementById('cb-full-amt').textContent='$'+fullPayAmt.toFixed(2);
+  (function(){var dr=document.querySelector('input[name=cb-paytype][value=deposit]'),fr=document.querySelector('input[name=cb-paytype][value=full]');if(!dr||!fr)return;if(cbShort()){fr.checked=true;dr.disabled=true;dr.parentNode.style.opacity='0.45';document.getElementById('cb-dep-label').textContent='Deposit not available';}else{dr.disabled=false;dr.parentNode.style.opacity='';}})();
 
   var payType=document.querySelector('input[name=cb-paytype]:checked').value;
   var balanceNote=document.getElementById('cb-balance-note');
   var brandingNote=brandingPreTax>0?' Custom branding ($'+brandingChargeNow.toFixed(2)+') is billed in full today, separate from your service deposit \u2014 it\u2019s produced specifically for your event.':'';
   if(payType==='deposit'){
     balanceNote.textContent='Remaining $'+(grandTotal-depositAmt).toFixed(2)+' due 7 days before your event. We\'ll email you a link to pay it.'+brandingNote;
+  }else if(cbShort()){
+    balanceNote.textContent='Your event is less than a week away, so full payment holds your date. You still save 5% on service, and nothing more is due before your event.'+brandingNote;
   }else{
     balanceNote.textContent='Paid in full today \u2014 you save $'+(serviceTotal-serviceTotal*(1-CB_FULLPAY_DISCOUNT)).toFixed(2)+' on service, nothing more due before your event.'+brandingNote;
   }
@@ -521,7 +526,7 @@ window.addEventListener('load',function(){
   cbRestoreDraft();
   try{var _pk=(location.search.match(/[?&]pkg=(break|essentials|premium|full)\b/)||[])[1];if(_pk)cbSelectPkg(_pk);}catch(e){}
   cbCalc();
-  if(window.KahoaCal)KahoaCal.attach('cb-date');
+  if(window.KahoaCal)KahoaCal.attach('cb-date',{leadDays:2,soonMsg:'This date is less than 48 hours away, so we can\'t book it online. Request a quote at kahoa.shop/coffee-cart.html or email info@kahoa.shop and we\'ll check if a barista is free.'});(function(){var e=document.getElementById('cb-date');if(e){e.addEventListener('change',cbCalc);e.addEventListener('input',cbCalc);}})();
 });
 async function cbSubmit(){
   if(!cbSelectedPkg){
@@ -544,6 +549,8 @@ async function cbSubmit(){
   errEl.style.display='none';
   if(!name||!email||!location||!date||!time){errEl.textContent='Please fill in your name, email, event date, start time, and location.';errEl.style.display='block';return;}
   if(styleChoice==='Pour-Over Reserve'&&document.getElementById('cb-addon-latte').checked){errEl.textContent='The latte art printer needs the espresso bar. Choose Espresso Bar or Both, or remove the printer.';errEl.style.display='block';return;}
+  var _dOut=cbDaysOut();if(_dOut!==null&&_dOut<2){errEl.textContent='This date is less than 48 hours away, so we can\'t book it online. Request a quote or email info@kahoa.shop and we\'ll check if a barista is free.';errEl.style.display='block';return;}
+  if(cbShort()&&document.querySelector('input[name=cb-paytype]:checked').value==='deposit'){cbCalc();}
   var signedRec=cbSignedRecord();
   if(!signedRec){cbGoSign();return;}
   var signature=signedRec.signature;

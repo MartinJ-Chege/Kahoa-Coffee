@@ -18,9 +18,11 @@
     }).catch(function () { loading = null; return null; });
     return loading;
   }
-  function status(date) {
+  function plusDays(ymd, n) { var d = new Date(ymd + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function status(date, lead) {
     if (!date) return Promise.resolve('none');
     if (date < today()) return Promise.resolve('past');
+    if (lead && date < plusDays(today(), lead)) return Promise.resolve('soon');
     return load().then(function (a) {
       if (!a) return 'unknown';
       if ((a.closed || []).indexOf(date) !== -1) return 'closed';
@@ -36,6 +38,7 @@
     full: ['#b3261e', 'This date is fully booked. Please choose another date, or email info@kahoa.shop to join the waitlist.'],
     closed: ['#b3261e', 'We are not taking bookings on this date. Please choose another date.'],
     past: ['#b3261e', 'Please choose a future date.'],
+    soon: ['#b3261e', 'This date is too close to book online. Send us a quote request or email info@kahoa.shop and we will check if we can make it.'],
     unknown: ['#7a5a3a', ''], none: ['', '']
   };
   function attach(inputId, opts) {
@@ -48,9 +51,9 @@
     el.insertAdjacentElement('afterend', m);
     function upd() {
       var d = el.value;
-      status(d).then(function (s) {
+      status(d, opts && opts.leadDays).then(function (s) {
         if (el.value !== d) return;
-        var x = MSG[s] || MSG.none;
+        var x = s === 'soon' && opts && opts.soonMsg ? ['#b3261e', opts.soonMsg] : (MSG[s] || MSG.none);
         m.style.color = (opts && opts.okColor && x[0] === '#2a7a3b') ? opts.okColor : x[0];
         m.textContent = x[1];
         el.dataset.calStatus = s;
@@ -75,9 +78,10 @@
     return post('release', { hold_id: holdId }).then(function (r) { return !!(r.d && r.d.ok); }).catch(function () { return false; });
   }
   function reasonText(reason) {
-    return reason === 'closed' ? 'Sorry, we are not taking bookings on that date. Please choose another date. Your card was not charged.'
+    return reason === 'soon' ? 'That date is too close to book online. Send us a quote request or email info@kahoa.shop and we will check if we can make it. Your card was not charged.'
+      : reason === 'closed' ? 'Sorry, we are not taking bookings on that date. Please choose another date. Your card was not charged.'
       : reason === 'invalid' ? 'Please choose a future event date. Your card was not charged.'
       : 'Sorry, that date just filled up. Please choose another date. Your card was not charged.';
   }
-  window.KahoaCal = { attach: attach, status: status, hold: hold, confirm: confirm, release: release, reasonText: reasonText, load: load, today: today };
+  window.KahoaCal = { plusDays: plusDays, attach: attach, status: status, hold: hold, confirm: confirm, release: release, reasonText: reasonText, load: load, today: today };
 })();
