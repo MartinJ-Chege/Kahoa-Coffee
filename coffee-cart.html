@@ -359,7 +359,7 @@ body{margin:0;background:var(--coffee-dark);color:var(--cream);font-family:Monts
 <div class="cc-field"><label>First Name *</label><input id="cc-fname" type="text"></div>
 <div class="cc-field"><label>Last Name *</label><input id="cc-lname" type="text"></div>
 </div>
-<div class="cc-field"><label>Company / Organization *</label><input id="cc-company" type="text"></div>
+<div class="cc-field"><label>Company / Organization (optional)</label><input id="cc-company" type="text" placeholder="Leave blank for a private party"></div>
 <div class="cc-row">
 <div class="cc-field"><label>Email *</label><input id="cc-email" type="email"></div>
 <div class="cc-field"><label>Phone *</label><input id="cc-phone" type="tel"></div>
@@ -368,11 +368,11 @@ body{margin:0;background:var(--coffee-dark);color:var(--cream);font-family:Monts
 <div class="cc-field"><label>Event Date *</label><input id="cc-date" type="date" required></div>
 <div class="cc-field"><label>Guest Count *</label><input id="cc-guests" type="number" placeholder="e.g. 75" required></div>
 </div>
-<div class="cc-field"><label>Event Location / City *</label><input id="cc-location" type="text" placeholder="e.g. Downtown Austin office"></div>
-<div class="cc-field"><label>Package Interested In *</label><select id="cc-package" required><option value="">Select a package...</option><option>Coffee Break</option><option>Essentials</option><option>Premium</option><option>Full Experience</option><option>Custom</option></select></div>
+<div class="cc-field"><label>Event Address *</label><input id="cc-location" type="text" placeholder="Street address and city, e.g. 123 Main St, Austin"></div>
+<div class="cc-field"><label>Package Interested In *</label><select id="cc-package" required onchange="ccStyleFit()"><option value="">Select a package...</option><option>Coffee Break</option><option>Essentials</option><option>Premium</option><option>Full Experience</option><option>Custom</option></select></div>
 <div class="cc-field"><label>Hours of service</label><select id="cc-hours"><option value="">Not sure yet</option><option value="1">1 hour</option><option value="1.5">1.5 hours</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option><option value="6">6 hours or more</option></select></div>
-<div class="cc-field"><label>Event Type *</label><select id="cc-event-type" required><option value="">What are we celebrating?</option><option>Corporate Event / Office</option><option>Wedding / Private Celebration</option><option>Conference / Trade Show</option><option>Brand Activation / Product Launch</option><option>Other</option></select></div>
-<div class="cc-field"><label>Service Style</label><select id="cc-style"><option value="">Not sure yet, recommend one</option><option>Espresso Bar</option><option>Pour-Over Reserve</option><option>Both (Espresso Bar + Pour-Over Reserve)</option></select></div>
+<div class="cc-field"><label>Event Type *</label><select id="cc-event-type" required><option value="">What are we celebrating?</option><option>Corporate Event / Office</option><option>Birthday party</option><option>Wedding</option><option>Private party / celebration</option><option>Conference / Trade Show</option><option>Brand Activation / Product Launch</option><option>Other</option></select></div>
+<div class="cc-field"><label>Service Style</label><select id="cc-style"><option value="">Not sure yet, recommend one</option><option>Drip coffee (Coffee Break)</option><option>Espresso Bar</option><option>Pour-Over Reserve</option><option>Both (Espresso Bar + Pour-Over Reserve)</option></select></div>
 <div class="cc-field"><label>Your taps (choose one or both, optional)</label><div id="cc-taps" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px;color:rgba(255,255,255,0.75);"><label style="font-weight:400;text-transform:none;letter-spacing:0;font-size:13px;"><input type="checkbox" value="Spice Cold Brew"> Spice Cold Brew</label><label style="font-weight:400;text-transform:none;letter-spacing:0;font-size:13px;"><input type="checkbox" value="Spice Nitro"> Spice Nitro</label></div><p style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:6px;">Our cart has 2 taps. Choose Spice cold brew, Spice Nitro, or both (Premium &amp; Full Experience).</p></div>
 <div class="cc-field"><label>Tell us about your event</label><textarea id="cc-message" rows="4" placeholder="Optional — timing, vibe, or anything special we should know..."></textarea></div>
 <input type="text" id="cc-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -410,28 +410,21 @@ function ccSubmit(){
   var taps=[].slice.call(document.querySelectorAll("#cc-taps input:checked")).map(function(c){return c.value;});
   if(taps.length>2){alert("Our cart has 2 taps, so please choose up to 2 cold brews or nitros.");return;}
   if(taps.length)message=(message?message+" | ":"")+"Taps requested: "+taps.join(" + ");
-  if(!fname||!lname||!company||!email||!phone||!location||!date||!guests||!pkg||pkg==="Not specified"||!eventType){alert("Please fill in all required fields (*) so we can give you an accurate quote.");return;}
+  if(!fname||!lname||!email||!phone||!location||!date||!guests||!pkg||pkg==="Not specified"||!eventType){alert("Please fill in all required fields (*) so we can give you an accurate quote.");return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Please enter a valid email address.");return;}
   document.getElementById("ccFormWrap").style.display="none";
   document.getElementById("ccSuccess").style.display="block";
-  try{fetch("https://kahoa-checkoutout.chegekibuthu1.workers.dev/staff/quote_request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"cart",name:fname+" "+lname,company:company,email:email,phone:phone,event_date:date,venue:location,package:pkg,occasion:eventType,guests:guests,hours:hours,style:style,message:rawMsg+(taps.length?(rawMsg?" | ":"")+"Taps: "+taps.join(" + "):""),website:(document.getElementById("cc-website")||{}).value||""})}).catch(function(e){console.error("Quote draft FAILED:",e);});}catch(e){}
-  var ccParams={customer_name:fname+" "+lname,customer_email:email,customer_phone:phone,company:company,event_date:date||"TBD",guest_count:guests?guests+" guests":"TBD",location:location,package:pkg,event_type:eventType,service_name:"Coffee Cart",service_short:"Coffee Cart",message:message||"None"};
-  if(typeof emailjs<"u"){
-    emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_CC_BUSINESS_TMPL,ccParams).then(
-      function(res){console.log("Coffee cart business email sent:",res.status,res.text);},
-      function(err){console.error("Coffee cart business email FAILED:",err);kahoaInqFail("ccSuccess","Coffee cart inquiry",ccParams,err);}
-    );
-    emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_CC_CUSTOMER_TMPL,ccParams).then(
-      function(res){console.log("Coffee cart customer email sent:",res.status,res.text);},
-      function(err){console.error("Coffee cart customer email FAILED:",err);}
-    );
-  }else{
-    console.error("EmailJS library not loaded - inquiry emails not sent.");kahoaInqFail("ccSuccess","Coffee cart inquiry",ccParams);
-  }
+  var ccParams={customer_name:fname+" "+lname,customer_email:email,customer_phone:phone,company:company||"Private party",event_date:date||"TBD",guest_count:guests?guests+" guests":"TBD",location:location,package:pkg,event_type:eventType,service_name:"Coffee Cart",service_short:"Coffee Cart",message:message||"None"};
+  function ccBiz(){if(typeof emailjs<"u"){emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_CC_BUSINESS_TMPL,ccParams).then(function(res){console.log("Coffee cart business email sent:",res.status);},function(err){console.error("Coffee cart business email FAILED:",err);kahoaInqFail("ccSuccess","Coffee cart inquiry",ccParams,err);});}else{kahoaInqFail("ccSuccess","Coffee cart inquiry",ccParams);}}
+  function ccAck(n){if(typeof emailjs<"u"){emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_CC_CUSTOMER_TMPL,ccParams).then(function(res){console.log("Coffee cart customer email sent:",res.status);},function(err){console.error("Coffee cart customer email FAILED:",err);if(!n)setTimeout(function(){ccAck(1)},2500);});}else console.error("EmailJS library not loaded - customer email not sent.");}
+  // The worker saves the draft quote and emails Martin. Only if that fails do we send the backup inquiry email. The customer email goes a moment later so the sends don't collide.
+  try{fetch("https://kahoa-checkoutout.chegekibuthu1.workers.dev/staff/quote_request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"cart",name:fname+" "+lname,company:company,email:email,phone:phone,event_date:date,venue:location,package:pkg,occasion:eventType,guests:guests,hours:hours,style:style,message:rawMsg+(taps.length?(rawMsg?" | ":"")+"Taps: "+taps.join(" + "):""),website:(document.getElementById("cc-website")||{}).value||""})}).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)ccBiz();}).catch(function(e){console.error("Quote draft FAILED:",e);ccBiz();});}catch(e){ccBiz();}
+  setTimeout(ccAck,1500);
   try{fetch("https://script.google.com/macros/s/AKfycbywSRK7UEk7mTBFCGdk1q4eRHv289hVmWtR1OKDqxLruwmKbRf_GkAwkiuEepPfk22Q/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({timestamp:new Date().toISOString(),name:fname+" "+lname,email:email,phone:phone,product:"COFFEE CART: "+pkg,grind:eventType,total:guests?guests+" guests":"TBD",coupon:"",address:location,opted_in:"Inquiry",source:"coffee-cart",company:company,event_date:date,message:message})}).catch(function(err){console.error("Coffee cart Sheet log FAILED:",err);});}catch(e){console.error("Coffee cart Sheet log threw:",e);}
   kahoaTrack("generate_lead",{item_name:"coffee-cart",value:pkg});
 }
 </script>
+<script>function ccStyleFit(){var p=document.getElementById("cc-package"),st=document.getElementById("cc-style");if(!p||!st)return;if(p.value==="Coffee Break")st.value="Drip coffee (Coffee Break)";else if(st.value==="Drip coffee (Coffee Break)")st.value="";}</script>
 <script>function kahoaInqFail(boxId,label,params,err){try{var box=document.getElementById(boxId);if(!box||box.querySelector(".inq-fail"))return;var lines=[];for(var k in params){if(params.hasOwnProperty(k))lines.push(k.replace(/_/g," ")+": "+params[k]);}var href="mailto:info@kahoa.shop?subject="+encodeURIComponent(label)+"&body="+encodeURIComponent(lines.join("\n"));var d=document.createElement("div");d.className="inq-fail";d.style.cssText="margin:18px auto 0;max-width:520px;padding:14px 16px;border:1px solid #c9a24a;border-radius:10px;background:rgba(201,162,74,.12);color:#fff;font-size:14px;line-height:1.6;text-align:center;";d.innerHTML='We saved your request, but our email system hit a snag. To make sure we see it right away, please <a href="'+href+'" style="color:#e0b85c;font-weight:700;">tap here to email it to us</a> or write to info@kahoa.shop.';if(err){var t=document.createElement("div");t.style.cssText="margin-top:10px;font-size:11px;opacity:.6;word-break:break-word;";t.textContent="Error "+(err.status||"")+": "+String(err.text||err.message||err).slice(0,160);d.appendChild(t);}box.appendChild(d);if(typeof kahoaTrack==="function")kahoaTrack("inquiry_email_failed",{item_name:label});}catch(e){}}</script><script src="/kahoa-track.js?v=1" defer></script>
 </body></html>
 <script src="/kahoa-cal.js"></script>
