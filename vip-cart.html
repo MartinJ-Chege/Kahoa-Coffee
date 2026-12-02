@@ -206,7 +206,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
 
   <div class=cart-totals style="display:block;margin-bottom:20px;">
     <div class=cart-row><span>Package</span><span id=cb-pkg-total>$0.00</span></div>
-    <div class=cart-row><span>Add-ons</span><span id=cb-addon-total>$0.00</span></div>
+    <div id=cb-addon-lines><div class=cart-row><span>Add-ons</span><span>None</span></div></div><span id=cb-addon-total style="display:none"></span>
     <div class=cart-row><span>Sales Tax (8.25%)</span><span id=cb-tax-total>$0.00</span></div>
     <div class=cart-row style="font-weight:700;border-top:1px solid rgba(212,168,67,0.3);padding-top:8px;"><span>Event Total</span><span id=cb-grand-total>$0.00</span></div>
   </div>
@@ -436,7 +436,7 @@ function cbCalc(){
   document.getElementById('cb-price-sticker').textContent='+$'+stickerPrice.toFixed(2);
   document.getElementById('cb-price-sleeve').textContent='+$'+sleevePrice.toFixed(2);
   document.getElementById('cb-price-print').textContent='+$'+printPrice.toFixed(2);
-  document.getElementById('cb-price-dj').textContent='+$'+djPrice.toFixed(2);
+  document.getElementById('cb-price-dj').textContent=cbSelectedPkg?'+$'+djPrice.toFixed(2):'From $550';
   var mandaziOn=document.getElementById('cb-addon-mandazi').checked,mandaziPrice=Math.ceil(guests/50)*ADDON_MANDAZI_PER50;
   document.getElementById('cb-price-mandazi').textContent='+$'+mandaziPrice.toFixed(2);
   var isBreak=cbSelectedPkg==='break',cbCold=document.getElementById('cb-addon-coldbrew');
@@ -446,6 +446,8 @@ function cbCalc(){
   (function(){var ESP=['Mombasa Wildflower Latte','Kahawa Tamu','Rift Valley Fizz','Honey Cardamom Macchiato','Vanilla Bean Kenyan Latte','Spiced Mocha','Espresso Tonic','Barafu Pour-Over'],CLD=['Kifaru Spice with Cold Foam'];[].forEach.call(document.querySelectorAll('.cb-drink'),function(c){var off=isBreak&&(ESP.indexOf(c.value)!==-1||(CLD.indexOf(c.value)!==-1&&!coldOn));c.disabled=off;if(off)c.checked=false;var l=c.closest('label');if(l){l.style.opacity=off?'0.4':'';l.title=off?(CLD.indexOf(c.value)!==-1?'Add Kifaru Spice Cold Brew to your Coffee Break to choose this drink.':'This drink needs the espresso bar. Choose Essentials or up.'):'';}});})();
 
   var _me=cbMenuExtra(),menuExtraPrice=_me.extra*SIG_EXTRA;var _nt=document.getElementById('cb-drinks-note');if(_nt)_nt.textContent=!cbSelectedPkg?'Pick the ones you would like on your menu. Choose a package above to see how many are included. Each extra drink is $50. We will confirm the final menu with you before the event.':(cbSelectedPkg==='break'?'Coffee Break is a hot bar, so espresso and pour-over drinks need Essentials or up (they are greyed out). You can add specialty teas, hot chocolates or the Kifaru Chai Latte for $50 each. ':'')+'Your package includes '+_me.inc+' signature drink'+(_me.inc===1?'':'s')+'. You have picked '+_me.n+(_me.extra>0?', so '+_me.extra+' extra x $50 = $'+menuExtraPrice.toFixed(2)+' is added to your total.':'.')+' Each extra drink is $50. We will confirm the final menu with you before the event.';
+  (function(){var n=_me.n,inc=_me.inc,used=0;[].forEach.call(document.querySelectorAll('.cb-drink'),function(c){var l=c.closest('label');if(!l)return;var t=l.querySelector('.cb-dtag');if(!t){t=document.createElement('span');t.className='cb-dtag';t.style.cssText='margin-left:auto;padding-left:10px;white-space:nowrap;font-weight:600;color:var(--gold);font-size:12px';l.appendChild(t);}if(c.disabled){t.textContent=cbSelectedPkg==='break'?'Essentials+':'';return;}if(!cbSelectedPkg){t.textContent='$50';return;}if(c.checked){used++;t.textContent=used<=inc?'Included':'+$50';}else{t.textContent=n<inc?'Included':'+$50';}});})();
+  (function(){var L=[],m=function(v){return v==='Included'||v==='Free'?v:'$'+v.toFixed(2)};if(_me.n>0)L.push(['Signature drinks ('+_me.n+' picked'+(_me.inc?', '+Math.min(_me.n,_me.inc)+' included':'')+')',menuExtraPrice>0?menuExtraPrice:'Included']);if(coldOn)L.push(['Kifaru Spice Cold Brew',coldPrice]);if(teaOn)L.push(['Plain hot tea & hot cocoa','Free']);if(sigOn)L.push(['Custom signature drink',sigIncluded?'Included':sigPrice]);if(stickerOn)L.push(['Logo stickers on cups',stickerPrice]);if(sleeveOn)L.push(['Custom logo sleeves',sleevePrice]);if(printOn)L.push(['Custom-printed cups',printPrice]);if(djOn)L.push(['Event DJ',djPrice]);if(latteOn)L.push(['Latte art printer',latteIncluded?'Included':lattePrice]);if(mandaziOn)L.push(['Mother\'s Love Bites & Kenyan Chai',mandaziPrice]);var box=document.getElementById('cb-addon-lines');if(box)box.innerHTML=L.length?L.map(function(x){return '<div class=cart-row><span>'+x[0]+'</span><span>'+m(x[1])+'</span></div>'}).join(''):'<div class=cart-row><span>Add-ons</span><span>None</span></div>';})();
  var addonTotal=(teaOn?teaPrice:0)+(sigOn?sigPrice:0)+(stickerOn?stickerPrice:0)+(sleeveOn?sleevePrice:0)+(printOn?printPrice:0)+(djOn?djPrice:0)+(latteOn?lattePrice:0)+(mandaziOn?mandaziPrice:0)+(coldOn?coldPrice:0)+menuExtraPrice;
   var preTax=pkgPrice+addonTotal;
   var taxTotal=preTax*CB_TAX_RATE;
