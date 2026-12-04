@@ -43,3 +43,14 @@ body{background:#fff}.crumbs.first{padding-top:92px}.ptop{max-width:720px;margin
 .post figcaption{color:#A0672A}
 .post figure img{border-radius:10px}
 .post .answer{background:linear-gradient(135deg,#F9F2E3,#FBF1DD)}
+.post .drinkmenu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 18px;clear:both}
+.post .dcol{border-radius:12px;padding:14px 12px 6px}
+.post .dcol h3{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid currentColor}
+.post .dcol.orig{background:#FBF1DD}.post .dcol.orig h3{color:#9A6A12}
+.post .dcol.fav{background:#F8E6D6}.post .dcol.fav h3{color:#A0521A}
+.post .dcol.tea{background:#E6F0E3}.post .dcol.tea h3{color:#1F6B2E}
+.post .dcard{background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:9px;box-shadow:0 1px 3px rgba(28,14,6,.07)}
+.post .dcard b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:700;line-height:1.15;color:#1C0E06;margin-bottom:3px}
+.post .dcard span{display:block;font-family:'Montserrat',sans-serif;font-size:12px;line-height:1.45;color:#6B4A30}
+.post p.menucta{font-size:15px;text-align:center}
+@media(max-width:700px){.post .drinkmenu{grid-template-columns:1fr}}
