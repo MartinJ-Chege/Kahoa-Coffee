@@ -54,3 +54,8 @@ body{background:#fff}.crumbs.first{padding-top:92px}.ptop{max-width:720px;margin
 .post .dcard span{display:block;font-family:'Montserrat',sans-serif;font-size:12px;line-height:1.45;color:#6B4A30}
 .post p.menucta{font-size:15px;text-align:center}
 @media(max-width:700px){.post .drinkmenu{grid-template-columns:1fr}}
+.post .syrupgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 22px;clear:both}
+.post .scard{background:#FFFBF3;border:1px solid rgba(168,110,60,.18);border-top:6px solid var(--c);border-radius:10px;padding:12px 13px}
+.post .scard b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:700;line-height:1.15;color:#1C0E06;margin-bottom:4px}
+.post .scard span{display:block;font-family:'Montserrat',sans-serif;font-size:12px;line-height:1.45;color:#6B4A30}
+@media(max-width:700px){.post .syrupgrid{grid-template-columns:1fr 1fr}}
