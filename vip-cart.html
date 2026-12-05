@@ -266,8 +266,8 @@ var CB_FULLPAY_DISCOUNT=0.05;
 function cbDepPct(){return cbSelectedPkg==='break'?0.5:0.3;}
 function cbDaysOut(){var d=(document.getElementById('cb-date')||{}).value;if(!d)return null;var t=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});return Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(t+'T12:00:00Z'))/86400000);}
 function cbShort(){var n=cbDaysOut();return n!==null&&n<=7;}
-var SQUARE_APP_ID='sq0idp-khlBwyn6FQYmXDU8zxjAiQ';
-var SQUARE_LOC='L2M4GT1KDJZPY';
+var SQUARE_APP_ID='sq0idp-nBKa4Erci97qLH0ZHqMpcg';
+var SQUARE_LOC='L9J7MQBW4HCTJ';
 var WORKER='https://kahoa-checkoutout.chegekibuthu1.workers.dev/charge';
 var SHEET='https://script.google.com/macros/s/AKfycbywSRK7UEk7mTBFCGdk1q4eRHv289hVmWtR1OKDqxLruwmKbRf_GkAwkiuEepPfk22Q/exec';
 var EJSVC='service_wsy9uog',EJTMPL='template_8jwdv8c',EJKEY='quYV-P5H4GYrFzjOw';
