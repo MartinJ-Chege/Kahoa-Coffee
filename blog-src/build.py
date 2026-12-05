@@ -113,7 +113,7 @@ def build_post(p, others):
            "mainEntityOfPage": url, "image": [SITE + og], "inLanguage": "en-US", "wordCount": words, "articleSection": p['category'], "keywords": p['keywords'],
            "author": person(a), "publisher": ORG, "isPartOf": {"@type": "Blog", "name": BLOG_NAME, "url": SITE + "/blog.html"}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-              {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Stories", "item": SITE + "/blog.html"},
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Blogs", "item": SITE + "/blog.html"},
               {"@type": "ListItem", "position": 3, "name": p['title'], "item": url}]}]
     q = urllib.parse.quote
     def svg(n, fill=True):
@@ -139,7 +139,7 @@ def build_post(p, others):
     more = ''
     if others: more = '<div class=more><h2>More stories</h2><div class=sgrid>' + ''.join(scard(o, authors[o['author']]) for o in others[:3]) + '</div></div>'
     body = head(full_title, p['description'], url, SITE + og, p['title'], p['keywords'], 'article', ld)
-    body += (f'<div class="crumbs first" role=navigation aria-label=Breadcrumb><a href=/>Home</a> &rsaquo; <a href=/blog.html>Stories</a> &rsaquo; {esc(p["category"])}</div>\n'
+    body += (f'<div class="crumbs first" role=navigation aria-label=Breadcrumb><a href=/>Home</a> &rsaquo; <a href=/blog.html>Blogs</a> &rsaquo; {esc(p["category"])}</div>\n'
              f'<header class=ptop><p class=cat>{esc(p["category"])}</p><h1>{p["h1_html"]}</h1><p class=lede>{esc(p["description"])}</p>'
              f'<div class=byline><img src="{a["image"]}" alt="{attr(a["image_alt"])}" width=44 height=44><div><b>{esc(a["name"])}</b><span>{esc(a["role"])} &middot; <time datetime="{p["date"]}">{fmt_date(p["date"])}</time> &middot; {p["read_min"]} min read</span></div></div></header>\n'
              f'<div class=postwrap>{rail}<main class=post><div class=answer><p><strong>In short:</strong> {esc(p["summary"])}</p></div>\n{p["body_html"]}\n</main></div>\n{share}\n{abox}\n{more}\n{SHARE_JS}\n'
@@ -155,7 +155,7 @@ def build_index():
           {"@context": "https://schema.org", "@type": "CollectionPage", "name": BLOG_NAME, "url": url, "isPartOf": {"@id": url + "#blog"},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/blog/{p['slug']}.html", "name": p['title']} for i, p in enumerate(posts)] +
                           [{"@type": "ListItem", "position": len(posts) + i + 1, "url": SITE + g[3], "name": g[1]} for i, g in enumerate(GUIDES)]}},
-          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Stories", "item": url}]}]
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Blogs", "item": url}]}]
     h = head(INDEX_TITLE, INDEX_DESC, url, SITE + og, BLOG_NAME + ': the Kahoa Coffee Blog', 'Kenyan coffee blog, Kenyan coffee stories, Kenya coffee farm, how to brew Kenyan coffee, Austin coffee roaster, Kahoa Coffee blog', 'website', ld)
     h += ('<header class=bhero><p class=eyebrow>The Kahoa Coffee Blog</p><h1>From the <em>Highlands</em></h1><div class=rule></div>'
           '<p class=lede>Stories from our Kenyan coffee-farming family, and plain-English guides to the coffee in your cup.</p></header>\n')
