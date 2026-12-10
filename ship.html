@@ -737,6 +737,7 @@ function admQuoteEdit(id){var q=id?qFind(id):null,b=$('adm-body');QEDIT=id||null
    '<label class="lbl2">Phone (optional)</label><input type="tel" id="qph" value="'+E(q?q.phone:'')+'" maxlength="30">'+
    '<label class="lbl2">Event</label><input type="text" id="qev" value="'+E(q?q.event:'')+'" placeholder="e.g. Acme SXSW Lounge" maxlength="120">'+
    '<label class="lbl2">Event date</label><input type="date" id="qd" value="'+E(q?q.event_date:'')+'">'+
+   '<label class="lbl2">Days in a row</label><input type="number" id="qdays" min="1" max="14" step="1" value="'+(q&&q.days?q.days:1)+'"><div class="hint" style="font-size:12px;opacity:.7;margin-top:4px">Starts on the event date. When the deposit is paid, every day goes on the calendar.</div>'+
    '<label class="lbl2">Venue / address (optional)</label><input type="text" id="qv" value="'+E(q?q.venue:'')+'" maxlength="200"></div>'+
    '<div class="card"><div class="qt">Line items</div><div id="qitems"></div>'+
    '<select id="qpre" onchange="qAddPreset()"><option value="">+ Add a common item…</option>'+QPRESETS.map(function(p,i){return '<option value="'+i+'">'+E(p[0])+(p[1]?' · '+qM(p[1]):'')+'</option>'}).join('')+'</select>'+
@@ -755,6 +756,6 @@ function qAddPreset(){var s=$('qpre'),p=QPRESETS[+s.value];s.value='';if(!p)retu
 function qTot(){var el=$('qtot');if(!el)return;var sub=window._QI.reduce(function(t,it){return t+Math.round((+it.q||0)*(+it.p||0))},0),tax=Math.round(sub*0.0825),tot=sub+tax,dp=+($('qdp')?$('qdp').value:50)||0,dep=Math.round(tot*dp/100);
   el.innerHTML='<div><span>Subtotal</span><span>'+qM(sub)+'</span></div><div><span>Tax 8.25%</span><span>'+qM(tax)+'</span></div><div class="g"><span>Total</span><span>'+qM(tot)+'</span></div><div class="c"><span>By card (+3%)</span><span>'+qM(Math.round(tot*1.03))+'</span></div><div class="c"><span>Deposit '+dp+'%</span><span>'+qM(dep)+' · card '+qM(Math.round(dep*1.03))+'</span></div>'}
 function qSave(){var e=$('qerr');e.textContent='';
-  A('quote_save',{id:QEDIT,client:$('qc').value,company:$('qco').value,email:$('qe').value,phone:$('qph').value,event:$('qev').value,event_date:$('qd').value,venue:$('qv').value,note:$('qn').value,deposit_pct:+$('qdp').value,items:window._QI}).then(function(d){
+  A('quote_save',{id:QEDIT,client:$('qc').value,company:$('qco').value,email:$('qe').value,phone:$('qph').value,event:$('qev').value,event_date:$('qd').value,days:Math.max(1,Math.min(14,Math.round(+$('qdays').value)||1)),venue:$('qv').value,note:$('qn').value,deposit_pct:+$('qdp').value,items:window._QI}).then(function(d){
     if(!d.ok){e.textContent=d.error;return}A('quotes').then(function(x){if(x.ok){QUOTES=x.quotes;admQuote(d.id)}})})}
 </script></body></html>
