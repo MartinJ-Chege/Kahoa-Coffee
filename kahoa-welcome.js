@@ -72,3 +72,43 @@
   }
   if (document.readyState === 'complete') install(); else window.addEventListener('load', install);
 })();
+
+/* ATXDROP: a private code Martin gives to customers he delivers to by hand in Austin.
+   It waives shipping on any address and any shipping option, and the order email says HAND DELIVERY so it isn't shipped.
+   It has no percent discount, so it can't be combined with another code in the same order. */
+(function () {
+  var CODE = 'ATXDROP';
+  window._kahoaHandFree = false;
+  function zipVal() { return ((document.getElementById('sq-zip') || {}).value || '').trim(); }
+  var LABEL = 'Hand delivery by Kahoa (' + CODE + ')';
+  function refresh() {
+    if (window._kahoaCartCheckoutMode) { try { window._kahoaCartCheckoutCalc = window.kahoaCartCalc(window._kahoaCartCheckoutItems || []); } catch (e) {} }
+    else { var z = zipVal(); if (z.length >= 5 && typeof window.kahoaShipRender === 'function') { try { window.kahoaShipRender(z); } catch (e) {} } }
+    try { if (typeof window.updateOrderSummary === 'function') window.updateOrderSummary(); } catch (e) {}
+    try { var rv = document.getElementById('sq-review'); if (rv && rv.style.display !== 'none') window.proceedToReview(); } catch (e) {}
+  }
+  function install() {
+    var _gs = window.getShipping;
+    if (typeof _gs === 'function' && !_gs._kahoaHand) { var g = function (sub, zip) { return window._kahoaHandFree ? 0 : _gs.apply(this, arguments); }; g._kahoaHand = true; window.getShipping = g; }
+    var _cf = window.kahoaCalcShippingFlat;
+    if (typeof _cf === 'function' && !_cf._kahoaHand) { var f = function () { return window._kahoaHandFree ? { amountCents: 0, serviceName: LABEL, free: true } : _cf.apply(this, arguments); }; f._kahoaHand = true; window.kahoaCalcShippingFlat = f; }
+    var _cc = window.kahoaCartCalc;
+    if (typeof _cc === 'function' && !_cc._kahoaHand) { var c = function () { var r = _cc.apply(this, arguments); if (window._kahoaHandFree && window._kahoaCartCheckoutMode && r) { r.shipping = 0; r.total = r.subtotal; } return r; }; c._kahoaHand = true; window.kahoaCartCalc = c; }
+    var _ac = window.applyCoupon;
+    if (typeof _ac === 'function' && !_ac._kahoaHand) {
+      var a = function () {
+        var inp = document.getElementById('rv-coupon-input'), st = document.getElementById('rv-coupon-status');
+        var code = ((inp || {}).value || '').trim().toUpperCase();
+        if (code !== CODE) { var was = window._kahoaHandFree; window._kahoaHandFree = false; var r = _ac.apply(this, arguments); if (was) refresh(); return r; }
+        var already = window._kahoaHandFree;
+        window._kahoaHandFree = true; window._kahoaActiveCoupon = CODE; window._kahoaDiscountRate = 0;
+        var dl = document.getElementById('rv-discount-line'); if (dl) dl.style.display = 'none';
+        if (st) { st.style.color = '#2a7a3b'; st.textContent = '✓ Free hand delivery'; }
+        if (!already) refresh(); // only once, so the review step isn't redrawn in a loop
+      };
+      a._kahoaHand = true; window.applyCoupon = a;
+    }
+    ['openSquare', 'kahoaCartCheckout'].forEach(function (n) { var fn = window[n]; if (typeof fn === 'function' && !fn._kahoaHand) { var w = function () { window._kahoaHandFree = false; if (window._kahoaActiveCoupon === CODE) window._kahoaActiveCoupon = null; return fn.apply(this, arguments); }; w._kahoaHand = true; window[n] = w; } });
+  }
+  if (document.readyState === 'complete') install(); else window.addEventListener('load', install);
+})();
