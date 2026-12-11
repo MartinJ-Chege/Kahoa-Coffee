@@ -383,7 +383,7 @@ window.evReservePay=async function(){
 <div class="cc-form"><div id="evFormWrap">
 <div class="cc-row"><div class="cc-field"><label for=ev-fname>First Name *</label><input id="ev-fname" type="text" autocomplete="given-name"></div><div class="cc-field"><label for=ev-lname>Last Name *</label><input id="ev-lname" type="text" autocomplete="family-name"></div></div>
 <div class="cc-field"><label for=ev-company>Company / Brand *</label><input id="ev-company" type="text" autocomplete="organization"></div>
-<div class="cc-row"><div class="cc-field"><label for=ev-email>Email *</label><input id="ev-email" type="email" autocomplete="email"></div><div class="cc-field"><label for=ev-phone>Phone</label><input id="ev-phone" type="tel" autocomplete="tel"></div></div>
+<div class="cc-row"><div class="cc-field"><label for=ev-email>Email *</label><input id="ev-email" type="email" autocomplete="email"></div><div class="cc-field"><label for=ev-phone>Phone *</label><input id="ev-phone" type="tel" autocomplete="tel"></div></div>
 <div class="cc-field"><label for=ev-occasion>Which event?</label><select id="ev-occasion"><option value="">Select one...</option><option>SXSW week</option><option>ACL Fest weekend</option><option>Formula 1 / U.S. Grand Prix weekend</option><option>Another major Austin event</option><option>Corporate or brand event</option><option>Other</option></select></div>
 <div class="cc-row"><div class="cc-field"><label for=ev-date>Event Date *</label><input id="ev-date" type="date"></div><div class="cc-field"><label for=ev-guests>Expected Guests *</label><input id="ev-guests" type="number" placeholder="e.g. 150"></div></div>
 <div class="cc-field"><label for=ev-location>Venue / Location</label><input id="ev-location" type="text" placeholder="e.g. Downtown Austin"></div>
@@ -406,7 +406,7 @@ function evPick(p){var s=document.getElementById("ev-package");if(s)s.value=p;do
 function evSubmit(){
  var g=function(i){return(document.getElementById(i).value||"").trim();};
  var fname=g("ev-fname"),lname=g("ev-lname"),company=g("ev-company"),email=g("ev-email"),phone=g("ev-phone"),occasion=g("ev-occasion"),date=g("ev-date"),guests=g("ev-guests"),location=g("ev-location"),pkg=g("ev-package"),budget=g("ev-budget"),message=g("ev-message");
- if(!fname||!lname||!company||!email||!date||!guests||!pkg){alert("Please fill in the fields marked * so we can send your quote.");return;}
+ if(!fname||!lname||!company||!email||!phone||!date||!guests||!pkg){alert("Please fill in the fields marked * so we can send your quote.");return;}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert("Please enter a valid email address.");return;}
  var hours=g("ev-hours"),days=g("ev-days"),extras=[].slice.call(document.querySelectorAll("#ev-extras input:checked")).map(function(c){return c.value;}),exLabels=[].slice.call(document.querySelectorAll("#ev-extras input:checked")).map(function(c){var b=c.parentNode.querySelector('b');return (b?b.textContent:c.value).trim();});
  if(hours)message=(message?message+" | ":"")+"Hours: "+hours;if(days&&days!=="1")message=(message?message+" | ":"")+"Days: "+days;if(exLabels.length)message=(message?message+" | ":"")+"Extras: "+exLabels.join(", ");
