@@ -26,7 +26,7 @@ def page(slug, title, desc, kw, eyebrow, h1, lede, answer, body, faqs, related, 
       {"@context": "https://schema.org", "@type": "Service", "name": service['name'], "serviceType": service['type'], "description": desc,
        "provider": {"@type": "LocalBusiness", "name": "Kahoa Coffee", "url": SITE, "image": SITE + "/kahoalogo.png", "email": "info@kahoa.shop",
                     "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}},
-       "areaServed": [{"@type": "City", "name": c} for c in ["Austin", "Round Rock", "Manor", "Pflugerville", "Cedar Park", "Georgetown", "Dripping Springs"]],
+       "areaServed": [{"@type": "City", "name": c} for c in service.get("area", ["Austin", "Round Rock", "Manor", "Pflugerville", "Cedar Park", "Georgetown", "Dripping Springs"])],
        "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": service['low'], **({"highPrice": service['high']} if service.get('high') else {})},
        "url": url},
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in faqs]},
@@ -59,6 +59,16 @@ def fig(src, w, h, alt, cap, crop=None):
 BOOKB = '<a class=btn-gold href=/vip-cart.html>Book now</a><a class=btn-line href="/coffee-cart.html#cc-inquire">Get a free quote</a>'
 BOOK = '<a class=btn-gold href=/vip-cart.html>Check your date</a><a class=btn-line href="/coffee-cart.html#cc-inquire">Get a free quote</a>'
 urls = []
+EV_BTNS = '<a class=btn-gold href="/events.html#ev-inquire">Request a quote</a><a class=btn-line href=/events.html>See brand packages</a>'
+EV_PKGS = ('<p><strong>Three packages:</strong> the Hosted Coffee Bar from $3,500 (about 4 hours, 3 baristas, no guest cap, up to 250 to 300 cups an hour), the Signature Brand Activation (about 6 hours, fully custom-printed cups, 2 signature drinks, a branded bar front) and the Flagship Festival Takeover (8-hour days, 4 baristas, 2-day minimum). Signature and Flagship are quoted on their own, based on guests, hours, menu and date. Prices are before 8.25% sales tax. SXSW, ACL and Formula 1 weekends, and bookings made less than 14 days out, add 15%. Travel is free within 30 miles of Austin, then $1.50 a mile.</p>'
+           '<p>See every option on our <a href=/events.html>brand events page</a>, or request a quote and we\'ll reply within one business day.</p>')
+EV_WHAT = ('<h2>What we bring</h2><ul>'
+           '<li><strong>Baristas and a full bar.</strong> Espresso drinks, Kifaru Spice Cold Brew and Kifaru Spice Nitro on tap.</li>'
+           '<li><strong>Your brand everywhere.</strong> Custom printed cups, menu cards, signage and a branded signature drink.</li>'
+           '<li><strong>A shareable moment.</strong> Our latte art printer puts your logo or campaign art on the foam of every latte.</li>'
+           '<li><strong>A recap afterward.</strong> Cups served, the peak hour and photos from the day, for your team\'s report.</li></ul>')
+def disclaim(names):
+    return f'<p class=note>{names} are trademarks of their respective owners. Kahoa Coffee is not affiliated with or endorsed by them. We serve private brand and corporate events held around these weeks.</p>'
 
 # 1. Corporate / office
 urls.append(page('corporate-coffee-catering-austin',
@@ -147,6 +157,7 @@ urls.append(page('sxsw-coffee-catering',
  '<p>See every option on our <a href=/events.html>brand events page</a>, or request a quote and we\'ll reply within one business day.</p>',
  '<h2>Book early</h2>',
  '<p>Custom cups need to be ordered about 4 weeks ahead, so for SXSW the real deadline is mid-February. Peak-week dates fill first, and we only run so many bars at once. If you\'re planning an activation, reach out now and we\'ll hold your dates while you finalize.</p>',
+ disclaim('SXSW'),
  ]),
  [('When is SXSW 2027?', 'SXSW 2027 runs March 15 to 21, 2027 in Austin, Texas.'),
   ('How much does a coffee bar for a SXSW activation cost?', 'Kahoa\'s Hosted Coffee Bar starts at $3,500 (about 4 hours, 3 baristas). SXSW week carries a 15% peak-week premium. Signature and Flagship activations get a custom quote within 1 business day.'),
@@ -188,4 +199,125 @@ urls.append(page('nitro-cold-brew-catering-austin',
  ('Put nitro on tap at your event', 'Book a coffee cart with Kifaru Spice Nitro online, or ask for a free quote.'),
  {'name': 'Nitro cold brew catering in Austin', 'type': 'Nitro cold brew catering', 'low': '500', 'high': '1850'},
  ('kahoa-guests-nitro-tap.webp',), BOOK))
+
+# 5. ACL Fest 2027
+urls.append(page('acl-fest-brand-activation-coffee',
+ 'ACL Fest 2027 Brand Activation Coffee Bar | Austin | Kahoa Coffee',
+ 'Branded coffee bars for brand houses, lounges and parties during ACL Fest 2027 (October 1 to 3 and 8 to 10) in Austin. Kenyan cold brew, nitro and custom cups. From $3,500.',
+ 'ACL Fest brand activation, ACL Fest 2027 activation, Austin City Limits brand activation coffee, ACL week coffee bar, experiential marketing Austin ACL, ACL Fest party catering coffee',
+ 'ACL Fest 2027 &middot; Oct 1&ndash;3 &amp; 8&ndash;10', 'Coffee for your <em>ACL Fest</em> activation',
+ 'A branded coffee bar for the two biggest weekends of Austin\'s fall, built to pull people in before, between and after the music.',
+ 'Kahoa runs branded coffee bars for brand houses, lounges, hospitality suites and parties during ACL Fest weeks in Austin: espresso, Kifaru Spice Cold Brew and Nitro on tap, custom cups and your logo on the foam. The Hosted Coffee Bar starts at $3,500 for about 4 hours with 3 baristas and no guest cap. ACL Fest 2027 runs October 1 to 3 and October 8 to 10, and ACL weekends carry a 15% peak-week premium.',
+ ''.join([
+ '<h2>Why coffee works during ACL</h2>',
+ '<p>ACL weekends start early and end late. Guests at a brand house or rooftop party want a real coffee to get going, and a cold one when the afternoon heats up. A coffee bar gives people a reason to walk into your space, stay for a conversation and leave holding a cup with your logo on it.</p>',
+ fig('kahoa-festival-booth-line.webp', 1400, 1867, 'A long line of guests at the Kahoa Coffee booth at an Austin coffee festival', 'A coffee line at the Austin Coffee Festival, where we served around 2,000 cups over two days.', '1400/1150'),
+ EV_WHAT,
+ '<h2>Two weekends, one plan</h2>',
+ '<p>ACL Fest runs two weekends in a row, so many brands activate on both. We can quote a single day, one weekend or both, and keep the same menu, cups and signage across all of it. Iced drinks and nitro move fastest in early October, so we plan the menu around cold drinks first.</p>',
+ '<h2>Packages</h2>', EV_PKGS,
+ '<h2>Book early</h2>',
+ '<p>Custom cups take about 4 weeks to make, so plan to lock your design by late August. ACL weekends are peak dates for every event vendor in Austin, and we only run so many bars at once. If your dates are set, ask for a quote now and we\'ll hold them while you finalize.</p>',
+ disclaim('Austin City Limits Music Festival and ACL Fest'),
+ ]),
+ [('When is ACL Fest 2027?', 'ACL Fest 2027 is set for two weekends in Zilker Park, Austin: October 1 to 3 and October 8 to 10, 2027.'),
+  ('How much does a coffee bar for an ACL activation cost?', 'Kahoa\'s Hosted Coffee Bar starts at $3,500 (about 4 hours, 3 baristas, no guest cap). ACL weekends carry a 15% peak-week premium. Signature and Flagship activations get a custom quote within 1 business day.'),
+  ('Do you serve inside Zilker Park during the festival?', 'We serve private brand and corporate events held around ACL weeks, such as brand houses, lounges, hospitality suites and parties. Vendors inside the festival grounds are chosen by the festival organizers.'),
+  ('Can you do both ACL weekends?', 'Yes. We can quote one day, one weekend or both, with the same branded cups, menu and signage throughout.'),
+  ('Can you put our logo on the cups?', 'Yes. Custom printed cups are $0.75 per cup with a 600-cup minimum ($450) and take about 4 weeks. Our latte art printer can also put your logo on the foam of each latte.')],
+ [('/events.html', 'Brand activations and Hosted Coffee Bars'), ('/f1-austin-coffee-catering.html', 'Coffee for F1 week in Austin'), ('/sxsw-coffee-catering.html', 'SXSW 2027 coffee bars')],
+ ('Hold your ACL dates', 'Tell us about your activation and we\'ll send a quote within one business day.', EV_BTNS),
+ {'name': 'ACL Fest brand activation coffee bar', 'type': 'Event coffee catering', 'low': '3500'},
+ ('kahoa-festival-booth-line.webp',), EV_BTNS))
+
+# 6. F1 Austin 2027
+urls.append(page('f1-austin-coffee-catering',
+ 'F1 Austin 2027 Coffee Catering & Brand Activations | COTA Week | Kahoa',
+ 'Branded coffee bars for hospitality suites, brand activations and parties during United States Grand Prix week in Austin (October 22 to 24, 2027). Kenyan cold brew and nitro. From $3,500.',
+ 'F1 Austin coffee catering, COTA coffee catering, United States Grand Prix brand activation, F1 week Austin activation, Formula 1 Austin hospitality coffee, experiential marketing F1 Austin',
+ 'F1 Week Austin &middot; Oct 22&ndash;24, 2027', 'Coffee for <em>F1 week</em> in Austin',
+ 'A premium coffee bar for hospitality suites, brand activations and race-week parties, from downtown to Circuit of the Americas.',
+ 'Kahoa brings branded coffee bars to hospitality suites, corporate events, brand activations and parties during United States Grand Prix week in Austin, including events near Circuit of the Americas. Expect espresso, Kifaru Spice Cold Brew and Nitro on tap, custom cups and your logo on the foam. The Hosted Coffee Bar starts at $3,500, and Formula 1 weekends carry a 15% peak-week premium. The 2027 race weekend is October 22 to 24.',
+ ''.join([
+ '<h2>Built for race-week hospitality</h2>',
+ '<p>F1 week brings guests who expect the details to be right. A barista-made latte with your logo printed on the foam, served from a branded bar, fits right in next to the rest of a premium hospitality setup. It also keeps guests in your suite or lounge longer, which is the point.</p>',
+ fig('kahoa-guests-nitro-tap.webp', 1400, 1867, 'Guests gathered at the Kahoa Coffee nitro tap at an Austin event', 'Kifaru Spice Nitro on tap. People gather around it.', '1400/1100'),
+ EV_WHAT,
+ '<h2>Where we serve during F1 week</h2>',
+ '<p>We work private events across Austin during race week: downtown brand activations, corporate hospitality suites, client dinners, watch parties and team or sponsor events. Circuit of the Americas is within our service area. For anything on the track property, the venue and event organizers set the rules for outside vendors, so we work through you and your venue contact to get set up.</p>',
+ '<h2>Packages</h2>', EV_PKGS,
+ '<h2>Book early</h2>',
+ '<p>Race week is one of the busiest weeks of the year in Austin, and Formula 1 weekends carry our 15% peak-week premium. Custom cups take about 4 weeks to make, so plan your design by late September. If your dates are set, request a quote now and we\'ll hold them.</p>',
+ disclaim('Formula 1, F1 and United States Grand Prix'),
+ ]),
+ [('When is the 2027 United States Grand Prix in Austin?', 'The 2027 United States Grand Prix weekend at Circuit of the Americas in Austin is scheduled for October 22 to 24, 2027.'),
+  ('How much does a coffee bar for an F1 week event cost?', 'Kahoa\'s Hosted Coffee Bar starts at $3,500 (about 4 hours, 3 baristas, no guest cap). Formula 1 weekends carry a 15% peak-week premium. Signature and Flagship activations get a custom quote within 1 business day.'),
+  ('Do you serve at Circuit of the Americas?', 'Circuit of the Americas is within our service area. Events on the track property follow the venue\'s rules for outside vendors, so we coordinate through you and your venue contact.'),
+  ('Can you serve a hospitality suite for several days?', 'Yes. We run multi-day events and can quote the full race weekend.'),
+  ('Can you brand the coffee bar for our company?', 'Yes: custom printed cups, menu cards, signage, a branded signature drink and a latte art printer that puts your logo on every latte.')],
+ [('/events.html', 'Brand activations and Hosted Coffee Bars'), ('/acl-fest-brand-activation-coffee.html', 'Coffee for your ACL Fest activation'), ('/corporate-coffee-catering-austin.html', 'Corporate coffee catering in Austin')],
+ ('Hold your race-week dates', 'Tell us about your event and we\'ll send a quote within one business day.', EV_BTNS),
+ {'name': 'F1 week coffee bar for hospitality and brand activations', 'type': 'Event coffee catering', 'low': '3500'},
+ ('kahoa-guests-nitro-tap.webp',), EV_BTNS))
+
+# 7. Rodeo Austin 2027
+urls.append(page('rodeo-austin-coffee-catering',
+ 'Rodeo Austin 2027 Coffee Catering & Brand Activations | Kahoa Coffee',
+ 'Coffee bars for sponsor events, brand activations and parties around Rodeo Austin 2027 (March 12 to 27). Espresso, Kenyan cold brew and nitro. Coffee cart from $500, brand bars from $3,500.',
+ 'Rodeo Austin coffee catering, Rodeo Austin brand activation, Rodeo Austin 2027 sponsor event, coffee cart Rodeo Austin, Texas rodeo event coffee bar, experiential marketing Austin March',
+ 'Rodeo Austin 2027 &middot; March 12&ndash;27', 'Coffee for <em>Rodeo Austin</em> season',
+ 'A Texas-sized coffee bar for sponsor nights, client events and parties during Rodeo Austin.',
+ 'Kahoa brings coffee bars to sponsor events, client hospitality, brand activations and parties around Rodeo Austin. Smaller events can book a coffee cart from $500. Brand activations start at $3,500 for the Hosted Coffee Bar: about 4 hours, 3 baristas and no guest cap. Rodeo Austin 2027 runs March 12 to 27 and overlaps with SXSW (March 15 to 21), so March dates fill fast.',
+ ''.join([
+ '<h2>Two ways to bring coffee to rodeo season</h2>',
+ '<p><strong>For client nights and smaller sponsor events,</strong> our coffee cart packages run from $500 to $1,850 and cover about 30 to 150+ guests. <strong>For brand activations and big public crowds,</strong> our brand packages start at $3,500 and are built for hundreds of cups an hour.</p>',
+ fig('kahoa-team-festival-booth.webp', 1400, 1050, 'The Kahoa Coffee team at their festival booth with cold brew taps and Kenyan coffee', 'The Kahoa team at a festival booth, with Kifaru Spice Cold Brew on tap.'),
+ EV_WHAT,
+ '<h2>Coffee cart packages</h2>', PKG_TABLE,
+ '<h2>Brand activation packages</h2>', EV_PKGS,
+ '<h2>March is the busiest month</h2>',
+ '<p>Rodeo Austin and SXSW share the middle of March in 2027, so our calendar fills from both sides. Custom cups take about 4 weeks to make, so plan your design by mid-February. If you know your dates, reach out now.</p>',
+ disclaim('Rodeo Austin'),
+ ]),
+ [('When is Rodeo Austin 2027?', 'Rodeo Austin 2027 runs March 12 to 27, 2027 at the Travis County Expo Center in Austin.'),
+  ('How much does a coffee bar for a Rodeo Austin event cost?', 'Coffee cart packages start at $500 for smaller events. Brand activations start at $3,500 for the Hosted Coffee Bar (about 4 hours, 3 baristas, no guest cap). Prices are before 8.25% sales tax.'),
+  ('Do you serve inside the Rodeo Austin fairgrounds?', 'We serve private sponsor, client and brand events around Rodeo Austin. Vendors inside the fairgrounds are chosen by Rodeo Austin, so for anything on site we coordinate through you and the event organizers.'),
+  ('Can you serve during SXSW and Rodeo Austin at the same time?', 'Both events overlap in mid-March, and we only run so many bars at once. Book early to hold your dates.'),
+  ('Can you add our logo?', 'Yes. Custom printed cups are $0.75 per cup with a 600-cup minimum ($450) and take about 4 weeks. Custom logo sleeves and a latte art printer are also available.')],
+ [('/coffee-cart.html', 'All coffee cart packages and the full drink menu'), ('/events.html', 'Brand activations and Hosted Coffee Bars'), ('/sxsw-coffee-catering.html', 'SXSW 2027 coffee bars')],
+ ('Hold your March dates', 'Tell us about your event and we\'ll send a quote within one business day.', EV_BTNS),
+ {'name': 'Rodeo Austin event coffee catering', 'type': 'Event coffee catering', 'low': '500'},
+ ('kahoa-team-festival-booth.webp',), EV_BTNS))
+
+# 8. San Antonio brand activations
+urls.append(page('san-antonio-brand-activation-coffee',
+ 'Brand Activation Coffee Bar San Antonio | Fiesta, Conventions & Events | Kahoa',
+ 'Branded coffee bars for brand activations, conventions, Fiesta San Antonio 2027 (April 15 to 25) events and corporate parties in San Antonio. Kenyan cold brew and nitro. From $3,500.',
+ 'brand activation San Antonio, experiential marketing San Antonio, coffee catering San Antonio, Fiesta San Antonio brand activation, San Antonio convention coffee bar, coffee cart San Antonio corporate',
+ 'San Antonio &middot; Fiesta 2027: April 15&ndash;25', 'Brand activation coffee bars in <em>San Antonio</em>',
+ 'The same branded coffee bar we run at Austin\'s biggest weeks, brought down I-35 for your San Antonio event.',
+ 'Kahoa brings branded coffee bars to brand activations, conventions, corporate events and parties in San Antonio: baristas, espresso drinks, Kifaru Spice Cold Brew and Nitro on tap, custom cups and your logo on the foam. The Hosted Coffee Bar starts at $3,500 for about 4 hours with 3 baristas and no guest cap. Travel is free within 30 miles of Austin, then $1.50 a mile, and it\'s included in your quote.',
+ ''.join([
+ '<h2>Big weeks in San Antonio</h2><ul>',
+ '<li><strong>Fiesta San Antonio, April 15 to 25, 2027.</strong> Eleven days of parades, parties and celebrations across the city.</li>',
+ '<li><strong>San Antonio Stock Show &amp; Rodeo, February 11 to 28, 2027.</strong> Weeks of sponsor nights and client hospitality.</li>',
+ '<li><strong>Conventions, trade shows and corporate events</strong> all year, where a coffee bar draws people to your booth.</li></ul>',
+ fig('kahoa-festival-booth-line.webp', 1400, 1867, 'A long line of guests at the Kahoa Coffee booth at a Texas coffee festival', 'A coffee line at the Austin Coffee Festival, where we served around 2,000 cups over two days.', '1400/1150'),
+ EV_WHAT,
+ '<h2>Packages</h2>', EV_PKGS,
+ '<h2>Smaller events in San Antonio</h2>',
+ '<p>Planning an office morning, a wedding or a private party instead? Our <a href=/coffee-cart.html>coffee cart packages</a> start at $500 and also travel to San Antonio, New Braunfels and San Marcos. Mileage beyond 30 miles of Austin is added to your quote.</p>',
+ '<h2>Book early</h2>',
+ '<p>Custom cups take about 4 weeks to make. For Fiesta, that means locking your design by mid-March. Request a quote and we\'ll reply within one business day.</p>',
+ disclaim('Fiesta and Fiesta San Antonio'),
+ ]),
+ [('Do you do brand activations in San Antonio?', 'Yes. Kahoa brings its brand activation coffee bar to San Antonio, New Braunfels, San Marcos and across Central Texas. The Hosted Coffee Bar starts at $3,500.'),
+  ('Do you charge travel to San Antonio?', 'Travel is free within 30 miles of Austin, then $1.50 a mile. We include it in your quote so there are no surprises.'),
+  ('When is Fiesta San Antonio 2027?', 'Fiesta San Antonio 2027 runs April 15 to 25, 2027.'),
+  ('Can you serve a convention or trade show booth in San Antonio?', 'Yes. A coffee bar at your booth brings people in and keeps them there long enough to talk. We can quote single days or the full show.'),
+  ('Can you brand the cups with our logo?', 'Yes. Custom printed cups are $0.75 per cup with a 600-cup minimum ($450) and take about 4 weeks. We also offer menu cards, signage, a branded signature drink and a latte art printer.')],
+ [('/events.html', 'Brand activations and Hosted Coffee Bars'), ('/coffee-cart.html', 'Coffee cart packages, including San Antonio'), ('/corporate-coffee-catering-austin.html', 'Corporate coffee catering')],
+ ('Bring the coffee bar to San Antonio', 'Tell us about your event and we\'ll send a quote within one business day.', EV_BTNS),
+ {'name': 'Brand activation coffee bar in San Antonio', 'type': 'Event coffee catering', 'low': '3500', 'area': ['San Antonio', 'New Braunfels', 'San Marcos', 'Austin']},
+ ('kahoa-festival-booth-line.webp',), EV_BTNS))
 print('\n'.join(urls))
