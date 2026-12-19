@@ -86,7 +86,8 @@ urls.append(page('corporate-coffee-catering-austin',
  '<li><strong>Employee and client appreciation.</strong> A thank-you people remember, without a long planning cycle.</li>',
  '<li><strong>Trade shows and conferences.</strong> A coffee line pulls people to your booth and keeps them there long enough to talk.</li>',
  '<li><strong>Launches, open houses and holiday parties.</strong> Add your logo to sleeves, cups or the foam itself.</li></ul>',
- fig('kahoa-guests-nitro-tap.webp', 1400, 1867, 'Guests gathered at the Kahoa Coffee nitro tap at an Austin event', 'Kifaru Spice Nitro on tap. People gather around it.', '1400/1100'),
+ fig('kahoa-office-cart-barista.webp', 1400, 1867, 'A Kahoa barista making drinks at the Kahoa coffee cart during a corporate event in a downtown Austin high-rise', 'Our coffee cart at a corporate event in downtown Austin.', '1400/1500'),
+ '<figure><video src="/kahoa-office-cart-views.mp4" poster="/kahoa-office-cart-views-poster.jpg" width=540 height=960 autoplay muted loop playsinline preload=none style="display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:10px" aria-label="Short video of a Kahoa barista grinding and brewing coffee at an office event"></video><figcaption style="text-align:center">Coffee with a view, at an office event in Austin.</figcaption></figure>',
  '<h2>Packages and prices</h2>', PKG_TABLE,
  '<h2>Put your brand on every cup</h2>',
  '<p>For company events we can put your logo or message almost anywhere: custom logo sleeves ($150 for up to 250 guests), logo stickers on cups, fully printed cups, and our latte art printer, which prints your logo onto the milk foam of each latte in seconds. The printer is $175, or included with Full Experience.</p>',
@@ -101,7 +102,7 @@ urls.append(page('corporate-coffee-catering-austin',
  [('/coffee-cart.html', 'All coffee cart packages and the full drink menu'), ('/events.html', 'Brand activations and Hosted Coffee Bars'), ('/nitro-cold-brew-catering-austin.html', 'Nitro cold brew catering in Austin')],
  ('Bring the coffee bar to your office', 'Pick a package and book online in minutes, or ask for a quote your team can approve.'),
  {'name': 'Corporate coffee catering in Austin', 'type': 'Corporate coffee catering', 'low': '500', 'high': '1850'},
- ('kahoa-guests-nitro-tap.webp',), BOOK))
+ ('kahoa-office-cart-barista.webp',), BOOK))
 
 # 2. Wedding
 urls.append(page('wedding-coffee-cart-austin',
@@ -241,7 +242,7 @@ urls.append(page('f1-austin-coffee-catering',
  ''.join([
  '<h2>Built for race-week hospitality</h2>',
  '<p>F1 week brings guests who expect the details to be right. A barista-made latte with your logo printed on the foam, served from a branded bar, fits right in next to the rest of a premium hospitality setup. It also keeps guests in your suite or lounge longer, which is the point.</p>',
- fig('kahoa-guests-nitro-tap.webp', 1400, 1867, 'Guests gathered at the Kahoa Coffee nitro tap at an Austin event', 'Kifaru Spice Nitro on tap. People gather around it.', '1400/1100'),
+ fig('kahoa-office-cart-lake-view.webp', 1400, 1050, 'The Kahoa coffee cart set up in a high-rise office overlooking Lady Bird Lake in Austin', 'Our cart set up for a corporate event above Lady Bird Lake.'),
  EV_WHAT,
  '<h2>Where we serve during F1 week</h2>',
  '<p>We work private events across Austin during race week: downtown brand activations, corporate hospitality suites, client dinners, watch parties and team or sponsor events. Circuit of the Americas is within our service area. For anything on the track property, the venue and event organizers set the rules for outside vendors, so we work through you and your venue contact to get set up.</p>',
@@ -258,7 +259,7 @@ urls.append(page('f1-austin-coffee-catering',
  [('/events.html', 'Brand activations and Hosted Coffee Bars'), ('/acl-fest-brand-activation-coffee.html', 'Coffee for your ACL Fest activation'), ('/corporate-coffee-catering-austin.html', 'Corporate coffee catering in Austin')],
  ('Hold your race-week dates', 'Tell us about your event and we\'ll send a quote within one business day.', EV_BTNS),
  {'name': 'F1 week coffee bar for hospitality and brand activations', 'type': 'Event coffee catering', 'low': '3500'},
- ('kahoa-guests-nitro-tap.webp',), EV_BTNS))
+ ('kahoa-office-cart-lake-view.webp',), EV_BTNS))
 
 # 7. Rodeo Austin 2027
 urls.append(page('rodeo-austin-coffee-catering',
@@ -302,7 +303,7 @@ urls.append(page('san-antonio-brand-activation-coffee',
  '<li><strong>Fiesta San Antonio, April 15 to 25, 2027.</strong> Eleven days of parades, parties and celebrations across the city.</li>',
  '<li><strong>San Antonio Stock Show &amp; Rodeo, February 11 to 28, 2027.</strong> Weeks of sponsor nights and client hospitality.</li>',
  '<li><strong>Conventions, trade shows and corporate events</strong> all year, where a coffee bar draws people to your booth.</li></ul>',
- fig('kahoa-festival-booth-line.webp', 1400, 1867, 'A long line of guests at the Kahoa Coffee booth at a Texas coffee festival', 'A coffee line at the Austin Coffee Festival, where we served around 2,000 cups over two days.', '1400/1150'),
+ fig('kahoa-office-cart-team.webp', 1400, 1867, 'Two members of the Kahoa Coffee team smiling behind the Kahoa coffee cart', 'The Kahoa team behind our coffee cart at a corporate event.', '1400/1500'),
  EV_WHAT,
  '<h2>Packages</h2>', EV_PKGS,
  '<h2>Smaller events in San Antonio</h2>',
@@ -319,5 +320,5 @@ urls.append(page('san-antonio-brand-activation-coffee',
  [('/events.html', 'Brand activations and Hosted Coffee Bars'), ('/coffee-cart.html', 'Coffee cart packages, including San Antonio'), ('/corporate-coffee-catering-austin.html', 'Corporate coffee catering')],
  ('Bring the coffee bar to San Antonio', 'Tell us about your event and we\'ll send a quote within one business day.', EV_BTNS),
  {'name': 'Brand activation coffee bar in San Antonio', 'type': 'Event coffee catering', 'low': '3500', 'area': ['San Antonio', 'New Braunfels', 'San Marcos', 'Austin']},
- ('kahoa-festival-booth-line.webp',), EV_BTNS))
+ ('kahoa-office-cart-team.webp',), EV_BTNS))
 print('\n'.join(urls))
