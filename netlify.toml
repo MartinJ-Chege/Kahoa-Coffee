@@ -90,3 +90,13 @@
   from = "/team"
   to = "/ship.html"
   status = 301
+
+[[redirects]]
+  from = "/dell"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/dell.html"
+  to = "/"
+  status = 301
