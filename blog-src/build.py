@@ -55,7 +55,7 @@ def head(title, desc, url, og, og_alt, kw, typ, ld):
 </head><body>
 {part('nav')}
 '''
-TAIL = '\n' + part('footer') + '\n</body></html>\n'
+TAIL = '\n' + part('footer') + '\n<script src="/kahoa-nav.js?v=1" defer></script>\n</body></html>\n'
 ORG = {"@type": "Organization", "name": "Kahoa Coffee", "url": SITE, "logo": {"@type": "ImageObject", "url": SITE + "/kahoalogo.png"}}
 def person(a):
     return {"@type": "Person", "name": a['name'], "jobTitle": a['role'], "url": SITE + a['url'], "image": SITE + a['image']}

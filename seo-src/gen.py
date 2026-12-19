@@ -45,7 +45,7 @@ def page(slug, title, desc, kw, eyebrow, h1, lede, answer, body, faqs, related, 
       '<h2>Frequently asked questions</h2><div class=faq>' + ''.join(f'<details><summary>{e(q)}</summary><p>{a}</p></details>' for q, a in faqs) + '</div></main>\n'
       f'<section class=cta-band><h2>{cta[0]}</h2><p>{cta[1]}</p><div class=btnrow>{cta[2] if len(cta)>2 else BOOKB}</div></section>\n'
       '<div class=related><h2>Keep reading</h2>' + ''.join(f'<a href="{h}">{t} &rarr;</a>' for h, t in related) + '</div>\n' + FOOT +
-      '\n<script src="/kahoa-track.js?v=1" defer></script>\n</body></html>\n')
+      '\n<script src="/kahoa-track.js?v=1" defer></script>\n<script src=\"/kahoa-nav.js?v=1\" defer></script>\n</body></html>\n')
     open(os.path.join(REPO, slug + '.html'), 'w').write(out)
     return url
 
