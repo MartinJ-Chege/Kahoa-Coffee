@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesale Partner Account | Kahoa Coffee Austin</title>
+<meta name="description" content="Apply for a Kahoa Coffee wholesale partner account: Kifaru cold brew and nitro kegs with a kegerator we install and maintain, and Kenyan coffee beans roasted in Texas. Order online any time.">
+<link rel="canonical" href="https://kahoa.shop/partners.html">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/partner.css?v=1">
+</head>
+<body>
+<header class="pt-top">
+  <a class="logo" href="/"><img src="/kahoa-logo-transparent.png" alt="Kahoa Coffee" width="140" height="34"></a>
+  <a class="btn small line" style="color:var(--gold);border-color:var(--gold)" href="#signin">Partner sign in</a>
+</header>
+
+<section class="pt-hero">
+  <span class="eyebrow">Kahoa Wholesale Partners</span>
+  <h1>Kenyan coffee on tap, <em>handled for you</em></h1>
+  <p>Kifaru cold brew and nitro kegs, a kegerator we install and maintain, and fresh beans from our family's farm in Kenya, roasted here in Texas. One partner account to order, pay and track it all.</p>
+  <div class="btns"><a class="btn" href="#apply">Apply for an account</a><a class="btn line" href="#signin">I'm already a partner</a></div>
+</section>
+
+<section class="sec"><div class="wrap">
+  <div class="grid3">
+    <div class="card"><h3>Kegs, delivered</h3><p class="muted">Kifaru Spice Cold Brew and Kifaru Spice Nitro in 5-gallon kegs, delivered ready to tap. Set a standing order and we keep you stocked.</p></div>
+    <div class="card"><h3>We take care of the equipment</h3><p class="muted">We install the kegerator and taps and handle all maintenance, repairs and line cleaning. The lease is waived at 2 or more kegs a month.</p></div>
+    <div class="card"><h3>Beans at partner prices</h3><p class="muted">Nairobi Sunrise, Savanna Gold and Ngong Dark Reserve in 5 lb cases, whole bean or ground, with volume pricing that drops as you grow.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" style="background:var(--cream)"><div class="wrap">
+  <h2 class="center">How it works</h2>
+  <p class="center muted" style="margin-bottom:22px">Most partners are ordering within a day of applying.</p>
+  <div class="steps">
+    <div><b>Apply</b>Tell us about your business. It takes 2 minutes.</div>
+    <div><b>Get approved</b>We review it personally and email you a sign-in link.</div>
+    <div><b>Sign and set up</b>Sign the partner agreement online and save a card, or choose to pay per order.</div>
+    <div><b>Order any time</b>Pick kegs and beans, choose a delivery date, set a standing order.</div>
+  </div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap" style="max-width:760px">
+  <span class="eyebrow">Apply</span>
+  <h2>Apply for a partner account</h2>
+  <p class="muted">Partner pricing, the agreement and ordering open up as soon as you're approved. We usually reply within 1 business day.</p>
+  <form id="apply-form" novalidate>
+    <div class="row">
+      <label class="f">Business name <span class="req">*</span><input name="business" required autocomplete="organization"></label>
+      <label class="f">Type of business<select name="biz_type"><option value="">Choose one</option><option>Cafe / coffee shop</option><option>Restaurant</option><option>Bar / brewery</option><option>Office / workplace</option><option>Hotel / venue</option><option>Grocery / market</option><option>Gym / studio</option><option>Other</option></select></label>
+    </div>
+    <div class="row">
+      <label class="f">Your name <span class="req">*</span><input name="contact" required autocomplete="name"></label>
+      <label class="f">Email <span class="req">*</span><input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <div class="row">
+      <label class="f">Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="f">Delivery address<input name="address" autocomplete="street-address"></label>
+    </div>
+    <div class="row">
+      <label class="f">City<input name="city" autocomplete="address-level2"></label>
+      <div class="row" style="gap:10px"><label class="f">State<input name="state" value="TX" autocomplete="address-level1"></label><label class="f">ZIP<input name="zip" inputmode="numeric" autocomplete="postal-code"></label></div>
+    </div>
+    <label class="f" style="margin-bottom:4px">What are you interested in?</label>
+    <label class="chk"><input type="checkbox" name="wants_kegs" checked> Kifaru cold brew / nitro kegs</label>
+    <div id="keg-more" class="row" style="margin-left:30px">
+      <label class="f">Kegs per month, roughly<select name="est_kegs"><option>1 keg</option><option selected>2 kegs</option><option>3 to 4 kegs</option><option>5+ kegs</option><option>Not sure yet</option></select></label>
+      <label class="chk" style="margin-top:22px"><input type="checkbox" name="wants_kegerator" checked> We need a kegerator from Kahoa</label>
+    </div>
+    <label class="chk"><input type="checkbox" name="wants_beans"> Wholesale coffee beans</label>
+    <div id="bean-more" class="row hide" style="margin-left:30px">
+      <label class="f">Pounds per month, roughly<select name="est_lbs"><option>Under 50 lb</option><option>50 to 150 lb</option><option>150+ lb</option><option>Not sure yet</option></select></label>
+    </div>
+    <label class="f">Texas resale certificate number (optional)<input name="resale_cert" placeholder="If you resell our kegs, so we don't charge sales tax"></label>
+    <label class="f">Anything else we should know?<textarea name="notes" placeholder="Your hours, how you plan to serve it, when you'd like to start"></textarea></label>
+    <div id="apply-msg" class="msg"></div>
+    <button class="btn" id="apply-btn" type="submit">Send my application</button>
+  </form>
+</div></section>
+
+<section class="sec" id="signin" style="background:var(--cream)"><div class="wrap" style="max-width:560px">
+  <span class="eyebrow">Partners</span>
+  <h2>Sign in to your account</h2>
+  <p class="muted">Enter the email on your partner account. We'll send you a one-tap sign-in link, so there's no password to remember.</p>
+  <form id="login-form" novalidate>
+    <label class="f">Email<input name="email" type="email" required autocomplete="email"></label>
+    <div id="login-msg" class="msg"></div>
+    <button class="btn dark" id="login-btn" type="submit">Email me a sign-in link</button>
+  </form>
+</div></section>
+
+<div class="foot">Kahoa Coffee LLC · Austin, Texas · <a href="mailto:info@kahoa.shop">info@kahoa.shop</a> · (512) 956-4807<br><a href="/keg-program.html">Keg program</a> · <a href="/wholesale.html">Wholesale</a> · <a href="/">kahoa.shop</a></div>
+
+<script>
+(function(){
+  var W='https://kahoa-checkoutout.chegekibuthu1.workers.dev/partner/';
+  function post(a,b){return fetch(W+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{ok:false,error:'Something went wrong. Please try again.'}})})}
+  function msg(id,t,ok){var m=document.getElementById(id);m.className='msg '+(ok?'ok':'err');m.textContent=t;}
+  var f=document.getElementById('apply-form');
+  f.wants_kegs.onchange=function(){document.getElementById('keg-more').classList.toggle('hide',!this.checked)};
+  f.wants_beans.onchange=function(){document.getElementById('bean-more').classList.toggle('hide',!this.checked)};
+  f.onsubmit=function(e){e.preventDefault();
+    var d={};['business','biz_type','contact','email','phone','address','city','state','zip','est_kegs','est_lbs','resale_cert','notes'].forEach(function(k){d[k]=(f[k].value||'').trim()});
+    ['wants_kegs','wants_beans','wants_kegerator'].forEach(function(k){d[k]=f[k].checked});
+    if(!d.wants_kegs){d.wants_kegerator=false;d.est_kegs=''} if(!d.wants_beans)d.est_lbs='';
+    if(!d.business||!d.contact||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){msg('apply-msg','Please add your business name, your name and a valid email.');return}
+    var b=document.getElementById('apply-btn');b.disabled=true;b.textContent='Sending...';
+    post('apply',d).then(function(r){
+      if(r.ok){f.querySelectorAll('input,select,textarea,button').forEach(function(x){x.disabled=true});
+        msg('apply-msg',r.existing?'You already have an application or account with this email. If you are approved, we just emailed you a sign-in link.':'Thank you! Your application is in. We will email '+d.email+' within 1 business day, usually sooner, with your sign-in link.',true);b.textContent='Application sent';}
+      else{msg('apply-msg',r.error||'Something went wrong. Please try again.');b.disabled=false;b.textContent='Send my application'}
+    }).catch(function(){msg('apply-msg','Could not reach Kahoa. Check your connection and try again.');b.disabled=false;b.textContent='Send my application'});
+  };
+  var l=document.getElementById('login-form');
+  l.onsubmit=function(e){e.preventDefault();var em=(l.email.value||'').trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg('login-msg','Enter a valid email.');return}
+    var b=document.getElementById('login-btn');b.disabled=true;b.textContent='Sending...';
+    post('login',{email:em}).then(function(r){b.disabled=false;b.textContent='Email me a sign-in link';
+      if(r.pending)msg('login-msg','Your application is still being reviewed. We will email your sign-in link as soon as you are approved.',true);
+      else msg('login-msg','If '+em+' has an approved partner account, a sign-in link is on its way. Check your inbox (and spam) in a minute.',true);
+    }).catch(function(){b.disabled=false;b.textContent='Email me a sign-in link';msg('login-msg','Could not reach Kahoa. Please try again.')});
+  };
+})();
+</script>
+<script src="/kahoa-track.js?v=1" defer></script>
+</body>
+</html>

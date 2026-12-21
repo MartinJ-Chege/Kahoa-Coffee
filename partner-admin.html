@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Admin | Kahoa Coffee</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/partner.css?v=1">
+<style>
+.pcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:14px}
+.pcard.hl{border:2px solid var(--gold)}
+.pcard h3{margin:0 0 2px;font-size:22px}
+.pcard .meta{font-size:13px;color:var(--text-mid);margin:4px 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.acts select{width:auto;margin:0;padding:8px}
+.acts label{font-size:13px;display:flex;gap:6px;align-items:center}
+.acts input[type=checkbox]{width:18px;height:18px;margin:0}
+</style>
+</head>
+<body>
+<header class="pt-top"><a class="logo" href="/"><img src="/kahoa-logo-transparent.png" alt="Kahoa Coffee" width="140" height="34"></a><div class="who">Partner admin</div></header>
+<div class="wrap" style="padding:26px 20px 40px">
+  <div id="nokey" class="hide"><h2>Partner admin</h2><p class="muted">Open this page from the link in your partner application emails, or paste your admin key.</p><input id="keyin" placeholder="Admin key"><button class="btn small" id="keybtn" style="margin-top:10px">Open</button></div>
+  <div id="app" class="hide">
+    <nav class="tabs" id="tabs"><button data-t="partners" class="on">Partners</button><button data-t="orders">Orders</button></nav>
+    <section data-v="partners"><div id="plist"></div></section>
+    <section data-v="orders" class="hide"><div id="olist"></div></section>
+  </div>
+  <div id="amsg" class="msg"></div>
+</div>
+<script>
+(function(){
+var W='https://kahoa-checkoutout.chegekibuthu1.workers.dev/partner/admin',K=null,D=null,focus=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(c){return '$'+(c/100).toFixed(2)}
+function ld(d){return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}
+function call(b){b.key=K;return fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function note(t,ok){var m=$('amsg');m.className='msg '+(ok?'ok':'err');m.textContent=t;setTimeout(function(){m.className='msg'},3500)}
+var h=new URLSearchParams((location.hash||'').slice(1));K=h.get('k')||(function(){try{return localStorage.getItem('kahoa_padmin')}catch(e){return null}})();focus=h.get('p');
+if(h.get('k')){try{localStorage.setItem('kahoa_padmin',h.get('k'))}catch(e){}history.replaceState(null,'',location.pathname+(focus?'#p='+focus:''))}
+$('keybtn').onclick=function(){K=$('keyin').value.trim();try{localStorage.setItem('kahoa_padmin',K)}catch(e){}load()};
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-v]').forEach(function(s){s.classList.toggle('hide',s.dataset.v!==b.dataset.t)})}});
+function load(){if(!K){$('nokey').classList.remove('hide');return}
+  call({action:'list'}).then(function(r){if(!r.ok){$('nokey').classList.remove('hide');$('app').classList.add('hide');note(r.error||'Not allowed');return}D=r;$('nokey').classList.add('hide');$('app').classList.remove('hide');render()})}
+var STP={pending:['wait','Waiting for you'],approved:['ok','Approved'],declined:['grey','Declined'],paused:['bad','Paused']};
+function render(){
+  var ps=D.partners.slice().sort(function(a,b){return (a.status==='pending'?0:1)-(b.status==='pending'?0:1)||b.created_at-a.created_at});
+  $('plist').innerHTML=ps.length?ps.map(function(p){var s=STP[p.status]||['grey',p.status];var sd=D.standing.find(function(x){return x.partner_id===p.id});
+    return '<div class="pcard'+(p.id===focus?' hl':'')+'" id="p-'+p.id+'"><h3>'+esc(p.business)+' <span class="pill '+s[0]+'">'+s[1]+'</span></h3>'+
+    '<div class="meta">'+esc(p.biz_type||'')+' · applied '+new Date(p.created_at).toLocaleDateString()+'<br>'+esc(p.contact)+' · <a href="mailto:'+esc(p.email)+'">'+esc(p.email)+'</a> · <a href="tel:'+esc(p.phone)+'">'+esc(p.phone)+'</a><br>'+esc([p.address,p.city,p.state,p.zip].filter(Boolean).join(', '))+'<br>'+
+    'Wants: '+[p.wants_kegs?'kegs ('+esc(p.est_kegs||'?')+')':'',p.wants_kegerator?'a kegerator':'',p.wants_beans?'beans ('+esc(p.est_lbs||'?')+')':''].filter(Boolean).join(', ')+(p.resale_cert?'<br>Resale certificate: '+esc(p.resale_cert):'')+(p.notes?'<br>Note: '+esc(p.notes):'')+'<br>'+
+    'Agreement: '+(p.signed?'signed by '+esc(p.signed_name)+(p.signed_title?', '+esc(p.signed_title):'')+' on '+new Date(p.signed_at).toLocaleDateString():'not signed')+' · Card: '+(p.card?esc(p.card)+(p.autopay?' (autopay on)':' (autopay off)'):'none')+' · Keg deposits: '+p.keg_dep_held+' · Kegerator deposit: '+(p.kegerator_dep?'paid':'no')+(p.first_delivery?' · First delivery '+ld(p.first_delivery):'')+(p.notice_end?'<br><b style="color:var(--warn)">Gave notice, ends '+ld(p.notice_end)+'</b>':'')+(sd?'<br>Standing order: '+esc(JSON.stringify(sd.items.cold||0))+' cold / '+(sd.items.nitro||0)+' nitro'+((sd.items.beans||[]).length?' + beans':'')+', '+sd.freq+', next '+ld(sd.next_date):'')+'</div>'+
+    '<div class="acts">'+(p.status==='pending'?'<button class="btn small" data-a="approve" data-id="'+p.id+'">Approve &amp; email sign-in link</button><button class="btn small line" data-a="decline" data-id="'+p.id+'">Decline</button>':
+     '<label>Terms <select data-terms="'+p.id+'"><option value="prepaid"'+(p.terms==='prepaid'?' selected':'')+'>Prepaid</option><option value="net15"'+(p.terms==='net15'?' selected':'')+'>Net 15</option><option value="net30"'+(p.terms==='net30'?' selected':'')+'>Net 30</option></select></label>'+
+     '<label><input type="checkbox" data-tax="'+p.id+'"'+(p.tax_exempt?' checked':'')+'> Tax exempt</label><label><input type="checkbox" data-keg="'+p.id+'"'+(p.kegerator_out?' checked':'')+'> Kegerator installed</label>'+
+     '<button class="btn small line" data-a="resend" data-id="'+p.id+'">Email sign-in link</button>'+(p.status==='approved'?'<button class="btn small line" data-a="pause" data-id="'+p.id+'">Pause</button>':p.status==='paused'?'<button class="btn small line" data-a="unpause" data-id="'+p.id+'">Reactivate</button>':''))+'</div>'+
+    '<div class="acts"><input data-note="'+p.id+'" value="'+esc(p.admin_note||'')+'" placeholder="Private note" style="flex:1;min-width:200px;margin:0"><button class="btn small dark" data-a="note" data-id="'+p.id+'">Save note</button></div></div>'}).join(''):'<p class="muted">No partner applications yet.</p>';
+  $('olist').innerHTML=D.orders.length?'<table class="ord"><thead><tr><th>Order</th><th>Partner</th><th>Delivery</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>'+D.orders.map(function(o){
+    var it=o.items,a=[];if(it.cold)a.push(it.cold+'× cold brew');if(it.nitro)a.push(it.nitro+'× nitro');(it.beans||[]).forEach(function(b){a.push(b.cases+'× 5 lb '+b.blend+' ('+b.grind+')')});if(it.kegerator)a.push('install kegerator');
+    return '<tr><td><b>'+esc(o.num)+'</b>'+(o.standing_id?'<br><span class="muted" style="font-size:12px">standing</span>':'')+(o.receipt_url?'<br><a href="'+esc(o.receipt_url)+'" target="_blank">receipt</a>':'')+'</td><td>'+esc(o.business)+'</td><td>'+ld(o.delivery_date)+'</td><td>'+esc(a.join(', '))+(o.note?'<br><span class="muted">'+esc(o.note)+'</span>':'')+'</td><td>'+money(o.total_c)+'<br><span class="muted" style="font-size:12px">'+esc(o.pay_method||'')+'</span></td><td><select data-ost="'+o.id+'">'+['due','paid','invoiced','delivered','cancelled'].concat(o.status==='cancel requested'?['cancel requested']:[]).map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</tbody></table>':'<p class="muted">No partner orders yet.</p>';
+  if(focus){var el=$('p-'+focus);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});focus=null}
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,id=b.dataset.id,body={partner_id:id};
+  if(a==='approve'&&!confirm('Approve and email them their sign-in link?'))return;if(a==='decline'&&!confirm('Decline this application?'))return;
+  if(a==='unpause'){a='pause';body.on=false}else if(a==='pause')body.on=true;if(a==='note')body.note=document.querySelector('[data-note="'+id+'"]').value;
+  body.action=a;b.disabled=true;call(body).then(function(r){b.disabled=false;note(r.ok?'Done.':(r.error||'Failed'),r.ok);if(r.ok)load()})});
+document.addEventListener('change',function(e){var t=e.target,body=null;
+  if(t.dataset.terms){if(!confirm('Switch to '+t.options[t.selectedIndex].text+' terms? They will get an email if this is Net 15 or Net 30.')){load();return}body={action:'terms',partner_id:t.dataset.terms,terms:t.value}}
+  else if(t.dataset.tax)body={action:'tax',partner_id:t.dataset.tax,on:t.checked};else if(t.dataset.keg)body={action:'kegerator_out',partner_id:t.dataset.keg,on:t.checked};
+  else if(t.dataset.ost)body={action:'order_status',order_id:t.dataset.ost,status:t.value,partner_id:'x'};
+  if(body)call(body).then(function(r){note(r.ok?'Saved.':(r.error||'Failed'),r.ok);if(r.ok)load()})});
+load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Account | Kahoa Coffee</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/partner.css?v=1">
+<script src="https://web.squarecdn.com/v1/square.js" defer></script>
+</head>
+<body>
+<header class="pt-top">
+  <a class="logo" href="/"><img src="/kahoa-logo-transparent.png" alt="Kahoa Coffee" width="140" height="34"></a>
+  <div class="who"><div id="who-biz"></div><button class="link hide" id="signout">Sign out</button></div>
+</header>
+
+<div id="v-loading" class="loading">Loading your account…</div>
+
+<div id="v-signin" class="hide"><div class="wrap sec" style="max-width:560px">
+  <span class="eyebrow">Kahoa Wholesale Partners</span>
+  <h2>Sign in</h2>
+  <p class="muted" id="signin-why">Enter the email on your partner account and we'll send you a one-tap sign-in link.</p>
+  <form id="login-form" novalidate>
+    <label class="f">Email<input name="email" type="email" required autocomplete="email"></label>
+    <div id="login-msg" class="msg"></div>
+    <button class="btn dark" type="submit" id="login-btn">Email me a sign-in link</button>
+  </form>
+  <p class="muted" style="margin-top:22px">Not a partner yet? <a href="/partners.html#apply">Apply for an account</a>.</p>
+</div></div>
+
+<main id="v-app" class="hide"><div class="wrap" style="padding-top:28px;padding-bottom:40px">
+  <h2 id="hello" style="margin-bottom:4px"></h2>
+  <p class="muted" id="hello-sub" style="margin-top:0"></p>
+  <nav class="tabs" id="tabs">
+    <button data-t="home" class="on">Overview</button>
+    <button data-t="order">Place an order</button>
+    <button data-t="orders">Orders</button>
+    <button data-t="agreement">Agreement</button>
+    <button data-t="account">Payment &amp; account</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section data-v="home">
+    <div class="setup" id="setup"></div>
+    <div id="standing-box"></div>
+    <h3 style="margin-top:8px">Recent orders</h3>
+    <div id="recent"></div>
+  </section>
+
+  <!-- ORDER -->
+  <section data-v="order" class="hide">
+    <div id="order-locked" class="msg err hide"></div>
+    <div class="two" id="order-ui">
+      <div>
+        <h3>Kifaru kegs</h3>
+        <div class="items">
+          <div class="item"><div class="d"><b>Kifaru Spice Cold Brew</b><small>5-gallon keg · about 80 twelve-ounce servings · <span data-p="cold"></span></small></div><div class="qty" data-k="cold"><button type="button" data-d="-1" aria-label="Less">−</button><span>0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
+          <div class="item"><div class="d"><b>Kifaru Spice Nitro</b><small>5-gallon keg · about 64 servings · <span data-p="nitro"></span></small></div><div class="qty" data-k="nitro"><button type="button" data-d="-1" aria-label="Less">−</button><span>0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
+        </div>
+        <label class="chk" id="kegerator-row" style="margin-top:12px"><input type="checkbox" id="o-kegerator"> <span>Install a Kahoa kegerator with this order <span class="muted">(refundable $200 equipment deposit; $50/mo lease, waived at 2+ kegs a month; we handle all maintenance)</span></span></label>
+        <h3 style="margin-top:26px">Coffee beans <span class="muted" style="font-family:Montserrat;font-size:13px">5 lb cases · <span id="tier-text"></span></span></h3>
+        <div class="items" id="beans"></div>
+        <button type="button" class="btn small line" id="add-bean" style="margin-top:10px">+ Add a coffee</button>
+        <h3 style="margin-top:26px">Delivery</h3>
+        <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <label class="f">Delivery date<input type="date" id="o-date"></label>
+          <label class="f">Repeat this order<select id="o-standing"><option value="">One time</option><option value="weekly">Every week</option><option value="biweekly">Every 2 weeks</option><option value="monthly">Every month</option></select></label>
+        </div>
+        <p class="muted" id="date-note" style="margin-top:-6px"></p>
+        <label class="f">Delivery note (optional)<input id="o-note" placeholder="Gate code, back door, best time"></label>
+      </div>
+      <div>
+        <div class="sum"><h3>Your order</h3><div id="o-lines"><p class="muted" style="color:#cdb89c">Add kegs or coffee to see your total.</p></div></div>
+        <div class="paybox" id="o-pay">
+          <b>How would you like to pay?</b>
+          <label class="radio" id="pay-saved-row"><input type="radio" name="pay" value="saved_card"> <span>Charge my card on file <span class="muted" id="pay-saved-label"></span></span></label>
+          <label class="radio"><input type="radio" name="pay" value="new_card"> <span>Pay now with a card</span></label>
+          <div id="order-card-wrap" class="hide"><div id="order-card-el"></div></div>
+          <label class="radio" id="pay-later-row"><input type="radio" name="pay" value="later"> <span id="pay-later-label">Pay later in my account</span></label>
+          <div id="o-msg" class="msg"></div>
+          <button class="btn" id="o-btn" style="width:100%;margin-top:8px">Place order</button>
+          <p class="muted" style="font-size:12px;margin:10px 0 0">Deposits are refundable when kegs and equipment come back. Orders follow your <a href="#" data-goto="agreement">partner agreement</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section data-v="orders" class="hide">
+    <div id="orders-list"></div>
+    <div id="pay-panel" class="paybox hide">
+      <b id="pay-title"></b>
+      <label class="radio" id="pp-saved-row"><input type="radio" name="pp" value="saved_card"> <span>Card on file <span class="muted" id="pp-saved-label"></span></span></label>
+      <label class="radio"><input type="radio" name="pp" value="new_card"> <span>Another card</span></label>
+      <div id="pay-card-wrap" class="hide"><div id="pay-card-el"></div></div>
+      <div id="pp-msg" class="msg"></div>
+      <div class="btns" style="justify-content:flex-start"><button class="btn" id="pp-btn">Pay now</button><button class="btn line" id="pp-cancel" type="button">Close</button></div>
+    </div>
+  </section>
+
+  <!-- AGREEMENT -->
+  <section data-v="agreement" class="hide">
+    <div class="agree" id="agree-text"></div>
+    <div id="sign-box" class="paybox">
+      <b>Sign the agreement</b>
+      <p class="muted" style="margin:4px 0 12px">Type your full name to sign electronically. It has the same effect as a signature on paper.</p>
+      <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <label class="f">Full name<input id="s-name" autocomplete="name"></label>
+        <label class="f">Title<input id="s-title" placeholder="Owner, Manager"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="s-agree"> <span>I have read the Kahoa Wholesale Partner Agreement and I am authorized to sign it on behalf of <b class="bizname"></b>.</span></label>
+      <div id="s-msg" class="msg"></div>
+      <button class="btn" id="s-btn">Sign agreement</button>
+    </div>
+    <div id="signed-box" class="msg ok hide"></div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section data-v="account" class="hide">
+    <div class="two">
+      <div>
+        <h3>Payment card</h3>
+        <div id="card-now" class="paybox" style="margin-top:0"></div>
+        <div class="paybox" id="card-form">
+          <b id="card-form-title">Save a card</b>
+          <div id="card-el"></div>
+          <label class="chk"><input type="checkbox" id="c-auto" checked> <span><b>Automatic payments.</b> I authorize Kahoa Coffee LLC to charge this card, through Square, for orders and standing orders placed in this account, deposits, the kegerator lease and amounts owed under section 5 of the partner agreement. I can turn this off or change the card at any time.</span></label>
+          <div id="c-msg" class="msg"></div>
+          <button class="btn" id="c-btn">Save card</button>
+        </div>
+      </div>
+      <div>
+        <h3>Account</h3>
+        <dl class="kv" id="acct-kv"></dl>
+        <h3 style="margin-top:26px">Delivery details</h3>
+        <form id="prof" novalidate>
+          <label class="f">Contact name<input name="contact"></label>
+          <label class="f">Phone<input name="phone" type="tel"></label>
+          <label class="f">Address<input name="address"></label>
+          <div class="row" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px"><label class="f">City<input name="city"></label><label class="f">State<input name="state"></label><label class="f">ZIP<input name="zip"></label></div>
+          <div id="p-msg" class="msg"></div>
+          <button class="btn small dark" type="submit">Save details</button>
+        </form>
+        <h3 style="margin-top:30px">Ending your agreement</h3>
+        <p class="muted">Either side can end the agreement with 2 weeks' written notice. Deliveries already scheduled go ahead, then we collect our kegs and equipment and refund your deposits.</p>
+        <div id="notice-box"><button class="btn small line" id="notice-btn" type="button">Give 2 weeks' notice</button></div>
+      </div>
+    </div>
+  </section>
+</div></main>
+
+<div class="foot">Questions? <a href="mailto:info@kahoa.shop">info@kahoa.shop</a> · (512) 956-4807 · Kahoa Coffee LLC, Austin, Texas</div>
+
+<script>
+(function(){
+var W='https://kahoa-checkoutout.chegekibuthu1.workers.dev/partner/', APP='sq0idp-nBKa4Erci97qLH0ZHqMpcg', LOC='L9J7MQBW4HCTJ', SK='kahoa_partner_s';
+var S=null, D=null, cart={cold:0,nitro:0,beans:[]}, quoteT=null, payOrder=null, sq=null, cards={};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(c){return '$'+(c/100).toFixed(2)}
+function lsGet(){try{return localStorage.getItem(SK)}catch(e){return null}}
+function lsSet(v){try{v?localStorage.setItem(SK,v):localStorage.removeItem(SK)}catch(e){}}
+function post(a,b){b=b||{};b.session=S;return fetch(W+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{ok:false,error:'Something went wrong. Please try again.'}})}).then(function(r){if(r&&r.signin){lsSet(null);show('signin')}return r})}
+function msg(id,t,ok){var m=$(id);if(!t){m.className='msg';m.textContent='';return}m.className='msg '+(ok?'ok':'err');m.textContent=t}
+function show(v){['loading','signin','app'].forEach(function(k){$('v-'+k).classList.toggle('hide',k!==v)})}
+function longDate(d){return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}
+function tab(t){document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});document.querySelectorAll('[data-v]').forEach(function(s){s.classList.toggle('hide',s.dataset.v!==t)});if(t==='account')mountCard('card-el');if(t==='order')refreshQuote();history.replaceState(null,'','#'+t);window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+document.addEventListener('click',function(e){var g=e.target.closest('[data-goto]');if(g){e.preventDefault();tab(g.dataset.goto)}});
+
+// ---- Square cards ----
+async function sqInit(){if(sq)return sq;for(var i=0;i<40&&!window.Square;i++)await new Promise(function(r){setTimeout(r,150)});if(!window.Square)throw new Error('Payment form could not load.');sq=await Square.payments(APP,LOC);return sq}
+async function mountCard(el){if(cards[el])return cards[el];try{var p=await sqInit();var c=await p.card();await c.attach('#'+el);cards[el]=c;return c}catch(e){console.error(e);return null}}
+async function tokenize(el){var c=await mountCard(el);if(!c)throw new Error('The card form did not load. Refresh and try again.');var r=await c.tokenize();if(r.status!=='OK')throw new Error((r.errors&&r.errors[0]&&r.errors[0].message)||'Check your card details.');return{source_id:r.token,verification_token:r.details&&r.details.verificationToken}}
+
+// ---- sign-in ----
+$('login-form').onsubmit=function(e){e.preventDefault();var em=(this.email.value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg('login-msg','Enter a valid email.');return}
+  var b=$('login-btn');b.disabled=true;fetch(W+'login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})}).then(function(r){return r.json()}).then(function(r){b.disabled=false;msg('login-msg',r.pending?'Your application is still being reviewed. We will email your sign-in link as soon as you are approved.':'If '+em+' has an approved partner account, a sign-in link is on its way. Check your inbox and spam folder.',true)}).catch(function(){b.disabled=false;msg('login-msg','Could not reach Kahoa. Please try again.')})};
+$('signout').onclick=function(){post('signout');lsSet(null);S=null;location.href='/partners.html'};
+
+async function boot(){
+  var q=new URLSearchParams(location.search),lg=q.get('login');
+  if(lg){history.replaceState(null,'',location.pathname+location.hash);
+    var r=await fetch(W+'session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({login:lg})}).then(function(x){return x.json()}).catch(function(){return{}});
+    if(r.ok){lsSet(r.session)}else{show('signin');$('signin-why').textContent=r.error||'That sign-in link did not work. Ask for a new one below.';return}}
+  S=lsGet();if(!S){show('signin');return}
+  await load(true);
+}
+async function load(first){
+  var r=await post('me');if(!r.ok){if(!r.signin){show('signin');$('signin-why').textContent=r.error||'Please sign in.'}return}
+  D=r;render();show('app');$('signout').classList.remove('hide');
+  if(first){var h=(location.hash||'').slice(1);tab(['home','order','orders','agreement','account'].indexOf(h)>-1?h:(!D.partner.signed?'agreement':'home'))}
+}
+
+// ---- render ----
+function render(){
+  var p=D.partner,pr=D.prices;
+  $('who-biz').textContent=p.business;document.querySelectorAll('.bizname').forEach(function(x){x.textContent=p.business});
+  $('hello').textContent='Karibu, '+(p.contact||'').split(' ')[0]+'!';
+  $('hello-sub').innerHTML=esc(p.business)+' · <span class="pill '+(p.terms==='prepaid'?'grey':'ok')+'">'+esc(p.terms_label)+' terms</span>';
+  // setup
+  var hasPay=!!p.card,ordered=D.orders.length>0;
+  var st=[[p.signed,'Sign the partner agreement',p.signed?'Signed by '+esc(p.signed_name)+' on '+new Date(p.signed_at).toLocaleDateString():'Read and sign it online in a couple of minutes.','agreement','Review & sign'],
+          [hasPay,'Set up payment',hasPay?esc(p.card)+(p.autopay?' · automatic payments on':' · automatic payments off'):'Save a card for automatic payments, or pay each order yourself.','account','Add a card'],
+          [ordered,'Place your first order',ordered?D.orders.length+' order'+(D.orders.length>1?'s':'')+' so far':'Choose kegs or coffee and a delivery date.','order','Order now']];
+  $('setup').innerHTML=st.map(function(s,i){return '<div class="st'+(s[0]?' done':'')+'"><div class="n">'+(s[0]?'✓':i+1)+'</div><div class="t"><b>'+s[1]+'</b><span class="muted">'+s[2]+'</span></div>'+(s[0]&&i!==2?'':'<button class="btn small'+(s[0]?' line':'')+'" data-goto="'+s[3]+'">'+(s[0]?'Order again':s[4])+'</button>')+'</div>'}).join('');
+  // standing
+  var sd=D.standing[0];
+  $('standing-box').innerHTML=sd?'<div class="paybox" style="margin:0 0 22px"><b>Standing order</b> <span class="pill ok">Active</span><p style="margin:6px 0">'+esc(itemsText(sd.items))+', '+({weekly:'every week',biweekly:'every 2 weeks',monthly:'every month'}[sd.freq])+'. Next delivery: <b>'+longDate(sd.next_date)+'</b>.</p><p class="muted" style="margin:0 0 10px">'+(p.terms==='prepaid'?(p.autopay&&p.card?'Your card on file is charged 5 business days before each delivery.':'We create each order 5 business days ahead; pay it in your account before the due date.'):'Each delivery is invoiced on '+esc(p.terms_label)+' terms.')+'</p><button class="btn small line" id="stop-standing">Stop standing order</button></div>':'';
+  if(sd)$('stop-standing').onclick=function(){if(!confirm('Stop your standing order? Orders already placed stay scheduled.'))return;post('standing_stop').then(function(){load()})};
+  $('recent').innerHTML=ordersTable(D.orders.slice(0,4))||'<p class="muted">No orders yet.</p>';
+  $('orders-list').innerHTML=ordersTable(D.orders)||'<p class="muted">No orders yet. <a href="#" data-goto="order">Place your first order</a>.</p>';
+  wireOrderButtons();
+  // agreement
+  $('agree-text').innerHTML=D.agreement.map(function(s){return '<h4>'+esc(s[0])+'</h4><p>'+esc(s[1])+'</p>'}).join('');
+  $('sign-box').classList.toggle('hide',p.signed);
+  if(p.signed){$('signed-box').classList.remove('hide');$('signed-box').textContent='Signed by '+p.signed_name+' on '+new Date(p.signed_at).toLocaleString()+' (version '+p.agreement_ver+'). A copy stays here in your account.'}
+  else{$('s-name').value=$('s-name').value||p.contact||''}
+  // order
+  $('order-locked').classList.toggle('hide',p.signed);if(!p.signed)$('order-locked').innerHTML='Please <a href="#" data-goto="agreement">sign the partner agreement</a> before your first order.';
+  document.querySelector('[data-p=cold]').textContent=money(pr.cold)+' per keg';document.querySelector('[data-p=nitro]').textContent=money(pr.nitro)+' per keg';
+  $('tier-text').textContent='$'+(pr.tiers[2][1]/100).toFixed(2)+'/lb under 50 lb a month, $'+(pr.tiers[1][1]/100).toFixed(2)+' at 50+, $'+(pr.tiers[0][1]/100).toFixed(2)+' at 150+';
+  $('kegerator-row').classList.toggle('hide',p.kegerator_dep);
+  if(!p.kegerator_dep&&$('o-kegerator').dataset.set!=='1'){$('o-kegerator').checked=!!D.partner.wants_kegerator_hint;$('o-kegerator').dataset.set='1'}
+  var dt=$('o-date');dt.min=p.earliest;if(!dt.value||dt.value<p.earliest)dt.value=p.earliest;
+  $('date-note').textContent=(p.terms==='prepaid'?'During your first 3 months, orders are paid in advance and delivered at least 5 business days out. ':'')+'Deliveries are on weekdays. Earliest: '+longDate(p.earliest)+'.';
+  $('pay-saved-row').classList.toggle('hide',!p.card);$('pay-saved-label').textContent=p.card?'('+p.card+')':'';
+  $('pay-later-label').textContent=p.terms==='prepaid'?'Pay later in my account (due 5 business days before delivery)':'Invoice me ('+p.terms_label+')';
+  var cur=document.querySelector('input[name=pay]:checked');if(!cur||(cur.value==='saved_card'&&!p.card)){var def=p.card?'saved_card':(p.terms==='prepaid'?'new_card':'later');document.querySelector('input[name=pay][value='+def+']').checked=true}
+  syncPay();
+  // account
+  $('card-now').innerHTML=p.card?'<b>'+esc(p.card)+'</b><br><span class="muted">Automatic payments: '+(p.autopay?'<b style="color:var(--ok)">On</b>':'Off')+'</span><div style="margin-top:10px"><button class="btn small line" id="auto-toggle">'+(p.autopay?'Turn off automatic payments':'Turn on automatic payments')+'</button></div>':'<span class="muted">No card saved yet.</span>';
+  if(p.card)$('auto-toggle').onclick=function(){var on=!p.autopay;if(on&&!confirm('Turn on automatic payments? You authorize Kahoa Coffee LLC to charge '+p.card+' as described in section 5 of your partner agreement.'))return;post('autopay',{on:on}).then(function(){load()})};
+  $('card-form-title').textContent=p.card?'Replace your card':'Save a card';
+  $('card-form').classList.toggle('hide',!p.signed);
+  if(!p.signed)$('card-now').innerHTML+='<p class="muted" style="margin:8px 0 0">Sign the partner agreement first, then save your card here.</p>';
+  $('acct-kv').innerHTML=[['Business',p.business],['Email',p.email],['Payment terms',p.terms_label],['Sales tax',p.tax_exempt?'Exempt (certificate on file)':'8.25% on kegs and lease'],['Keg deposits held',p.keg_dep_held+' keg'+(p.keg_dep_held===1?'':'s')],['Kegerator',p.kegerator_dep?'Equipment deposit paid':'None yet'],['Agreement',p.signed?'Signed, version '+p.agreement_ver:'Not signed yet']].map(function(k){return '<dt>'+k[0]+'</dt><dd>'+esc(k[1])+'</dd>'}).join('');
+  var f=$('prof');['contact','phone','address','city','state','zip'].forEach(function(k){if(document.activeElement!==f[k])f[k].value=p[k]||''});
+  $('notice-box').innerHTML=p.notice_end?'<div class="msg ok">Notice received. Your agreement ends '+longDate(p.notice_end)+'.</div>':'<button class="btn small line" id="notice-btn" type="button">Give 2 weeks\' notice</button>';
+  if(!p.notice_end)$('notice-btn').onclick=giveNotice;
+  renderBeans();
+}
+function itemsText(i){var a=[];if(i.cold)a.push(i.cold+'× Cold Brew keg');if(i.nitro)a.push(i.nitro+'× Nitro keg');(i.beans||[]).forEach(function(b){a.push(b.cases+'× 5 lb '+b.blend+' ('+b.grind+')')});return a.join(', ')||'—'}
+var ST={paid:['ok','Paid'],due:['wait','Payment due'],invoiced:['wait','Invoiced'],delivered:['ok','Delivered'],cancelled:['grey','Cancelled'],'cancel requested':['bad','Cancel requested']};
+function ordersTable(list){if(!list.length)return '';return '<table class="ord"><thead><tr><th>Order</th><th>Delivery</th><th>Items</th><th>Total</th><th></th></tr></thead><tbody>'+list.map(function(o){var s=ST[o.status]||['grey',o.status];
+  var act='';if(o.status==='due'||o.status==='invoiced')act+='<button class="btn small" data-pay="'+o.id+'">Pay '+money(o.total_c)+'</button> ';if(o.receipt_url)act+='<a href="'+esc(o.receipt_url)+'" target="_blank" rel="noopener">Receipt</a> ';if(['due','paid','invoiced'].indexOf(o.status)>-1)act+='<a href="#" data-cancel="'+o.id+'" style="font-size:12px;color:var(--text-light)">Cancel</a>';
+  return '<tr><td><b>'+esc(o.num)+'</b><br><span class="pill '+s[0]+'">'+s[1]+'</span>'+(o.status==='due'&&o.due_date?'<br><span class="muted" style="font-size:12px">due '+longDate(o.due_date)+'</span>':'')+'</td><td>'+longDate(o.delivery_date)+'</td><td>'+esc(itemsText(o.items))+'</td><td>'+money(o.total_c)+'</td><td>'+act+'</td></tr>'}).join('')+'</tbody></table>'}
+function wireOrderButtons(){
+  document.querySelectorAll('[data-pay]').forEach(function(b){b.onclick=function(){openPay(b.dataset.pay)}});
+  document.querySelectorAll('[data-cancel]').forEach(function(b){b.onclick=function(e){e.preventDefault();if(!confirm('Ask Kahoa to cancel this order? Orders can be cancelled up to 5 business days before delivery.'))return;post('cancel_order',{order_id:b.dataset.cancel}).then(function(r){if(!r.ok)alert(r.error);load()})}});
+}
+// ---- pay an existing order ----
+function openPay(id){payOrder=D.orders.find(function(o){return o.id===id});if(!payOrder)return;tab('orders');var p=D.partner;$('pay-panel').classList.remove('hide');$('pay-title').textContent='Pay order '+payOrder.num+' · '+money(payOrder.total_c);
+  $('pp-saved-row').classList.toggle('hide',!p.card);$('pp-saved-label').textContent=p.card?'('+p.card+')':'';document.querySelector('input[name=pp][value='+(p.card?'saved_card':'new_card')+']').checked=true;syncPP();msg('pp-msg');$('pay-panel').scrollIntoView({behavior:'smooth'})}
+function syncPP(){var v=(document.querySelector('input[name=pp]:checked')||{}).value;$('pay-card-wrap').classList.toggle('hide',v!=='new_card');if(v==='new_card')mountCard('pay-card-el')}
+document.querySelectorAll('input[name=pp]').forEach(function(r){r.onchange=syncPP});
+$('pp-cancel').onclick=function(){$('pay-panel').classList.add('hide')};
+$('pp-btn').onclick=async function(){var b=this,v=(document.querySelector('input[name=pp]:checked')||{}).value,body={order_id:payOrder.id,pay:v};b.disabled=true;msg('pp-msg');
+  try{if(v==='new_card')Object.assign(body,await tokenize('pay-card-el'));var r=await post('pay',body);if(!r.ok)throw new Error(r.error);msg('pp-msg','Paid. Thank you! Your receipt is in your orders.',true);setTimeout(function(){$('pay-panel').classList.add('hide');load()},1200)}catch(e){msg('pp-msg',e.message)}b.disabled=false};
+
+// ---- order builder ----
+document.querySelectorAll('.qty[data-k]').forEach(function(q){q.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=q.dataset.k;cart[k]=Math.max(0,Math.min(20,cart[k]+(+b.dataset.d)));q.querySelector('span').textContent=cart[k];refreshQuote()})});
+$('add-bean').onclick=function(){cart.beans.push({blend:D.prices.blends[0],grind:'Whole Bean',cases:1});renderBeans();refreshQuote()};
+function renderBeans(){$('beans').innerHTML=cart.beans.map(function(b,i){return '<div class="bean"><label class="f" style="margin:0">Coffee<select data-bi="'+i+'" data-bf="blend">'+D.prices.blends.map(function(x){return '<option'+(x===b.blend?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label><label class="f" style="margin:0">Grind<select data-bi="'+i+'" data-bf="grind"><option'+(b.grind==='Whole Bean'?' selected':'')+'>Whole Bean</option><option'+(b.grind==='Ground'?' selected':'')+'>Ground</option></select></label><div class="qty" data-bq="'+i+'"><button type="button" data-d="-1" aria-label="Fewer cases">−</button><span>'+b.cases+'</span><button type="button" data-d="1" aria-label="More cases">+</button></div></div>'}).join('');
+  document.querySelectorAll('[data-bi]').forEach(function(s){s.onchange=function(){cart.beans[s.dataset.bi][s.dataset.bf]=s.value;refreshQuote()}});
+  document.querySelectorAll('[data-bq]').forEach(function(q){q.onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=+q.dataset.bq;cart.beans[i].cases+= +b.dataset.d;if(cart.beans[i].cases<1)cart.beans.splice(i,1);else if(cart.beans[i].cases>60)cart.beans[i].cases=60;renderBeans();refreshQuote()}})}
+['o-date','o-kegerator'].forEach(function(id){$(id).addEventListener('change',refreshQuote)});
+function items(){return{cold:cart.cold,nitro:cart.nitro,beans:cart.beans,kegerator:$('o-kegerator').checked&&!D.partner.kegerator_dep}}
+function refreshQuote(){if(!D)return;clearTimeout(quoteT);var it=items();if(!it.cold&&!it.nitro&&!it.beans.length){$('o-lines').innerHTML='<p class="muted" style="color:#cdb89c">Add kegs or coffee to see your total.</p>';return}
+  quoteT=setTimeout(function(){post('quote',{items:it,delivery_date:$('o-date').value}).then(function(r){if(!r.ok){$('o-lines').innerHTML='<p style="color:#f0b9a5">'+esc(r.error)+'</p>';return}
+    $('o-lines').innerHTML=r.lines.map(function(l){return '<div class="ln'+(l.dep?' dep':'')+'"><span>'+(l.q>1?l.q+' × ':'')+esc(l.d)+'</span><span>'+money(l.q*l.c)+'</span></div>'}).join('')+'<div class="ln tot"><span>Total</span><span>'+money(r.total)+'</span></div>'})},250)}
+function syncPay(){var v=(document.querySelector('input[name=pay]:checked')||{}).value;$('order-card-wrap').classList.toggle('hide',v!=='new_card');if(v==='new_card')mountCard('order-card-el');$('o-btn').textContent=v==='later'?'Place order':'Place order & pay'}
+document.querySelectorAll('input[name=pay]').forEach(function(r){r.onchange=syncPay});
+$('o-btn').onclick=async function(){var b=this;msg('o-msg');var it=items();if(!it.cold&&!it.nitro&&!it.beans.length){msg('o-msg','Add at least one keg or case of coffee.');return}
+  var v=(document.querySelector('input[name=pay]:checked')||{}).value,body={items:it,delivery_date:$('o-date').value,standing:$('o-standing').value,note:$('o-note').value,pay:v};
+  if(body.standing&&!confirm('Set this as a standing order '+({weekly:'every week',biweekly:'every 2 weeks',monthly:'every month'}[body.standing])+'? You can stop it any time, with 2 weeks\' notice for deliveries already planned.'))return;
+  b.disabled=true;b.textContent='Placing order…';
+  try{if(v==='new_card')Object.assign(body,await tokenize('order-card-el'));var r=await post('order',body);if(!r.ok)throw new Error(r.error);
+    cart={cold:0,nitro:0,beans:[]};document.querySelectorAll('.qty[data-k] span').forEach(function(s){s.textContent='0'});$('o-note').value='';$('o-standing').value='';
+    msg('o-msg','Order '+r.num+' is in'+(r.status==='paid'?' and paid':r.status==='due'?'. Please pay it from your Orders tab before it is due':'')+'. A confirmation is on its way to your email.',true);await load();refreshQuote()}
+  catch(e){msg('o-msg',e.message)}b.disabled=false;syncPay()};
+
+// ---- agreement ----
+$('s-btn').onclick=function(){var b=this,n=$('s-name').value.trim();if(!n||!$('s-agree').checked){msg('s-msg','Type your full name and tick the box to sign.');return}b.disabled=true;
+  post('sign',{name:n,title:$('s-title').value.trim(),agree:true}).then(function(r){b.disabled=false;if(!r.ok){msg('s-msg',r.error);return}load().then(function(){tab('account')})})};
+
+// ---- card ----
+$('c-btn').onclick=async function(){var b=this;msg('c-msg');b.disabled=true;b.textContent='Saving…';
+  try{var t=await tokenize('card-el');var r=await post('card',Object.assign(t,{autopay:$('c-auto').checked}));if(!r.ok)throw new Error(r.error);msg('c-msg','Card saved: '+r.card+'.',true);await load()}catch(e){msg('c-msg',e.message)}b.disabled=false;b.textContent='Save card'};
+
+// ---- profile & notice ----
+$('prof').onsubmit=function(e){e.preventDefault();var f=this,d={};['contact','phone','address','city','state','zip'].forEach(function(k){d[k]=f[k].value.trim()});post('profile',d).then(function(r){msg('p-msg',r.ok?'Saved.':r.error,r.ok);if(r.ok)load()})};
+function giveNotice(){var reason=prompt('We are sorry to see you go. Anything you would like to share? (optional)\n\nPress OK to give 2 weeks\' notice.');if(reason===null)return;post('notice',{reason:reason}).then(function(r){if(!r.ok){alert(r.error);return}load()})}
+
+boot();
+})();
+</script>
+</body>
+</html>
