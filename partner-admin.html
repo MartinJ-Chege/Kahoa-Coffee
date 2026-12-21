@@ -36,13 +36,15 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function money(c){return '$'+(c/100).toFixed(2)}
 function ld(d){return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}
-function call(b){b.key=K;return fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+var TEAM=null;try{TEAM=JSON.parse(localStorage.getItem('kahoa_team_me')||'null')}catch(e){}
+var EMBED=/[?&]embed=1/.test(location.search);if(EMBED){document.querySelector('.pt-top').style.display='none';document.querySelector('.wrap').style.padding='4px 2px 20px'}
+function call(b){if(K)b.key=K;if(TEAM&&TEAM.id&&TEAM.token){b.person_id=TEAM.id;b.token=TEAM.token};return fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 function note(t,ok){var m=$('amsg');m.className='msg '+(ok?'ok':'err');m.textContent=t;setTimeout(function(){m.className='msg'},3500)}
 var h=new URLSearchParams((location.hash||'').slice(1));K=h.get('k')||(function(){try{return localStorage.getItem('kahoa_padmin')}catch(e){return null}})();focus=h.get('p');
 if(h.get('k')){try{localStorage.setItem('kahoa_padmin',h.get('k'))}catch(e){}history.replaceState(null,'',location.pathname+(focus?'#p='+focus:''))}
 $('keybtn').onclick=function(){K=$('keyin').value.trim();try{localStorage.setItem('kahoa_padmin',K)}catch(e){}load()};
-document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-v]').forEach(function(s){s.classList.toggle('hide',s.dataset.v!==b.dataset.t)})}});
-function load(){if(!K){$('nokey').classList.remove('hide');return}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-v]').forEach(function(s){s.classList.toggle('hide',s.dataset.v!==b.dataset.t)});if(EMBED&&parent!==window)parent.postMessage({kahoaPartnerHeight:document.documentElement.scrollHeight},location.origin)}});
+function load(){if(!K&&!(TEAM&&TEAM.token)){$('nokey').classList.remove('hide');return}
   call({action:'list'}).then(function(r){if(!r.ok){$('nokey').classList.remove('hide');$('app').classList.add('hide');note(r.error||'Not allowed');return}D=r;$('nokey').classList.add('hide');$('app').classList.remove('hide');render()})}
 var STP={pending:['wait','Waiting for you'],approved:['ok','Approved'],declined:['grey','Declined'],paused:['bad','Paused']};
 function render(){
@@ -60,6 +62,7 @@ function render(){
   $('olist').innerHTML=D.orders.length?'<table class="ord"><thead><tr><th>Order</th><th>Partner</th><th>Delivery</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>'+D.orders.map(function(o){
     var it=o.items,a=[];if(it.cold)a.push(it.cold+'× cold brew');if(it.nitro)a.push(it.nitro+'× nitro');(it.beans||[]).forEach(function(b){a.push(b.cases+'× 5 lb '+b.blend+' ('+b.grind+')')});if(it.kegerator)a.push('install kegerator');
     return '<tr><td><b>'+esc(o.num)+'</b>'+(o.standing_id?'<br><span class="muted" style="font-size:12px">standing</span>':'')+(o.receipt_url?'<br><a href="'+esc(o.receipt_url)+'" target="_blank">receipt</a>':'')+'</td><td>'+esc(o.business)+'</td><td>'+ld(o.delivery_date)+'</td><td>'+esc(a.join(', '))+(o.note?'<br><span class="muted">'+esc(o.note)+'</span>':'')+'</td><td>'+money(o.total_c)+'<br><span class="muted" style="font-size:12px">'+esc(o.pay_method||'')+'</span></td><td><select data-ost="'+o.id+'">'+['due','paid','invoiced','delivered','cancelled'].concat(o.status==='cancel requested'?['cancel requested']:[]).map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</tbody></table>':'<p class="muted">No partner orders yet.</p>';
+  if(EMBED&&parent!==window)setTimeout(function(){parent.postMessage({kahoaPartnerHeight:document.documentElement.scrollHeight},location.origin)},60);
   if(focus){var el=$('p-'+focus);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});focus=null}
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,id=b.dataset.id,body={partner_id:id};

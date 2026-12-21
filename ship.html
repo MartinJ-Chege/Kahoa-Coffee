@@ -554,9 +554,10 @@ function loadMyReqs(){call('my-requests',auth()).then(function(d){if(!d.ok||!$('
 
 /* ---------- admin ---------- */
 var ATAB='pay',RANGE=null;
-function vAdmin(){$('v').innerHTML='<h1 class="title">Admin</h1><div class="seg big" id="atabs">'+[['pay','Pay'],['jobs','Jobs'],['quotes','Quotes'],['req','Asks'],['team','Team']].map(function(x){return '<button id="a-'+x[0]+'" onclick="admTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div><div id="adm-body"></div>';
+function vAdmin(){$('v').innerHTML='<h1 class="title">Admin</h1><div class="seg big" id="atabs">'+[['pay','Pay'],['jobs','Jobs'],['quotes','Quotes'],['partners','Partners'],['req','Asks'],['team','Team']].map(function(x){return '<button id="a-'+x[0]+'" onclick="admTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div><div id="adm-body"></div>';
   if(!PEOPLE.length)call('people').then(function(d){if(d.ok)PEOPLE=d.people||[]});admTab(ATAB)}
-function admTab(n){ATAB=n;['pay','jobs','quotes','req','team'].forEach(function(x){$('a-'+x).className=x===n?'on':''});if(n==='pay')admPay();if(n==='quotes')admQuotes();if(n==='jobs')admJobs();if(n==='req')admReq();if(n==='team')admTeam()}
+function admPartners(){$('adm-body').innerHTML='<iframe id="ptn-frame" src="/partner-admin.html?embed=1" title="Wholesale partners" style="width:100%;border:0;min-height:70vh;display:block"></iframe>';if(!window._ptnMsg){window._ptnMsg=1;window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.kahoaPartnerHeight){var f=$('ptn-frame');if(f)f.style.height=Math.max(500,e.data.kahoaPartnerHeight+20)+'px'}})}}
+function admTab(n){ATAB=n;['pay','jobs','quotes','partners','req','team'].forEach(function(x){$('a-'+x).className=x===n?'on':''});if(n==='partners')admPartners();if(n==='pay')admPay();if(n==='quotes')admQuotes();if(n==='jobs')admJobs();if(n==='req')admReq();if(n==='team')admTeam()}
 function preset(k){var now=new Date(),c=new Date(ymd(now)+'T12:00:00'),wd=(c.getDay()+6)%7,mon=new Date(c);mon.setDate(c.getDate()-wd);var f,to;
   if(k==='week'){f=mon;to=new Date(mon);to.setDate(mon.getDate()+6)}
   else if(k==='last'){f=new Date(mon);f.setDate(mon.getDate()-7);to=new Date(mon);to.setDate(mon.getDate()-1)}
