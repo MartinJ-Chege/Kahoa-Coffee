@@ -154,3 +154,19 @@
   from = "/partner"
   to = "/partners.html"
   status = 301
+[[redirects]]
+  from = "/nitro-keg"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/nitro-keg.html"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/nitro-keg-program"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/cold-brew-keg"
+  to = "/keg-program.html"
+  status = 301
