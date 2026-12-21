@@ -100,3 +100,57 @@
   from = "/dell.html"
   to = "/"
   status = 301
+
+# Keg link variants people may type or have been given
+[[redirects]]
+  from = "/kegs"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/kegs/*"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/kegs.html"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/keg"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/keg.html"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/kegprogram"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/keg_program"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/keg-programs"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/kegerator"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/cold-brew-kegs"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/nitro-kegs"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/nitro"
+  to = "/keg-program.html"
+  status = 301
+[[redirects]]
+  from = "/partner"
+  to = "/partners.html"
+  status = 301
