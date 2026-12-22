@@ -170,3 +170,9 @@
   from = "/cold-brew-keg"
   to = "/keg-program.html"
   status = 301
+
+# Harambee bag QR code (temporary until the Harambee page is built in January 2027)
+[[redirects]]
+  from = "/harambee"
+  to = "/shop.html"
+  status = 302
