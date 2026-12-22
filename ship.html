@@ -416,14 +416,14 @@ function vShip(){$('v').innerHTML='<h1 class="title">Ship orders</h1><p class="l
   '<div class="bar"><button class="btn ghost" onclick="printAll()">'+IC.print+'Print Austin labels</button><button class="btn ghost sq" onclick="vShip()" aria-label="Refresh">'+IC.refresh+'</button></div><div id="list"><div class="muted">Loading orders…</div></div>';
   call('orders',Object.assign(auth(),{api_hint:(function(){try{return localStorage.getItem('kahoa_ship_api')||''}catch(e){return ''}})()})).then(function(d){if(VIEW!=='ship')return;if(!d.ok){$('list').innerHTML='<div class="err">'+E(d.error||'Something went wrong.')+'</div>';return}
     ORDERS=(d.orders||[]).filter(function(o){return !/^\s*events?\s*:/i.test(o.product)&&!/guests/i.test(o.total)});DELIV=d.deliveries||[];drawOrders()})}
-function drawOrders(){var open=ORDERS.filter(function(o){return !o.status}),dn=ORDERS.filter(function(o){return o.status}),h='';
+function drawOrders(){var open=ORDERS.filter(function(o){return !o.status||o._edit}),dn=ORDERS.filter(function(o){return o.status&&!o._edit}),h='';
   var out=DELIV.filter(function(x){return !x.delivered_at});
   if(out.length)h+='<div class="sech">Out for delivery <span class="count">'+out.length+'</span></div>'+out.map(function(x){return '<div class="card order" id="dv'+x.id+'"><div class="orow"><b class="oname">'+E(x.name)+'</b><span class="pill">Out since '+t(x.out_at)+'</span></div><div class="oprod">'+E(x.product)+'</div><div class="muted">'+E(x.address)+'</div>'+
     '<button class="btn wide" id="db'+x.id+'" onclick="openDeliver(\''+x.id+'\')">'+IC.cam+'Delivered: add photo</button><div id="df'+x.id+'"></div></div>'}).join('');
   h+=open.length?'<div class="sech">To ship <span class="count">'+open.length+'</span></div>'+open.map(orderCard).join(''):'<div class="card empty"><span class="ring xs">'+IC.check+'</span>All caught up. Nothing waiting to ship.</div>';
   if(dn.length)h+='<div class="sech">Shipped</div>'+dn.map(function(o){var dv=DELIV.filter(function(x){return x.order_row===o.row})[0],pend=dv&&!dv.delivered_at;if(pend)return '';
     return '<div class="card done-o" id="c'+o.row+'"><div class="orow"><b>'+E(o.name)+'</b><span class="pill ok">'+(dv?'Delivered':E(o.status))+'</span></div><div class="muted">'+E(o.product)+'</div><div class="muted xs">'+(dv?'Delivered '+t(dv.delivered_at)+' by '+E(dv.delivered_by)+(dv.left_at?' · '+E(dv.left_at):''):E(o.shippedOn||'')+(o.tracking?' · '+E(o.tracking):''))+'</div>'+
-    (dv?'':'<button class="link" onclick="openDeliver(null,'+o.row+')">Delivered it yourself? Send a photo</button><div id="dfr'+o.row+'"></div>')+'</div>'}).join('');
+    '<div class="obtns"><button class="btn ghost" onclick="printOne('+o.row+')">'+IC.print+'Label</button>'+(dv?'':'<button class="btn ghost" onclick="reShip('+o.row+')">Edit</button>')+'</div>'+(dv?'':'<button class="link" onclick="openDeliver(null,'+o.row+')">Delivered it yourself? Send a photo</button><div id="dfr'+o.row+'"></div>')+'</div>'}).join('');
   $('list').innerHTML=h}
 function orderCard(o){var r=o.row;return '<div class="card order" id="c'+r+'"><div class="orow"><b class="oname">'+E(o.name)+'</b><span class="ototal">'+E(o.total)+'</span></div>'+
   '<div class="oprod">'+E(o.product)+(o.grind?' · '+E(o.grind):'')+'</div><div class="muted">'+E(o.address)+'</div><div class="muted xs">'+E(o.when)+' · '+E(o.email)+'</div>'+
@@ -433,8 +433,10 @@ function openShip(r){SHIPM[r]='carrier';$('o'+r).style.display='none';
   '<div id="k'+r+'" class="row2"><select id="ca'+r+'"><option>USPS</option><option>UPS</option><option>FedEx</option></select><input type="text" id="t'+r+'" placeholder="Tracking number" autocapitalize="characters" autocomplete="off"></div>'+
   '<input type="text" id="n'+r+'" placeholder="Note for the customer (optional)">'+
   '<label class="chk"><input type="checkbox" id="x'+r+'" onchange="$(\'b'+r+'\').textContent=this.checked?\'Mark done\':\'Send shipped email\'"> Don\'t email the customer</label>'+
-  '<button class="btn wide" id="b'+r+'" onclick="shipIt('+r+')">Send shipped email</button><div class="err" id="e'+r+'"></div></div>';
+  '<button class="btn wide" id="b'+r+'" onclick="shipIt('+r+')">Send shipped email</button><div class="err" id="e'+r+'"></div><button class="btn ghost wide" style="margin-top:8px" onclick="closeShip('+r+')">&larr; Back</button></div>';
   setTimeout(function(){var x=$('t'+r);if(x)x.focus()},50)}
+function closeShip(r){var o=ORDERS.filter(function(x){return x.row===r})[0];if(o&&o._edit){o._edit=false;drawOrders();return}$('f'+r).innerHTML='';var b=$('o'+r);if(b)b.style.display=''}
+function reShip(r){var o=ORDERS.filter(function(x){return x.row===r})[0];if(!o)return;o._edit=true;drawOrders();openShip(r);var t=$('t'+r);if(t&&o.tracking)t.value=o.tracking;var x=$('x'+r);if(x){x.checked=true;$('b'+r).textContent='Mark done'}var c=$('c'+r);if(c){c.scrollIntoView({block:'center'});var n=document.createElement('div');n.className='muted xs';n.style.margin='6px 0';n.textContent='Fixing a shipped order: change the tracking or method and save. Email is off so they are not emailed twice. Tap Back to leave it as is.';$('f'+r).prepend(n)}}
 function setM(r,m,el){SHIPM[r]=m;var bs=$('sg'+r).children;for(var i=0;i<bs.length;i++)bs[i].className=bs[i]===el?'on':'';$('k'+r).style.display=m==='carrier'?'':'none';
   $('n'+r).placeholder=m==='pickup'?'Pickup details: where and when (required)':'Note for the customer (optional)'}
 function shipIt(r){var o=ORDERS.filter(function(x){return x.row===r})[0],b=$('b'+r),e=$('e'+r);e.textContent='';
@@ -443,7 +445,7 @@ function shipIt(r){var o=ORDERS.filter(function(x){return x.row===r})[0],b=$('b'
   if(p.method==='pickup'&&!p.note){e.textContent='Add where and when they can pick it up.';return}
   b.disabled=true;b.textContent='Sending…';
   call('ship',Object.assign(auth(),{ship:p,order:{name:o.name,product:o.product,address:o.address}})).then(function(d){
-    if(d.ok){o.status=p.method==='pickup'?'Ready for pickup':p.method==='local'?'Out for delivery':'Shipped';o.shippedOn='Today';o.tracking=p.tracking;
+    if(d.ok){o._edit=false;o.status=p.method==='pickup'?'Ready for pickup':p.method==='local'?'Out for delivery':'Shipped';o.shippedOn='Today';o.tracking=p.tracking;
       if(d.delivery_id)DELIV.unshift({id:d.delivery_id,order_row:r,name:o.name,email:o.email,product:o.product,address:o.address,out_at:Date.now()});
       drawOrders();done(p.method==='local'?'Out for delivery':'Done',(p.noEmail?E(o.name)+'\'s order is marked done.':E(o.name)+' was emailed.')+(p.method==='local'?' When you drop it off, tap Delivered to send them a photo.':''))}
     else{e.textContent=d.error||"It may not have sent. Check the sheet before trying again.";b.disabled=false;b.textContent=p.noEmail?'Mark done':'Send shipped email'}})}
