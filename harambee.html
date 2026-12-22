@@ -62,6 +62,26 @@ h1{font-family:'Merriweather',serif;font-weight:900;color:var(--green);text-alig
 .sec hr{border:none;border-top:2px solid var(--gold);opacity:.7;margin-top:24px}
 .impact{display:flex;gap:16px;align-items:flex-start}
 .impact .ic{flex-shrink:0;width:54px;height:54px;border-radius:12px;background:#eaf2ec;color:var(--green);display:flex;align-items:center;justify-content:center}
+.eyebrow{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--maroon);font-weight:700;margin-bottom:6px}
+.sec p+p{margin-top:12px}
+.progs{display:grid;gap:10px;margin-top:14px}
+.prog{background:var(--cream);border-left:4px solid var(--green);border-radius:0;padding:12px 14px}
+.prog b{display:block;font-family:'Merriweather',serif;color:var(--green);font-size:14px;margin-bottom:3px}
+.prog span{font-size:13.5px;line-height:1.6;color:#333}
+ul.day{list-style:none;margin:14px 0 0}
+ul.day li{font-size:14px;line-height:1.65;color:#333;padding:10px 0 10px 26px;position:relative;border-bottom:1px solid #eee}
+ul.day li:last-child{border-bottom:none}
+ul.day li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+ul.day b{color:var(--green)}
+.note{font-size:12.5px!important;color:var(--muted)!important;font-style:italic;margin-top:10px}
+ol.how{list-style:none;margin:14px 0 0;display:grid;gap:12px}
+ol.how li{display:flex;gap:14px;align-items:flex-start}
+ol.how .n{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-family:'Merriweather',serif;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+ol.how b{display:block;font-family:'Merriweather',serif;color:var(--ink);font-size:15px;margin-bottom:2px}
+ol.how div{font-size:13.5px;line-height:1.6;color:#444}
+.goal{margin-top:20px;background:var(--green);color:#fff;border-radius:12px;padding:18px;text-align:center;border:3px solid var(--gold)}
+.goal b{display:block;font-family:'Merriweather',serif;font-weight:900;font-size:34px;color:var(--gold-l)}
+.goal span{font-size:13px;letter-spacing:.3px}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px}
 .details div{background:var(--cream);border-radius:10px;padding:12px 14px}
 .details b{display:block;font-family:'Merriweather',serif;font-size:12px;color:var(--green);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
@@ -113,15 +133,47 @@ h1{font-family:'Merriweather',serif;font-weight:900;color:var(--green);text-alig
   </section>
 
   <section class="sec">
-    <h2>Our partnership</h2>
-    <p>Harambee is Kiswahili for &ldquo;let&rsquo;s pull together,&rdquo; and it&rsquo;s part of the daily practice at Freedom Schools. The Harambee Bag unites Kahoa Coffee and Welcome Table&rsquo;s CDF Freedom Schools&reg; Austin: great Kenyan coffee from our family&rsquo;s highlands and a shared commitment to youth, education and community in Austin.</p>
+    <p class="eyebrow">From Kenya to East Austin</p>
+    <h2>Why we call it Harambee</h2>
+    <p>Harambee means &ldquo;let&rsquo;s all pull together&rdquo; in Kiswahili. It&rsquo;s Kenya&rsquo;s national motto, written on the coat of arms, and a tradition of neighbors pooling what they have to build schools and clinics for their community. KahoaKahoa&rsquo;s coffee comes from our family&rsquo;s farm in the Kenyan highlands, where that spirit is part of everyday life.rsquo;s coffee comes from our familyKahoa&rsquo;s coffee comes from our family&rsquo;s farm in the Kenyan highlands, where that spirit is part of everyday life.rsquo;s farm and the smallholder farms around it in the Kenyan highlands, where that spirit is part of everyday life.</p>
+    <p>At CDF Freedom Schools&reg;, Harambee is how every day begins: scholars sing, dance and cheer together before a day of learning. Same word, same idea, an ocean apart: a community pulling together for its children.</p>
     <hr>
   </section>
+
   <section class="sec">
-    <div class="impact">
-      <div class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c3 2 9 2 12 0v-4.5"/><path d="M22 9v6"/></svg></div>
-      <div><h2>Your impact</h2><p>With every bag, you help fund CDF Freedom Schools&reg; Austin programming that supports students through literacy, enrichment and leadership development.</p></div>
+    <p class="eyebrow">Our partner</p>
+    <h2>About Welcome Table</h2>
+    <p>Welcome Table, Inc. is an East Austin nonprofit started in 2011 by members of St. James&rsquo; Episcopal Church. Its mission is to give children, families and elderly neighbors in East Austin better access to education, health and good food. It runs two programs:</p>
+    <div class="progs">
+      <div class="prog"><b>CDF Freedom Schools&reg; Austin</b><span>A free summer reading and enrichment program for elementary-age scholars, with support for their families all year.</span></div>
+      <div class="prog"><b>Neighbor 2 Neighbor</b><span>Food, diapers, utility help and other essentials for low-income and senior neighbors.</span></div>
     </div>
+    <hr>
+  </section>
+
+  <section class="sec">
+    <p class="eyebrow">What your bag supports</p>
+    <h2>Inside a Freedom Schools summer</h2>
+    <p>CDF Freedom Schools&reg; was created by the Children&rsquo;s Defense Fund to stop summer learning loss and help children fall in love with reading. In Austin, it&rsquo;s a free six-week program for children ages 6 to 11.</p>
+    <ul class="day">
+      <li><b>Harambee every morning.</b> The day opens with songs, cheers and shout-outs that get scholars excited to learn.</li>
+      <li><b>Books that look like them.</b> The Integrated Reading Curriculum uses culturally relevant books around one theme: &ldquo;I can make a difference.&rdquo;</li>
+      <li><b>Small classes, real mentors.</b> College-age Servant Leader Interns teach classes of no more than ten scholars.</li>
+      <li><b>Art, science and meals.</b> Afternoons bring hands-on STEAM activities, and scholars get nutritious meals every day.</li>
+    </ul>
+    <p class="note">Welcome Table reports that its scholars gain an average of 10 months of reading skills over the six-week summer.</p>
+    <hr>
+  </section>
+
+  <section class="sec">
+    <p class="eyebrow">How it works</p>
+    <h2>How the Harambee Bag gives back</h2>
+    <ol class="how">
+      <li><span class="n">1</span><div><b>You buy a bag</b>A Kenyan medium roast for $24, roasted for the partnership and delivered free in Austin.</div></li>
+      <li><span class="n">2</span><div><b>$5 goes to Freedom Schools</b>Kahoa sends Welcome Table $5 for every bag sold, every month, for CDF Freedom Schools&reg; Austin.</div></li>
+      <li><span class="n">3</span><div><b>We show up together</b>Kahoa and Welcome Table host pop-ups and events through the year, so the coffee brings people to the cause.</div></li>
+    </ol>
+    <div class="goal"><b>$5,000</b><span>for CDF Freedom Schools&reg; Austin when all 1,000 Harambee Bags are sold</span></div>
   </section>
   <div class="details">
     <div><b>Ingredients</b><span>100% Arabica coffee</span></div>
