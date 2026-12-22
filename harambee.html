@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Harambee Bag | Kahoa Coffee &times; Welcome Table</title>
+<meta name="description" content="The Harambee Bag: a Kenyan medium roast from Kahoa Coffee and Welcome Table. $24 a bag, and $5 from every bag supports CDF Freedom Schools&reg; Austin. Launching March 3, 2027.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kahoa.shop/harambee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Harambee Bag | Kahoa Coffee × Welcome Table">
+<meta property="og:description" content="Great coffee. Greater purpose. $5 from every bag supports CDF Freedom Schools® Austin. Launching March 3, 2027.">
+<meta property="og:image" content="https://kahoa.shop/harambee-scene.webp">
+<meta property="og:url" content="https://kahoa.shop/harambee">
+<meta property="og:site_name" content="Kahoa Coffee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/kahoalogo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#1d4f2e;--green-d:#163d24;--maroon:#8b1a1a;--gold:#c9a227;--gold-l:#e5c55a;--ink:#222;--muted:#5b5b5b;--cream:#faf7f0}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+.top{max-width:640px;margin:0 auto;padding:22px 16px 0;display:flex;align-items:center;min-height:56px}
+.top a.back{color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none}
+.bag{max-width:640px;margin:12px auto 0;background:#fff;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 10px 40px rgba(40,30,10,.08)}
+.logos{display:flex;align-items:center;justify-content:center;gap:18px;padding:30px 20px 8px}
+.logos img{height:66px;width:auto}
+.logos .div{width:2px;height:64px;background:var(--gold)}
+.wt{text-align:left;line-height:1.05}
+.wt b{display:block;font-family:'Merriweather',serif;font-weight:900;font-size:24px;color:#1f2a5c}
+.wt span{display:block;font-size:10px;letter-spacing:2.5px;color:#1f2a5c;margin-top:5px;font-weight:600}
+h1{font-family:'Merriweather',serif;font-weight:900;color:var(--green);text-align:center;font-size:clamp(30px,8vw,44px);letter-spacing:.5px;margin:18px 16px 4px;text-transform:uppercase}
+.tag{font-family:'Merriweather',serif;font-style:italic;font-weight:700;color:var(--maroon);text-align:center;font-size:clamp(17px,4.6vw,22px)}
+.scene{display:block;width:100%;height:auto;margin-top:16px}
+.band{position:relative;background:var(--green);color:#fff;text-align:center;padding:20px 18px 18px;border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.6px;font-size:clamp(14px,3.9vw,18px);line-height:1.45}
+.band em{font-style:normal;color:var(--gold-l);font-family:'Merriweather',serif;font-weight:900;font-size:1.7em;vertical-align:-2px;margin-right:6px}
+.facts{text-align:center;padding:20px 16px 4px}
+.facts .k{color:var(--green);font-weight:700;letter-spacing:1px;font-size:14px;text-transform:uppercase}
+.pill{display:inline-block;background:var(--maroon);color:#fff;border-radius:999px;padding:8px 26px;font-weight:700;letter-spacing:1.5px;font-size:14px;margin:12px 0 4px}
+.price{font-family:'Merriweather',serif;font-weight:900;font-size:34px;color:var(--ink);margin-top:10px}
+.price small{font-family:'Montserrat',sans-serif;font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}
+.sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+.launch{margin:22px 18px 0;border:1.5px solid var(--gold);border-radius:14px;padding:20px 18px;background:#fffdf6}
+.launch .when{display:inline-block;background:var(--green);color:#fff;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;padding:5px 12px;border-radius:4px;font-weight:700}
+.launch h2{font-family:'Merriweather',serif;font-weight:900;color:var(--green);font-size:20px;margin:12px 0 6px}
+.launch p{font-size:13.5px;line-height:1.65;color:#444}
+.grind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.grind button{font:inherit;font-size:13px;font-weight:600;padding:11px;border-radius:8px;border:1.5px solid #ccc;background:#fff;color:#333;cursor:pointer}
+.grind button[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
+.launch input{width:100%;font:inherit;font-size:15px;padding:12px 13px;border:1.5px solid #d6d2c6;border-radius:8px;margin-top:8px;background:#fff}
+.launch input:focus{outline:none;border-color:var(--green)}
+.go{width:100%;margin-top:12px;border:none;border-radius:8px;background:var(--maroon);color:#fff;font:inherit;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:14px;padding:15px;cursor:pointer}
+.go:disabled{opacity:.6}
+.msg{font-size:13px;margin-top:10px;min-height:18px}
+.msg.err{color:var(--maroon)}
+.done{display:none;text-align:center;padding:8px 0}
+.done h3{font-family:'Merriweather',serif;color:var(--green);font-size:20px;margin-bottom:6px}
+.sec{padding:26px 22px 0}
+.sec h2{font-family:'Merriweather',serif;font-weight:900;color:var(--green);font-size:19px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.sec p{font-size:14px;line-height:1.75;color:#333}
+.sec hr{border:none;border-top:2px solid var(--gold);opacity:.7;margin-top:24px}
+.impact{display:flex;gap:16px;align-items:flex-start}
+.impact .ic{flex-shrink:0;width:54px;height:54px;border-radius:12px;background:#eaf2ec;color:var(--green);display:flex;align-items:center;justify-content:center}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px}
+.details div{background:var(--cream);border-radius:10px;padding:12px 14px}
+.details b{display:block;font-family:'Merriweather',serif;font-size:12px;color:var(--green);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.details span{font-size:13.5px;color:#333}
+.wave{height:46px;background:linear-gradient(176deg,#fff 0 30%,var(--gold) 30% 38%,var(--maroon) 38% 64%,var(--gold) 64% 69%,var(--green) 69%)}
+.foot{max-width:640px;margin:0 auto;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.7;padding:18px 16px 60px}
+.foot a{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="/">&larr; Kahoa Coffee</a></div>
+<main class="bag">
+  <div class="logos">
+    <img src="/kahoa-logo-tight.webp" alt="Kahoa Coffee" width="181" height="66">
+    <span class="div" aria-hidden="true"></span>
+    <div class="wt"><b>Welcome<br>Table</b><span>CDF FREEDOM SCHOOLS&reg; AUSTIN</span></div>
+  </div>
+  <h1>The Harambee Bag</h1>
+  <p class="tag">Great Coffee. Greater Purpose.</p>
+  <img class="scene" src="/harambee-scene.webp" srcset="/harambee-scene-sm.webp 374w, /harambee-scene.webp 562w" sizes="(max-width:640px) 100vw, 640px" alt="An acacia tree and elephant in Kenya beside the Austin skyline at sunrise" width="562" height="178">
+  <div class="band"><em>$5</em>from every bag sold supports Welcome Table&rsquo;s CDF Freedom Schools&reg; Austin.</div>
+  <div class="facts">
+    <div class="k">100% Kenyan Arabica Coffee</div>
+    <div class="pill">MEDIUM ROAST</div>
+    <div class="price">$24 <small>12 oz (340 g) bag</small></div>
+    <div class="sub">Whole bean or ground &middot; free delivery in Austin</div>
+  </div>
+
+  <section class="launch" aria-labelledby="lh">
+    <span class="when">Launching March 3, 2027</span>
+    <div id="lform">
+      <h2 id="lh">Be the first to get a bag</h2>
+      <p>Harambee goes on sale March 3. Leave your name and email and we&rsquo;ll let you know the day it&rsquo;s ready.</p>
+      <div class="grind" role="group" aria-label="Grind you'd like">
+        <button type="button" id="gw" aria-pressed="true">Whole bean</button>
+        <button type="button" id="gg" aria-pressed="false">Ground</button>
+      </div>
+      <label class="sr" for="nm" style="position:absolute;left:-9999px">Name</label>
+      <input id="nm" autocomplete="name" placeholder="Your name">
+      <label for="em" style="position:absolute;left:-9999px">Email</label>
+      <input id="em" type="email" autocomplete="email" placeholder="Email" aria-describedby="msg">
+      <button class="go" id="go" type="button">Notify me at launch</button>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+    <div class="done" id="done" aria-live="polite">
+      <h3>Asante sana!</h3>
+      <p>You&rsquo;re on the list. We&rsquo;ll email you on March 3 when the Harambee Bag is ready.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Our partnership</h2>
+    <p>Harambee is Kiswahili for &ldquo;let&rsquo;s pull together,&rdquo; and it&rsquo;s part of the daily practice at Freedom Schools. The Harambee Bag unites Kahoa Coffee and Welcome Table&rsquo;s CDF Freedom Schools&reg; Austin: great Kenyan coffee from our family&rsquo;s highlands and a shared commitment to youth, education and community in Austin.</p>
+    <hr>
+  </section>
+  <section class="sec">
+    <div class="impact">
+      <div class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c3 2 9 2 12 0v-4.5"/><path d="M22 9v6"/></svg></div>
+      <div><h2>Your impact</h2><p>With every bag, you help fund CDF Freedom Schools&reg; Austin programming that supports students through literacy, enrichment and leadership development.</p></div>
+    </div>
+  </section>
+  <div class="details">
+    <div><b>Ingredients</b><span>100% Arabica coffee</span></div>
+    <div><b>Origin</b><span>Kenya</span></div>
+    <div><b>Roast</b><span>Medium</span></div>
+    <div><b>Packed by</b><span>Kahoa Coffee LLC, Manor, TX</span></div>
+  </div>
+  <div class="wave" aria-hidden="true"></div>
+</main>
+<p class="foot">The Harambee Bag is a collaboration between Kahoa Coffee and Welcome Table, Inc. $5 from each bag sold is donated to Welcome Table for CDF Freedom Schools&reg; Austin.<br>Questions? <a href="mailto:info@kahoa.shop">info@kahoa.shop</a></p>
+<script>
+(function(){
+var gw=document.getElementById('gw'),gg=document.getElementById('gg'),grind='Whole bean';
+function set(w){grind=w?'Whole bean':'Ground';gw.setAttribute('aria-pressed',w);gg.setAttribute('aria-pressed',!w)}
+gw.onclick=function(){set(true)};gg.onclick=function(){set(false)};
+var msg=document.getElementById('msg'),go=document.getElementById('go');
+['nm','em'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){msg.textContent='';msg.className='msg'})});
+go.onclick=function(){
+  var nm=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim();
+  if(!nm){msg.textContent='Please add your name.';msg.className='msg err';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Please enter a valid email.';msg.className='msg err';return}
+  go.disabled=true;go.textContent='Adding you…';
+  try{fetch('https://script.google.com/macros/s/AKfycbywSRK7UEk7mTBFCGdk1q4eRHv289hVmWtR1OKDqxLruwmKbRf_GkAwkiuEepPfk22Q/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({timestamp:new Date().toISOString(),name:nm,email:em,phone:'',product:'HARAMBEE launch list signup (notify March 3, 2027)',grind:grind,total:'$0',coupon:'',address:'',opted_in:'Yes',source:'harambee-launch-list'})}).catch(function(){})}catch(e){}
+  try{localStorage.setItem('kahoa_harambee_list','1')}catch(e){}
+  setTimeout(function(){document.getElementById('lform').style.display='none';document.getElementById('done').style.display='block'},500);
+};
+})();
+</script>
+<script src="/kahoa-nav.js?v=1" defer></script>
+</body>
+</html>
