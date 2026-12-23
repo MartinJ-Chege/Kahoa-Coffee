@@ -19,188 +19,203 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#1d4f2e;--green-d:#163d24;--maroon:#8b1a1a;--gold:#c9a227;--gold-l:#e5c55a;--ink:#222;--muted:#5b5b5b;--cream:#faf7f0}
+:root{--green:#1d4f2e;--maroon:#8b1a1a;--gold:#c9a227;--gold-l:#e5c55a;--ink:#222;--muted:#5b5b5b;--cream:#faf7f0;--tint:#eaf2ec}
 body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
-.top{max-width:640px;margin:0 auto;padding:22px 16px 0;display:flex;align-items:center;min-height:56px}
-.top a.back{color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none}
-.bag{max-width:640px;margin:12px auto 0;background:#fff;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 10px 40px rgba(40,30,10,.08)}
-.logos{display:flex;align-items:center;justify-content:center;gap:18px;padding:30px 20px 8px}
-.logos img{height:66px;width:auto}
-.logos .div{width:2px;height:64px;background:var(--gold)}
-.wt{text-align:left;line-height:1.05}
-.wt b{display:block;font-family:'Merriweather',serif;font-weight:900;font-size:24px;color:#1f2a5c}
-.wt span{display:block;font-size:10px;letter-spacing:2.5px;color:#1f2a5c;margin-top:5px;font-weight:600}
-h1{font-family:'Merriweather',serif;font-weight:900;color:var(--green);text-align:center;font-size:clamp(30px,8vw,44px);letter-spacing:.5px;margin:18px 16px 4px;text-transform:uppercase}
-.tag{font-family:'Merriweather',serif;font-style:italic;font-weight:700;color:var(--maroon);text-align:center;font-size:clamp(17px,4.6vw,22px)}
-.scene{display:block;width:100%;height:auto;margin-top:16px}
-.band{position:relative;background:var(--green);color:#fff;text-align:center;padding:20px 18px 18px;border-top:4px solid var(--gold);border-bottom:4px solid var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.6px;font-size:clamp(14px,3.9vw,18px);line-height:1.45}
-.band em{font-style:normal;color:var(--gold-l);font-family:'Merriweather',serif;font-weight:900;font-size:1.7em;vertical-align:-2px;margin-right:6px}
-.facts{text-align:center;padding:20px 16px 4px}
-.facts .k{color:var(--green);font-weight:700;letter-spacing:1px;font-size:14px;text-transform:uppercase}
-.pill{display:inline-block;background:var(--maroon);color:#fff;border-radius:999px;padding:8px 26px;font-weight:700;letter-spacing:1.5px;font-size:14px;margin:12px 0 4px}
-.price{font-family:'Merriweather',serif;font-weight:900;font-size:34px;color:var(--ink);margin-top:10px}
-.price small{font-family:'Montserrat',sans-serif;font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}
-.sub{font-size:12.5px;color:var(--muted);margin-top:4px}
-.launch{margin:22px 18px 0;border:1.5px solid var(--gold);border-radius:14px;padding:20px 18px;background:#fffdf6}
-.launch .when{display:inline-block;background:var(--green);color:#fff;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;padding:5px 12px;border-radius:4px;font-weight:700}
-.launch h2{font-family:'Merriweather',serif;font-weight:900;color:var(--green);font-size:20px;margin:12px 0 6px}
-.launch p{font-size:13.5px;line-height:1.65;color:#444}
-.grind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
-.grind button{font:inherit;font-size:13px;font-weight:600;padding:11px;border-radius:8px;border:1.5px solid #ccc;background:#fff;color:#333;cursor:pointer}
-.grind button[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
-.launch input{width:100%;font:inherit;font-size:15px;padding:12px 13px;border:1.5px solid #d6d2c6;border-radius:8px;margin-top:8px;background:#fff}
-.launch input:focus{outline:none;border-color:var(--green)}
-.go{width:100%;margin-top:12px;border:none;border-radius:8px;background:var(--maroon);color:#fff;font:inherit;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:14px;padding:15px;cursor:pointer}
+.top{max-width:1000px;margin:0 auto;padding:16px 16px 0;min-height:48px;display:flex;align-items:center}
+.top a{color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none}
+.bag{max-width:1000px;margin:8px auto 0;background:#fff;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 10px 40px rgba(40,30,10,.08)}
+.logos{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 16px 0}
+.logos img{height:42px;width:auto}
+.logos .div{width:2px;height:40px;background:var(--gold)}
+.wt b{display:block;font-family:'Merriweather',serif;font-weight:900;font-size:16px;line-height:1.05;color:#1f2a5c}
+.wt span{display:block;font-size:8.5px;letter-spacing:1.6px;color:#1f2a5c;margin-top:3px;font-weight:600}
+h1{font-family:'Merriweather',serif;font-weight:900;color:var(--green);text-align:center;font-size:clamp(26px,7.4vw,40px);text-transform:uppercase;margin:10px 12px 0;line-height:1.1}
+.tag{font-family:'Merriweather',serif;font-style:italic;font-weight:700;color:var(--maroon);text-align:center;font-size:15px;margin-top:2px}
+.scene{display:block;width:100%;height:auto;margin-top:10px}
+.band{background:var(--green);color:#fff;text-align:center;padding:10px 14px;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.4px;font-size:12.5px;line-height:1.4}
+.band em{font-style:normal;color:var(--gold-l);font-family:'Merriweather',serif;font-weight:900;font-size:1.6em;vertical-align:-2px;margin-right:5px}
+.card{margin:14px 14px 0;border-radius:14px;padding:14px}
+.buy{border:1.5px solid var(--gold);background:#fffdf6}
+.buyrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-family:'Merriweather',serif;font-weight:900;font-size:28px;line-height:1}
+.price small{font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:500;color:var(--muted);margin-left:4px}
+.pill{background:var(--maroon);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;letter-spacing:1px;font-size:10.5px;white-space:nowrap}
+.facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.facts3 div{background:var(--tint);border-radius:10px;padding:8px 4px;text-align:center;font-size:10.5px;font-weight:600;color:var(--green);line-height:1.25}
+.facts3 .ico{display:block;margin:0 auto 4px}
+.nh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:12px}
+.nh b{font-family:'Merriweather',serif;font-weight:900;color:var(--green);font-size:15px}
+.nh span{font-size:11px;color:var(--muted)}
+.inrow{display:flex;gap:8px;margin-top:8px}
+.inrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #d6d2c6;border-radius:8px;background:#fff}
+.inrow input:focus{outline:none;border-color:var(--green)}
+.go{border:none;border-radius:8px;background:var(--maroon);color:#fff;font:inherit;font-weight:700;letter-spacing:.8px;text-transform:uppercase;font-size:12.5px;padding:0 14px;cursor:pointer;white-space:nowrap}
 .go:disabled{opacity:.6}
-.msg{font-size:13px;margin-top:10px;min-height:18px}
+.msg{font-size:12.5px;margin-top:6px;min-height:0}
 .msg.err{color:var(--maroon)}
-.done{display:none;text-align:center;padding:8px 0}
-.done h3{font-family:'Merriweather',serif;color:var(--green);font-size:20px;margin-bottom:6px}
-.sec{padding:26px 22px 0}
-.sec h2{font-family:'Merriweather',serif;font-weight:900;color:var(--green);font-size:19px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
-.sec p{font-size:14px;line-height:1.75;color:#333}
-.sec hr{border:none;border-top:2px solid var(--gold);opacity:.7;margin-top:24px}
-.impact{display:flex;gap:16px;align-items:flex-start}
-.impact .ic{flex-shrink:0;width:54px;height:54px;border-radius:12px;background:#eaf2ec;color:var(--green);display:flex;align-items:center;justify-content:center}
-.eyebrow{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--maroon);font-weight:700;margin-bottom:6px}
-.sec p+p{margin-top:12px}
-.progs{display:grid;gap:10px;margin-top:14px}
-.prog{background:var(--cream);border-left:4px solid var(--green);border-radius:0;padding:12px 14px}
-.prog b{display:block;font-family:'Merriweather',serif;color:var(--green);font-size:14px;margin-bottom:3px}
-.prog span{font-size:13.5px;line-height:1.6;color:#333}
-ul.day{list-style:none;margin:14px 0 0}
-ul.day li{font-size:14px;line-height:1.65;color:#333;padding:10px 0 10px 26px;position:relative;border-bottom:1px solid #eee}
-ul.day li:last-child{border-bottom:none}
-ul.day li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
-ul.day b{color:var(--green)}
-.note{font-size:12.5px!important;color:var(--muted)!important;font-style:italic;margin-top:10px}
-ol.how{list-style:none;margin:14px 0 0;display:grid;gap:12px}
-ol.how li{display:flex;gap:14px;align-items:flex-start}
-ol.how .n{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-family:'Merriweather',serif;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
-ol.how b{display:block;font-family:'Merriweather',serif;color:var(--ink);font-size:15px;margin-bottom:2px}
-ol.how div{font-size:13.5px;line-height:1.6;color:#444}
-.goal{margin-top:20px;background:var(--green);color:#fff;border-radius:12px;padding:18px;text-align:center;border:3px solid var(--gold)}
-.goal b{display:block;font-family:'Merriweather',serif;font-weight:900;font-size:34px;color:var(--gold-l)}
-.goal span{font-size:13px;letter-spacing:.3px}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px}
-.details div{background:var(--cream);border-radius:10px;padding:12px 14px}
-.details b{display:block;font-family:'Merriweather',serif;font-size:12px;color:var(--green);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
-.details span{font-size:13.5px;color:#333}
-.wave{height:46px;background:linear-gradient(176deg,#fff 0 30%,var(--gold) 30% 38%,var(--maroon) 38% 64%,var(--gold) 64% 69%,var(--green) 69%)}
-.foot{max-width:640px;margin:0 auto;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.7;padding:18px 16px 60px}
+.done{display:none;text-align:center;padding:6px 0 2px}
+.done h3{font-family:'Merriweather',serif;color:var(--green);font-size:17px}
+.done p{font-size:13px;color:#444}
+.invite{background:var(--maroon);color:#fff;border-bottom:4px solid var(--gold)}
+.ihead{display:flex;justify-content:space-between;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--maroon);font-weight:700}
+.invite .eyebrow{color:var(--gold-l)}
+.invite h2{font-family:'Merriweather',serif;font-weight:900;font-size:21px;margin-top:2px}
+.ihead .icons{display:flex;gap:5px;color:var(--gold-l)}
+.invite p{font-size:12.5px;line-height:1.55;color:#fbecec;margin-top:6px}
+.evt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.evt>div{background:rgba(255,255,255,.1);border-radius:10px;padding:9px 10px}
+.evt .ico{color:var(--gold-l);margin-bottom:4px;display:block}
+.evt b{display:block;font-size:12.5px;line-height:1.3}
+.evt span{display:block;font-size:11px;color:#fbecec;margin-top:2px;line-height:1.35}
+.evbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.evbtns a{text-align:center;text-decoration:none;font-weight:700;font-size:12.5px;padding:10px 6px;border-radius:8px;background:var(--gold-l);color:#1b1b1b}
+.evbtns a+a{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.sec{padding:20px 16px 0}
+.sec h2{font-family:'Merriweather',serif;font-weight:900;color:var(--green);font-size:17px;text-transform:uppercase;margin:2px 0 6px}
+.sec p{font-size:13.5px;line-height:1.6;color:#333}
+.tiles{display:grid;gap:8px;margin-top:10px}
+.t2{grid-template-columns:1fr 1fr}.t3{grid-template-columns:repeat(3,1fr)}.t4{grid-template-columns:repeat(4,1fr)}
+.tile{background:var(--cream);border-radius:12px;padding:10px;text-align:center}
+.tile .ico{display:block;margin:0 auto 5px;color:var(--maroon)}
+.tile b{display:block;font-family:'Merriweather',serif;color:var(--green);font-size:12px;line-height:1.25}
+.tile span{display:block;font-size:11px;color:#555;margin-top:3px;line-height:1.35}
+.t4 .tile{padding:10px 4px}.t4 .tile b{font-size:11px}
+.step .n{width:24px;height:24px;margin:0 auto 4px;border-radius:50%;background:var(--green);color:#fff;font-family:'Merriweather',serif;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
+.step b{color:var(--ink)!important}
+.goal{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;background:var(--green);color:#fff;border-radius:10px;padding:10px 12px;border:2px solid var(--gold)}
+.goal .ico{color:var(--gold-l)}
+.goal b{font-family:'Merriweather',serif;font-weight:900;font-size:22px;color:var(--gold-l)}
+.goal span{font-size:11.5px;line-height:1.35;text-align:left}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--maroon);text-decoration:none;border-bottom:1.5px solid var(--gold)}
+.why{display:flex;gap:12px;align-items:flex-start}
+.why .ico{color:var(--maroon);flex-shrink:0;margin-top:2px}
+.wave{height:36px;margin-top:22px;background:linear-gradient(176deg,#fff 0 30%,var(--gold) 30% 38%,var(--maroon) 38% 64%,var(--gold) 64% 69%,var(--green) 69%)}
+.foot{max-width:1000px;margin:0 auto;text-align:center;font-size:11px;color:var(--muted);line-height:1.6;padding:14px 16px 70px}
 .foot a{color:var(--green)}
+.sr{position:absolute;left:-9999px}
+.sticky{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--green);color:#fff;font-size:13px;font-weight:600;transform:translateY(110%);transition:transform .25s;z-index:50}
+.sticky.on{transform:none}
+.sticky button{border:none;border-radius:8px;background:var(--gold-l);color:#1b1b1b;font:inherit;font-weight:700;padding:9px 14px;cursor:pointer}
+@media(min-width:820px){
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 4px}
+ .cols>div:last-child{padding-top:2px}
+ .card{margin:16px 6px 0}.sec{padding:18px 10px 0}
+ .scene{height:240px;object-fit:cover}
+ .cols>div:first-child{position:sticky;top:12px;align-self:start}
+ .sticky{display:none}
+}
 </style>
 </head>
 <body>
-<div class="top"><a class="back" href="/">&larr; Kahoa Coffee</a></div>
+<div class="top"><a href="/">&larr; Kahoa Coffee</a></div>
 <main class="bag">
   <div class="logos">
-    <img src="/kahoa-logo-tight.webp" alt="Kahoa Coffee" width="181" height="66">
+    <img src="/kahoa-logo-tight.webp" alt="Kahoa Coffee" width="115" height="42">
     <span class="div" aria-hidden="true"></span>
-    <div class="wt"><b>Welcome<br>Table</b><span>CDF FREEDOM SCHOOLS&reg; AUSTIN</span></div>
+    <div class="wt"><b>Welcome Table</b><span>CDF FREEDOM SCHOOLS&reg; AUSTIN</span></div>
   </div>
   <h1>The Harambee Bag</h1>
   <p class="tag">Great Coffee. Greater Purpose.</p>
-  <img class="scene" src="/harambee-scene.webp" srcset="/harambee-scene-sm.webp 374w, /harambee-scene.webp 562w" sizes="(max-width:640px) 100vw, 640px" alt="An acacia tree and elephant in Kenya beside the Austin skyline at sunrise" width="562" height="178">
-  <div class="band"><em>$5</em>from every bag sold supports Welcome Table&rsquo;s CDF Freedom Schools&reg; Austin.</div>
-  <div class="facts">
-    <div class="k">100% Kenyan Arabica Coffee</div>
-    <div class="pill">MEDIUM ROAST</div>
-    <div class="price">$24 <small>12 oz (340 g) bag</small></div>
-    <div class="sub">Whole bean or ground &middot; free delivery in Austin</div>
-  </div>
-
-  <section class="launch" aria-labelledby="lh">
-    <span class="when">Launching March 3, 2027</span>
+  <img class="scene" src="/harambee-scene.webp" srcset="/harambee-scene-sm.webp 374w, /harambee-scene.webp 562w" sizes="(max-width:820px) 100vw, 1000px" alt="An acacia tree and elephant in Kenya beside the Austin skyline at sunrise" width="562" height="178">
+  <div class="band"><em>$5</em>from every bag supports Welcome Table&rsquo;s CDF Freedom Schools&reg; Austin</div>
+  <div class="cols">
+  <div>
+  <section class="card buy" id="notify" aria-labelledby="bh">
+    <div class="buyrow"><div class="price">$24 <small>12 oz &middot; bean or ground</small></div><span class="pill">MEDIUM ROAST</span></div>
+    <div class="facts3">
+      <div><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(30 12 12)"/><path d="M8.5 18c2-3 3-6 7-12"/></svg>100% Kenyan Arabica</div>
+      <div><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3z"/><path d="M14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Free delivery in Austin</div>
+      <div><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6Z"/></svg>$5 to Freedom Schools</div>
+    </div>
     <div id="lform">
-      <h2 id="lh">Be the first to get a bag</h2>
-      <p>Harambee goes on sale March 3. Leave your name and email and we&rsquo;ll let you know the day it&rsquo;s ready.</p>
-      <div class="grind" role="group" aria-label="Grind you'd like">
-        <button type="button" id="gw" aria-pressed="true">Whole bean</button>
-        <button type="button" id="gg" aria-pressed="false">Ground</button>
+      <div class="nh"><b id="bh">On sale March 3, 2027</b><span>One email. No spam.</span></div>
+      <div class="inrow">
+        <label for="em" class="sr">Email</label>
+        <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Your email" aria-describedby="msg">
+        <button class="go" id="go" type="button">Notify me</button>
       </div>
-      <label class="sr" for="nm" style="position:absolute;left:-9999px">Name</label>
-      <input id="nm" autocomplete="name" placeholder="Your name">
-      <label for="em" style="position:absolute;left:-9999px">Email</label>
-      <input id="em" type="email" autocomplete="email" placeholder="Email" aria-describedby="msg">
-      <button class="go" id="go" type="button">Notify me at launch</button>
       <div class="msg" id="msg" aria-live="polite"></div>
     </div>
-    <div class="done" id="done" aria-live="polite">
-      <h3>Asante sana!</h3>
-      <p>You&rsquo;re on the list. We&rsquo;ll email you on March 3 when the Harambee Bag is ready.</p>
+    <div class="done" id="done" aria-live="polite"><h3>Asante sana!</h3><p>You&rsquo;re on the list. See you at Swahili &amp; Coffee on March 3.</p></div>
+  </section>
+
+  <section class="card invite" aria-labelledby="ih">
+    <div class="ihead"><div><p class="eyebrow">You&rsquo;re invited &middot; launch night</p><h2 id="ih">Swahili &amp; Coffee</h2></div><span class="icons"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 2v3M12 2v3"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg></span></div>
+    <p>Taste Harambee, learn a few words of Swahili and celebrate with the Freedom Schools community.</p>
+    <div class="evt">
+      <div><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><b>Wed, March 3, 2027</b><span>6:00 to 9:00 PM</span></div>
+      <div><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><b>St. James&rsquo; Episcopal</b><span>1941 Webberville Rd, Austin</span></div>
     </div>
+    <div class="evbtns"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Swahili%20%26%20Coffee%3A%20Harambee%20Bag%20launch&amp;dates=20270304T000000Z/20270304T030000Z&amp;location=St.%20James%27%20Episcopal%20Church%2C%201941%20Webberville%20Rd%2C%20Austin%2C%20TX%2078721&amp;details=Celebrate%20the%20Harambee%20Bag%20launch%20with%20Kahoa%20Coffee%20and%20Welcome%20Table.%20kahoa.shop%2Fharambee" target="_blank" rel="noopener">Add to calendar</a><a href="https://www.google.com/maps/search/?api=1&amp;query=St.+James%27+Episcopal+Church+1941+Webberville+Rd+Austin+TX+78721" target="_blank" rel="noopener">Get directions</a></div>
   </section>
-
+  </div>
+  <div>
   <section class="sec">
-    <p class="eyebrow">From Kenya to East Austin</p>
-    <h2>Why we call it Harambee</h2>
-    <p>Harambee means &ldquo;let&rsquo;s all pull together&rdquo; in Kiswahili. It&rsquo;s Kenya&rsquo;s national motto, written on the coat of arms, and a tradition of neighbors pooling what they have to build schools and clinics for their community. Kahoa&rsquo;s coffee comes from our family&rsquo;s farm and the smallholder farms around it in the Kenyan highlands, where that spirit is part of everyday life.</p>
-    <p>At CDF Freedom Schools&reg;, Harambee is how every day begins: scholars sing, dance and cheer together before a day of learning. Same word, same idea, an ocean apart: a community pulling together for its children.</p>
-    <hr>
-  </section>
-
-  <section class="sec">
-    <p class="eyebrow">Our partner</p>
+    <p class="eyebrow">Meet our partner</p>
     <h2>About Welcome Table</h2>
-    <p>Welcome Table, Inc. is an East Austin nonprofit started in 2011 by members of St. James&rsquo; Episcopal Church. Its mission is to give children, families and elderly neighbors in East Austin better access to education, health and good food. It runs two programs:</p>
-    <div class="progs">
-      <div class="prog"><b>CDF Freedom Schools&reg; Austin</b><span>A free summer reading and enrichment program for elementary-age scholars, with support for their families all year.</span></div>
-      <div class="prog"><b>Neighbor 2 Neighbor</b><span>Food, diapers, utility help and other essentials for low-income and senior neighbors.</span></div>
+    <p>An East Austin nonprofit started in 2011 by members of St. James&rsquo; Episcopal Church, bringing education, health and good food to children, families and elderly neighbors.</p>
+    <div class="tiles t2">
+      <div class="tile"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><b>CDF Freedom Schools&reg; Austin</b><span>Free summer reading for scholars</span></div>
+      <div class="tile"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14l-1.5 9h-11z"/><path d="M9 10l3-6 3 6"/><path d="M10 14v2M14 14v2"/></svg><b>Neighbor 2 Neighbor</b><span>Food and essentials for neighbors</span></div>
     </div>
-    <hr>
+    <a class="more" href="https://stjamesaustin.org/welcome-table/" target="_blank" rel="noopener"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Learn more about Welcome Table &rarr;</a>
   </section>
 
   <section class="sec">
     <p class="eyebrow">What your bag supports</p>
-    <h2>Inside a Freedom Schools summer</h2>
-    <p>CDF Freedom Schools&reg; was created by the Children&rsquo;s Defense Fund to stop summer learning loss and help children fall in love with reading. In Austin, it&rsquo;s a free six-week program for children ages 6 to 11.</p>
-    <ul class="day">
-      <li><b>Harambee every morning.</b> The day opens with songs, cheers and shout-outs that get scholars excited to learn.</li>
-      <li><b>Books that look like them.</b> The Integrated Reading Curriculum uses culturally relevant books around one theme: &ldquo;I can make a difference.&rdquo;</li>
-      <li><b>Small classes, real mentors.</b> College-age Servant Leader Interns teach classes of no more than ten scholars.</li>
-      <li><b>Art, science and meals.</b> Afternoons bring hands-on STEAM activities, and scholars get nutritious meals every day.</li>
-    </ul>
-    <p class="note">Welcome Table reports that its scholars gain an average of 10 months of reading skills over the six-week summer.</p>
-    <hr>
+    <h2>A Freedom Schools summer</h2>
+    <p>Six free weeks for ages 6 to 11, built by the Children&rsquo;s Defense Fund.</p>
+    <div class="tiles t4">
+      <div class="tile"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><b>Morning Harambee</b></div>
+      <div class="tile"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><b>Books that look like them</b></div>
+      <div class="tile"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg><b>Up to 10 per class</b></div>
+      <div class="tile"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><b>STEAM &amp; meals</b></div>
+    </div>
   </section>
 
   <section class="sec">
     <p class="eyebrow">How it works</p>
-    <h2>How the Harambee Bag gives back</h2>
-    <ol class="how">
-      <li><span class="n">1</span><div><b>You buy a bag</b>A Kenyan medium roast for $24, roasted for the partnership and delivered free in Austin.</div></li>
-      <li><span class="n">2</span><div><b>$5 goes to Freedom Schools</b>Kahoa sends Welcome Table $5 for every bag sold, every month, for CDF Freedom Schools&reg; Austin.</div></li>
-      <li><span class="n">3</span><div><b>We show up together</b>Kahoa and Welcome Table host pop-ups and events through the year, so the coffee brings people to the cause.</div></li>
-    </ol>
-    <div class="goal"><b>$5,000</b><span>for CDF Freedom Schools&reg; Austin when all 1,000 Harambee Bags are sold</span></div>
+    <h2>How your bag gives back</h2>
+    <div class="tiles t3">
+      <div class="tile step"><span class="n">1</span><b>You buy a bag</b><span>$24</span></div>
+      <div class="tile step"><span class="n">2</span><b>$5 to Freedom Schools</b><span>Paid monthly</span></div>
+      <div class="tile step"><span class="n">3</span><b>We show up together</b><span>Pop-ups &amp; events</span></div>
+    </div>
+    <div class="goal"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c3 2 9 2 12 0v-4.5"/><path d="M22 9v6"/></svg><b>$5,000</b><span>for Freedom Schools Austin<br>when all 1,000 bags sell</span></div>
+    <p style="margin-top:10px;font-size:12.5px;color:#555">Made by Kahoa Coffee, a family-run Austin coffee company with roots on a Kenyan coffee farm.</p>
   </section>
-  <div class="details">
-    <div><b>Ingredients</b><span>100% Arabica coffee</span></div>
-    <div><b>Origin</b><span>Kenya</span></div>
-    <div><b>Roast</b><span>Medium</span></div>
-    <div><b>Packed by</b><span>Kahoa Coffee LLC, Manor, TX</span></div>
+
+  <section class="sec">
+    <p class="eyebrow">From Kenya to East Austin</p>
+    <div class="why"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V7a2 2 0 0 1 4 0v4"/><path d="M11 11V5a2 2 0 0 1 4 0v6"/><path d="M15 11V8a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 15a2 2 0 0 1 3-2.6L7 13"/></svg><div><h2>Why Harambee</h2><p>Harambee means &ldquo;let&rsquo;s all pull together&rdquo; in Swahili. It&rsquo;s Kenya&rsquo;s national motto, and it&rsquo;s how every Freedom Schools day begins, with songs and cheers. For the Kahoa family, it&rsquo;s a word from home.</p></div></div>
+  </section>
+  </div>
   </div>
   <div class="wave" aria-hidden="true"></div>
 </main>
-<p class="foot">The Harambee Bag is a collaboration between Kahoa Coffee and Welcome Table, Inc. $5 from each bag sold is donated to Welcome Table for CDF Freedom Schools&reg; Austin.<br>Questions? <a href="mailto:info@kahoa.shop">info@kahoa.shop</a></p>
+<div class="sticky" id="sticky" aria-hidden="true"><span>Harambee &middot; $24 &middot; March 3</span><button type="button" id="sgo" tabindex="-1">Notify me</button></div>
+<p class="foot">The Harambee Bag is a collaboration between Welcome Table, Inc. and Kahoa Coffee, a family-run Austin coffee company proud to pull together with its East Austin neighbors. $5 from each bag sold is donated to Welcome Table for CDF Freedom Schools&reg; Austin.<br>Questions? <a href="mailto:info@kahoa.shop">info@kahoa.shop</a></p>
 <script>
 (function(){
-var gw=document.getElementById('gw'),gg=document.getElementById('gg'),grind='Whole bean';
-function set(w){grind=w?'Whole bean':'Ground';gw.setAttribute('aria-pressed',w);gg.setAttribute('aria-pressed',!w)}
-gw.onclick=function(){set(true)};gg.onclick=function(){set(false)};
-var msg=document.getElementById('msg'),go=document.getElementById('go');
-['nm','em'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){msg.textContent='';msg.className='msg'})});
+var msg=document.getElementById('msg'),go=document.getElementById('go'),em=document.getElementById('em'),st=document.getElementById('sticky'),card=document.getElementById('notify'),joined=false;
+try{joined=!!localStorage.getItem('kahoa_harambee_list')}catch(e){}
+function showDone(){document.getElementById('lform').style.display='none';document.getElementById('done').style.display='block';st.classList.remove('on')}
+if(joined)showDone();
+em.addEventListener('input',function(){msg.textContent='';msg.className='msg'});
+em.addEventListener('keydown',function(e){if(e.key==='Enter')go.click()});
 go.onclick=function(){
-  var nm=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim();
-  if(!nm){msg.textContent='Please add your name.';msg.className='msg err';return}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Please enter a valid email.';msg.className='msg err';return}
-  go.disabled=true;go.textContent='Adding you…';
+  var v=em.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){msg.textContent='Please enter a valid email.';msg.className='msg err';em.focus();return}
+  go.disabled=true;go.textContent='Adding…';
   try{fetch('https://script.google.com/macros/s/AKfycbywSRK7UEk7mTBFCGdk1q4eRHv289hVmWtR1OKDqxLruwmKbRf_GkAwkiuEepPfk22Q/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({timestamp:new Date().toISOString(),name:nm,email:em,phone:'',product:'HARAMBEE launch list signup (notify March 3, 2027)',grind:grind,total:'$0',coupon:'',address:'',opted_in:'Yes',source:'harambee-launch-list'})}).catch(function(){})}catch(e){}
+    body:JSON.stringify({timestamp:new Date().toISOString(),name:'(Harambee launch list)',email:v,phone:'',product:'HARAMBEE launch list signup (notify March 3, 2027)',grind:'',total:'$0',coupon:'',address:'',opted_in:'Yes',source:'harambee-launch-list'})}).catch(function(){})}catch(e){}
   try{localStorage.setItem('kahoa_harambee_list','1')}catch(e){}
-  setTimeout(function(){document.getElementById('lform').style.display='none';document.getElementById('done').style.display='block'},500);
+  joined=true;setTimeout(showDone,400);
 };
+function onScroll(){if(joined){st.classList.remove('on');return}var r=card.getBoundingClientRect();st.classList.toggle('on',r.bottom<0)}
+addEventListener('scroll',onScroll,{passive:true});
+document.getElementById('sgo').onclick=function(){card.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){em.focus()},450)};
 })();
 </script>
 <script src="/kahoa-nav.js?v=1" defer></script>
