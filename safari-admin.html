@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safari admin | Kahoa</title><meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Montserrat:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,sans-serif;background:#faf6ef;color:#231a12;font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px 12px 30px}
+h1{font-family:Merriweather,serif;font-size:20px;color:#4a2a14;margin-bottom:10px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.kp div{background:#fff;border:1px solid #eadfcd;border-radius:10px;padding:10px;text-align:center}.kp b{display:block;font-family:Merriweather,serif;font-size:18px;color:#4a2a14}.kp span{font-size:11px;color:#6b5d50}
+.g{background:#fff;border:1px solid #eadfcd;border-radius:12px;padding:12px;margin-bottom:10px}
+.g.cx{opacity:.6}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.top b{font-size:15px}.top small{display:block;color:#6b5d50;font-size:12px;margin-top:2px}
+.pill{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.p-active{background:#e7f0e9;color:#1d4f2e}.p-paid{background:#1d4f2e;color:#fff}.p-cancelled{background:#eee;color:#555}.p-fail{background:#fbe2df;color:#8b1a1a}
+.bar{height:8px;background:#efe3cc;border-radius:99px;margin:8px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:#1d4f2e}
+.row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;color:#3a3028}.row span{color:#6b5d50}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.acts button,.acts select{font:inherit;font-size:12px;font-weight:600;padding:7px 10px;border-radius:8px;border:1px solid #cdbfa6;background:#fff;cursor:pointer}
+details{margin-top:6px}summary{font-size:12px;font-weight:700;color:#8b1a1a;cursor:pointer}
+.pay{font-size:12px;display:flex;justify-content:space-between;border-bottom:1px solid #f2e9da;padding:4px 0}
+textarea{width:100%;font:inherit;font-size:13px;border:1px solid #cdbfa6;border-radius:8px;padding:8px;margin-top:6px;min-height:50px}
+.msg{display:none;padding:9px 12px;border-radius:8px;margin-bottom:10px;font-weight:600}.msg.ok{display:block;background:#e7f0e9;color:#1d4f2e}.msg.err{display:block;background:#fbe2df;color:#8b1a1a}
+h2{font-family:Merriweather,serif;font-size:15px;color:#4a2a14;margin:16px 0 8px}
+.muted{color:#6b5d50;font-size:12px}
+.exa{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;font-size:12px}.exa label{display:flex;gap:4px;align-items:center}.exa button{font:inherit;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid #cdbfa6;background:#fff;cursor:pointer}
+</style></head><body><div class="wrap">
+<h1 id="ttl">Kenya Heritage Safari</h1>
+<div id="amsg" class="msg"></div>
+<div id="out"><p class="muted">Loading…</p></div>
+</div>
+<script>
+(function(){
+var W='https://kahoa-checkoutout.chegekibuthu1.workers.dev/safari/admin',$=function(i){return document.getElementById(i)};
+var EMBED=/[?&]embed=1/.test(location.search);if(EMBED){$('ttl').style.display='none';document.querySelector('.wrap').style.padding='4px 2px 20px'}
+var TEAM=null;try{TEAM=JSON.parse(localStorage.getItem('kahoa_team_me')||'null')}catch(e){}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(c){c=c||0;return (c<0?'-':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})}
+function d(t){return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function ymd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function note(t,ok){var m=$('amsg');m.className='msg '+(ok?'ok':'err');m.textContent=t;setTimeout(function(){m.className='msg'},3500)}
+function height(){if(EMBED)parent.postMessage({kahoaPartnerHeight:document.documentElement.scrollHeight,kahoaSafari:1},location.origin)}
+var EXTRAS={balloon:['Sunrise hot air balloon',450],village:['Maasai village visit',100],bushwalk:['Guided bush walk',100],sundowner:['Sundowner on the plains',100]};
+var ROOM={share:'Sharing',single:'Own room',match:'Match me'},KIND={deposit:'Deposit',monthly:'Monthly',extra:'Extra',manual:'Recorded',refund:'Refund'};
+function call(b){if(!TEAM||!TEAM.id){return Promise.resolve({ok:false,error:'Sign in to the Kahoa Team page first.'})}b.person_id=TEAM.id;b.token=TEAM.token;return fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function load(b,msg){call(b||{action:'list'}).then(function(r){if(!r.ok){$('out').innerHTML='<p class="muted">'+esc(r.error||'Not allowed')+'</p>';height();return}if(msg)note(msg,true);draw(r)}).catch(function(){note('Could not load. Check your connection.')})}
+function draw(r){
+  var act=r.guests.filter(function(g){return g.status!=='cancelled'}),paid=act.reduce(function(a,g){return a+g.paid_cents},0),tot=act.reduce(function(a,g){return a+g.total_cents},0);
+  var h='<div class="kp"><div><b>'+r.taken+' / '+r.max+'</b><span>spots taken</span></div><div><b>'+money(paid)+'</b><span>collected</span></div><div><b>'+money(tot-paid)+'</b><span>still to collect</span></div><div><b>'+r.interest.length+'</b><span>on the interest list</span></div></div>';
+  h+='<p class="muted" style="margin-bottom:8px">Monthly charges run automatically on the 1st (retries through the 10th). Last run: '+esc(r.last_job||'not yet')+'</p>';
+  if(!r.guests.length)h+='<div class="g"><p class="muted">No reservations yet.</p></div>';
+  r.guests.forEach(function(g){
+    var pays=r.payments.filter(function(p){return p.guest_id===g.id}),pct=g.total_cents?Math.min(100,g.paid_cents/g.total_cents*100):0;
+    var pill=g.status==='active'&&g.fail_count>0?'<span class="pill p-fail">Payment failed ×'+g.fail_count+'</span>':'<span class="pill p-'+g.status+'">'+(g.status==='active'?'On plan':g.status==='paid'?'Paid in full':'Cancelled')+'</span>';
+    h+='<div class="g'+(g.status==='cancelled'?' cx':'')+'"><div class="top"><div><b>'+esc(g.name)+(g.travelers>1?' (2 travelers)':'')+'</b><small>'+esc(g.email)+' · '+esc(g.phone)+'</small><small>'+ROOM[g.room]+(g.roommate?' with '+esc(g.roommate):'')+' · booked '+d(g.created_at)+'</small></div>'+pill+'</div>';
+    h+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
+    h+='<div class="row"><span>Paid</span><b>'+money(g.paid_cents)+' of '+money(g.total_cents)+'</b></div>';
+    h+='<div class="row"><span>Next charge</span><b>'+(g.next?money(g.next.amount)+' on '+ymd(g.next.date):'None')+'</b></div>';
+    var gx=g.extras||[];h+='<div class="row"><span>Extras</span><b>'+(gx.length?gx.map(function(k){return EXTRAS[k]?EXTRAS[k][0]:k}).join(', '):'None')+'</b></div>';
+    h+='<div class="row"><span>Card</span><b>'+esc(g.card_label||'None')+'</b></div>';
+    h+='<div class="row"><span>Signed terms</span><b>'+esc(g.agreed_name||'')+' · '+(g.agreed_at?d(g.agreed_at):'')+'</b></div>';
+    h+='<details><summary>Payments ('+pays.length+')</summary>'+pays.map(function(p){return '<div class="pay"><span>'+d(p.created_at)+' · '+(KIND[p.kind]||p.kind)+(p.status!=='ok'?' · DECLINED: '+esc(p.error||''):'')+(p.error&&p.status==='ok'?' · '+esc(p.error):'')+'</span><b>'+(p.receipt_url?'<a href="'+esc(p.receipt_url)+'" target="_blank" rel="noopener">'+money(p.amount_cents)+'</a>':money(p.amount_cents))+'</b></div>'}).join('')+'</details>';
+    h+='<details><summary>Notes &amp; actions</summary><textarea id="n'+g.id+'" placeholder="Private notes (passport name, dietary needs, roommate match…)">'+esc(g.notes||'')+'</textarea><div class="acts"><button data-a="note" data-id="'+g.id+'">Save notes</button>'
+      +'<select data-a="room" data-id="'+g.id+'"><option value="">Change room…</option><option value="share">Sharing ($9,500)</option><option value="single">Own room ($11,750)</option><option value="match">Match me ($9,500)</option></select>'
+      +'<button data-a="record" data-id="'+g.id+'">Record payment / refund</button>'+'</div><div class="exa">'+Object.keys(EXTRAS).map(function(k){return '<label><input type="checkbox" data-x="'+g.id+'" value="'+k+'"'+(gx.indexOf(k)>=0?' checked':'')+'> '+EXTRAS[k][0]+' ($'+EXTRAS[k][1]+')</label>'}).join('')+'<button data-a="extras" data-id="'+g.id+'">Save extras</button></div><div class="acts">'
+      +(g.status==='cancelled'?'<button data-a="reactivate" data-id="'+g.id+'">Reactivate</button>':'<button data-a="cancel" data-id="'+g.id+'" style="color:#8b1a1a">Cancel reservation</button>')+'</div></details></div>';
+  });
+  if(r.interest.length){h+='<h2>Interest list ('+r.interest.length+')</h2><div class="g">'+r.interest.map(function(i){return '<div class="pay"><span>'+esc(i.name||'')+' '+esc(i.email)+'</span><span class="muted">'+d(i.created_at)+'</span></div>'}).join('')+'</div>'}
+  $('out').innerHTML=h;height();
+}
+document.addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var id=+b.dataset.id,a=b.dataset.a;
+  if(a==='note')return load({action:'note',id:id,notes:$('n'+id).value},'Notes saved.');
+  if(a==='cancel'){if(!window.confirm('Cancel this reservation? Automatic charges stop. Refunds are done in Square, then recorded here.'))return;return load({action:'cancel',id:id},'Reservation cancelled. Automatic charges stopped.')}
+  if(a==='extras'){var ks=[].slice.call(document.querySelectorAll('input[data-x="'+id+'"]:checked')).map(function(x){return x.value});if(!window.confirm('Save extras for this guest? The trip total and remaining monthly payments update.'))return;return load({action:'extras',id:id,extras:ks},'Extras saved. Monthly payments recalculated.')}
+  if(a==='reactivate')return load({action:'reactivate',id:id},'Reservation reactivated.');
+  if(a==='record'){var v=window.prompt('Amount in dollars. Use a minus sign for a refund (example: -250).');if(!v)return;var c=Math.round(parseFloat(v)*100);if(!c)return;var n=window.prompt('Note (cash, check, Square refund…)')||'';return load({action:'record',id:id,amount_cents:c,note:n},'Recorded.')}
+});
+document.addEventListener('change',function(e){var s=e.target.closest('select[data-a=room]');if(!s||!s.value)return;if(!window.confirm('Change room to '+s.options[s.selectedIndex].text+'? The trip total and remaining monthly payments update.')){s.value='';return}load({action:'room',id:+s.dataset.id,room:s.value},'Room changed. Monthly payments recalculated.')});
+load();
+})();
+</script></body></html>
