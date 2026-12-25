@@ -16,20 +16,21 @@
 :root{--brown:#4a2a14;--maroon:#8b1a1a;--gold:#c9a227;--gold-l:#e9c766;--green:#1d4f2e;--cream:#f8f2e7;--ink:#231a12;--muted:#6b5d50}
 body{font-family:Montserrat,sans-serif;background:var(--cream);color:var(--ink)}
 .wrap{max-width:1040px;margin:0 auto;background:#fff;box-shadow:0 10px 40px rgba(40,25,10,.08)}
-.hero{position:relative;color:#fff}
-.hero img.bg{display:block;width:100%;height:auto;aspect-ratio:830/221;object-fit:cover}
-.hero .ov{position:relative;background:linear-gradient(180deg,#3a2210 0%,#24140a 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px 18px}
-.pres{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:4px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hero{position:relative;color:#fff;overflow:hidden;background:#2a160a}
+.hero .hb{position:absolute;inset:-30px;background:url(/safari/hero.webp) center bottom/cover;filter:blur(16px) saturate(1.15) brightness(.78);transform:scale(1.15)}
+.hero img.bg{position:relative;display:block;width:100%;height:auto;aspect-ratio:830/221;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+.hero .ov{position:relative;margin-top:-34px;background:linear-gradient(180deg,rgba(30,15,5,0) 0%,rgba(30,15,5,.35) 30%,rgba(30,15,5,.6) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px 18px;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+.pres{position:absolute;z-index:2;top:8px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:4px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .pres img{height:28px;display:block;margin:0 auto 1px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .hero h1{font-family:Merriweather,serif;font-weight:900;font-size:clamp(28px,7vw,44px);line-height:1.05}
 .hero h1 span{color:var(--gold-l)}
 .hero .tl{font-family:Merriweather,serif;font-style:italic;font-weight:700;color:var(--gold-l);font-size:15px;margin-top:6px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chips b{font-size:11px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 10px}
+.chips b{font-size:11px;font-weight:700;background:rgba(20,10,4,.55);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 10px;text-shadow:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;background:#fff}
 .strip img{width:100%;height:92px;object-fit:cover;border-radius:6px;display:block}
 .cols{display:grid;gap:0}
-@media(min-width:860px){.cols{grid-template-columns:1.05fr 1fr}.left{border-right:1px solid #eee}.sticky{position:sticky;top:12px}.strip img{height:130px}}
+@media(min-width:860px){.cols{grid-template-columns:1.05fr 1fr}.left{border-right:1px solid #eee}.sticky{position:sticky;top:12px}.strip img{height:130px}.hero .ov{margin-top:-90px;padding:0 26px 22px}}
 .sec{padding:18px 16px 4px}
 .eyebrow{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--maroon);font-weight:700}
 h2{font-family:Merriweather,serif;font-weight:900;color:var(--brown);font-size:18px;margin:3px 0 8px}
@@ -125,6 +126,7 @@ body.trip #trip{display:block}body.trip #sell{display:none}
 </style></head><body>
 <div class="wrap">
 <header class="hero">
+ <div class="hb" aria-hidden="true"></div>
  <img class="bg" src="/safari/hero.webp" alt="Elephants crossing the savanna at sunset beside a safari vehicle">
  <div class="pres"><img src="/kahoa-logo-tight.webp" alt="Kahoa Coffee">PRESENTS</div>
  <div class="ov">
