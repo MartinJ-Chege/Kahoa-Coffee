@@ -106,8 +106,8 @@ details p{margin-top:6px;font-size:12.5px}
 .days{list-style:none;border-left:3px solid var(--gold);margin:12px 0 0 2px;padding-left:16px}
 .days li{position:relative;padding-bottom:14px}.days li:before{content:"";position:absolute;left:-23px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--maroon)}
 .days span{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--muted)}.days b{display:block;font-family:Merriweather,serif;color:var(--brown);font-size:13.5px;margin:2px 0}.days p{font-size:12.5px}
-.texl div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f0e7d6;font-size:12.5px}
-.texl button{border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);font:inherit;font-weight:700;font-size:11.5px;border-radius:7px;padding:5px 10px;cursor:pointer}.texl .on{color:var(--green);font-weight:700}
+.texl div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;margin-bottom:8px;border:1.5px solid #efe3cc;border-radius:10px;background:#fff;font-size:12.5px;line-height:1.35}
+.texl button{flex:none;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);font:inherit;font-weight:700;font-size:12px;border-radius:8px;padding:7px 12px;cursor:pointer}.texl .on{flex:none;color:var(--green);font-weight:700;text-align:right}
 /* trip page */
 #trip{display:none}
 body.trip #trip{display:block}body.trip #sell{display:none}
@@ -149,7 +149,7 @@ body.trip #trip{display:block}body.trip #sell{display:none}
    <div><span>Next payment</span><b id="t-next">None</b></div>
    <div><span>Card on file</span><b id="t-card"></b></div>
   </div>
-  <div class="lbl" style="margin-top:14px">Your extras</div><div class="texl" id="t-ex"></div><div class="btnrow" id="t-btns"><button type="button" id="t-paybtn">Pay extra</button><button type="button" id="t-cardbtn">Update card</button></div>
+  <div class="lbl" style="margin-top:14px">Extras</div><div class="texl" id="t-ex"></div><div class="btnrow" id="t-btns"><button type="button" id="t-paybtn">Pay extra</button><button type="button" id="t-cardbtn">Update card</button></div>
   <div class="panel" id="t-paypanel">
    <div class="lbl">Extra payment amount</div>
    <input class="f" id="t-amt" type="number" min="50" step="1" inputmode="decimal" placeholder="Amount in dollars">
@@ -279,7 +279,7 @@ body.trip #trip{display:block}body.trip #sell{display:none}
 var W='https://kahoa-checkoutout.chegekibuthu1.workers.dev/safari/',APP='sq0idp-nBKa4Erci97qLH0ZHqMpcg',LOC='L9J7MQBW4HCTJ';
 var $=function(i){return document.getElementById(i)};
 var PRICE={share:9500,single:11750,match:9500},INS=48,LAST=new Date(2028,4,1);
-var EXTRAS={"balloon": {"name": "Sunrise hot air balloon safari", "price": 450}, "village": {"name": "Maasai village visit", "price": 100}, "bushwalk": {"name": "Guided bush walk", "price": 100}, "sundowner": {"name": "Sundowner on the plains", "price": 100}};
+var EXTRAS={"balloon": {"name": "Early morning sunrise hot air balloon safari", "price": 450}, "village": {"name": "Maasai village visit", "price": 100}, "bushwalk": {"name": "Guided bush walk", "price": 100}, "sundowner": {"name": "Sundowner on the plains", "price": 100}};
 var st={trav:1,room:'share',dep:250,ex:[]},sq=null,cards={},TOK='';
 function money(c,cents){var v=cents?c/100:c;return '$'+v.toLocaleString('en-US',{minimumFractionDigits:(v%1)?2:0,maximumFractionDigits:2})}
 function post(a,b){return fetch(W+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
@@ -347,7 +347,7 @@ function render(t,msg){
   $('t-plan').innerHTML=t.plan.length?t.plan.map(function(p){return '<div><span>'+fmtDate(p.date)+'</span><b>'+money(p.amount,1)+'</b></div>'}).join(''):'<div><span>No payments left</span><b></b></div>';
   $('t-hist').innerHTML=t.payments.length?t.payments.slice().reverse().map(function(p){return '<div><span>'+fmtDate(p.date)+' \u00b7 '+(KIND[p.kind]||p.kind)+(p.status!=='ok'?' (declined)':'')+'</span><b>'+(p.status==='ok'&&p.receipt?'<a href="'+esc(p.receipt)+'" target="_blank" rel="noopener">'+money(p.amount,1)+'</a>':money(p.amount,1))+'</b></div>'}).join(''):'';
   var mine=t.extras||[];$('t-ex').innerHTML=Object.keys(EXTRAS).map(function(k){var has=mine.indexOf(k)>=0;return '<div><span>'+EXTRAS[k].name+' &middot; $'+EXTRAS[k].price+(t.travelers>1?' each':'')+'</span>'+(has?'<span class="on">Added &#10003;</span>':(t.status==='active'?'<button type="button" data-k="'+k+'">Add</button>':''))+'</div>'}).join('');
-  [].forEach.call($('t-ex').querySelectorAll('button'),function(b){b.onclick=function(){if(!confirm('Add '+EXTRAS[b.dataset.k].name+' for $'+EXTRAS[b.dataset.k].price*t.travelers+'? It is added to your trip total and spread over your remaining payments.'))return;b.disabled=true;post('extra',{token:TOK,key:b.dataset.k}).then(function(r){if(!r.ok){b.disabled=false;$('t-err').textContent=r.error;return}render(r.trip,'Added to your trip.')}).catch(function(){b.disabled=false})}});
+  [].forEach.call($('t-ex').querySelectorAll('button'),function(b){b.onclick=function(){if(!confirm('Add '+EXTRAS[b.dataset.k].name+' for $'+EXTRAS[b.dataset.k].price*t.travelers+'? It is added to your trip total and spread over your remaining payments.'))return;b.disabled=true;post('extra',{token:TOK,key:b.dataset.k}).then(function(r){if(!r.ok){b.disabled=false;$('t-err').textContent=r.error;return}render(r.trip,'Extra added. Your payments have been updated.')}).catch(function(){b.disabled=false})}});
   $('t-terms').textContent=t.agreed_at?'You signed the reservation terms on '+new Date(t.agreed_at).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.':'';
 }
 function openTrip(tok,msg){TOK=tok;post('me',{token:tok}).then(function(r){if(!r.ok){document.body.classList.remove('trip');$('find').scrollIntoView();$('find-ok').style.display='block';$('find-ok').textContent=r.error||'This link is not valid anymore.';return}render(r.trip,msg)}).catch(function(){})}
