@@ -74,6 +74,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
 #vip-success{display:none;text-align:center;padding:40px 20px;}
 .cb-ad{display:block;color:rgba(255,255,255,0.55);font-size:11.5px;line-height:1.45;margin:3px 0 0 22px;font-weight:400}
 </style>
+<style>.cb-custom{border:1px solid rgba(212,168,67,0.3);border-radius:10px;margin:4px 0 22px;background:rgba(212,168,67,0.05)}.cb-custom>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:#fff;font-size:14px}.cb-custom>summary::-webkit-details-marker{display:none}.cb-custom>summary em{font-style:normal;color:rgba(255,255,255,0.55);font-size:12px}.cb-custom>summary small{display:block;font-size:11.5px;color:rgba(255,255,255,0.6);margin-top:4px;line-height:1.5}.cb-custom>summary i{font-style:normal;color:var(--gold);font-size:22px;line-height:1;transition:transform .2s}.cb-custom[open]>summary i{transform:rotate(45deg)}.cb-custom-in{padding:4px 16px 2px}#cb-sign-ov{position:fixed;inset:0;z-index:2000;background:rgba(10,5,2,.88);display:flex;flex-direction:column}#cb-sign-ov .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;color:#fff;font:600 13px Montserrat,sans-serif;background:#1C0E06;border-bottom:1px solid rgba(212,168,67,.3)}#cb-sign-ov button{background:none;border:1px solid rgba(212,168,67,.5);color:#D4A843;border-radius:6px;padding:8px 14px;font:600 13px Montserrat,sans-serif;cursor:pointer}#cb-sign-ov iframe{flex:1;width:100%;border:0;background:#fff}</style>
 </head>
 <body>
 <div class=wrap>
@@ -126,6 +127,9 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
     </div>
   </div>
 
+  <details id=cb-custom class=cb-custom>
+  <summary><span><b>Customize your bar</b> <em>(optional)</em><small>Service style, cold brew taps, signature drinks and add-ons. Your package works as it is; we confirm the menu with you before the event.</small></span><i aria-hidden=true>+</i></summary>
+  <div class=cb-custom-in>
   <p class=sec-label>Service Style</p>
   <div class=field style="margin-bottom:6px;">
     <select id=cb-style>
@@ -204,6 +208,9 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
   <p id=cb-branding-leadtime style="font-size:11px;color:var(--gold);margin:-6px 0 10px;display:none;"></p>
   <p class=sub style="font-size:11px;margin-top:-2px;margin-bottom:20px;">Logo stickers, sleeves and printed cups are made just for your event, so they are paid in full at booking. We can refund them until you approve the design proof.</p>
 
+  </div>
+  </details>
+
   <div class=cart-totals style="display:block;margin-bottom:20px;">
     <div class=cart-row><span>Package</span><span id=cb-pkg-total>$0.00</span></div>
     <div id=cb-addon-lines><div class=cart-row><span>Add-ons</span><span>None</span></div></div><span id=cb-addon-total style="display:none"></span>
@@ -236,13 +243,13 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
   </div>
   <p style="margin:-4px 0 8px;font-size:11px;color:rgba(255,255,255,0.5);">Travel within 30 miles of downtown Austin is included. Farther venues add $1.50 per mile round trip, added to your balance (San Antonio is about $240).</p>
 
-  <p class=sec-label style="margin-top:16px;">Service Agreement</p>
-  <div id=cb-agreement-box style="border:1px solid rgba(212,168,67,0.3);background:rgba(212,168,67,0.06);padding:14px 16px;margin-bottom:16px;font-size:12px;line-height:1.6;color:rgba(255,255,255,0.75);">Next step: review and sign your Service Agreement. Your booking details fill in automatically &mdash; you only type your name &mdash; then you'll come right back here to pay.</div>
-  <div id=cb-pay-section style="display:none;">
-    <label style="display:flex;align-items:flex-start;gap:8px;font-size:11px;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:16px;">
+  <label style="display:flex;align-items:flex-start;gap:8px;font-size:11px;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:16px;">
       <input type=checkbox id=cb-agree-overage style="margin-top:2px;">
       <span>I understand that if my event runs long ($140 per extra hour) or more than 15% extra guests come ($7 each), Kahoa will email me an invoice after the event, due within 7 days, as the Service Agreement says.</span>
     </label>
+  <p class=sec-label style="margin-top:16px;">Service Agreement</p>
+  <div id=cb-agreement-box style="border:1px solid rgba(212,168,67,0.3);background:rgba(212,168,67,0.06);padding:14px 16px;margin-bottom:16px;font-size:12px;line-height:1.6;color:rgba(255,255,255,0.75);">Next step: review and sign your Service Agreement. Your booking details fill in automatically &mdash; you only type your name &mdash; then you'll come right back here to pay.</div>
+  <div id=cb-pay-section style="display:none;">
     <div id=cb-card-el style="background:#fff;border-radius:4px;padding:4px;margin:12px 0;min-height:44px;"></div>
   </div>
   <div id=cb-err style="color:#e06a6a;font-size:12px;margin-bottom:8px;display:none;"></div>
@@ -352,7 +359,16 @@ function cbGoSign(){
     errEl.style.display='block';
     return;
   }
-  window.location.href='/booking-agreement.html?service=cart';
+  cbOpenSign();
+}
+function cbOpenSign(){
+  var old=document.getElementById('cb-sign-ov');if(old)old.remove();
+  var ov=document.createElement('div');ov.id='cb-sign-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Service Agreement');
+  ov.innerHTML='<div class=bar><span>Service Agreement: type your name at the bottom to sign</span><button type=button>Close</button></div><iframe title="Service Agreement" src="/booking-agreement.html?service=cart"></iframe>';
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  var done=false,close=function(){clearInterval(t);ov.remove();document.body.style.overflow='';cbUpdateAgreementUI();cbCalc();if(done){var sec=document.getElementById('cb-pay-section');if(sec)sec.scrollIntoView({behavior:'smooth',block:'center'});}};
+  ov.querySelector('button').onclick=close;
+  var t=setInterval(function(){if(cbSignedRecord()){done=true;close();}},400);
 }
 function cbRestoreDraft(){
   var d=baLoad(BA_DRAFT_KEY);
@@ -381,7 +397,7 @@ function cbCalc(){
   (function(){var isBreak=cbSelectedPkg==='break';
   var _st=document.getElementById('cb-style'),_hot=document.getElementById('cb-style-hot'),_lr=document.getElementById('cb-latte-row');
   if(isBreak){_hot.hidden=false;_st.value=_hot.value;_st.disabled=true;_lr.style.display='none';document.getElementById('cb-addon-latte').checked=false;var _n=document.getElementById('cb-style-note');if(_n)_n.textContent='Coffee Break is a hot bar. Want lattes? Essentials and up include the espresso bar.';}
-  else{if(_st.disabled){_st.disabled=false;_st.value='Espresso Bar';}_hot.hidden=true;_lr.style.display='flex';}
+  else{if(_st.disabled){_st.disabled=false;_st.value='Espresso Bar';}if(_st.value===_hot.value)_st.value='Espresso Bar';_hot.hidden=true;_lr.style.display='flex';}
   })();
   var _sn=document.getElementById('cb-style-note'),_sv=cbVal('cb-style');
   if(_sn&&cbSelectedPkg!=='break')_sn.textContent=_sv==='Pour-Over Reserve'?'Pour-over is made one cup at a time, so it suits smaller guest counts. The latte art printer needs the espresso bar.':_sv.indexOf('Both')===0?'Espresso bar for the crowd plus a pour-over moment for your head table and special guests.':'The latte art printer works with the espresso bar.';
@@ -662,6 +678,7 @@ async function cbSubmit(){
 </script>
 <script src="/kahoa-track.js?v=1" defer></script>
 <script src="/kahoa-nav.js?v=2" defer></script>
+<script src="/kahoa-book.js?v=1" defer></script>
 </body>
 </html>
 
