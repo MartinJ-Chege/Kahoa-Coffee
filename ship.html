@@ -720,6 +720,7 @@ function admQuote(id){var q=qFind(id),b=$('adm-body');if(!q)return admQuotes();w
    (q.status!=='Paid in full'?(q.flag==='price'?'<button class="btn wide dark" onclick="admQuoteEdit('+q.id+')">Set your price</button>':'<button class="btn wide dark" id="qsend" onclick="qSend('+q.id+')">'+(q.sent_at?'Email it again':'Email it to '+E(q.client.split(' ')[0]))+'</button>'):'')+'</div>';
    var acts='';
    if(!q.dep_paid&&q.flag!=='price')acts+='<button class="btn wide ghost" onclick="qMark('+q.id+',\'dep\')">Deposit received by bank or Zelle ('+qM(q.dep)+')</button>';
+   if(!q.dep_paid&&q.flag!=='price'&&q.full5!=null)acts+='<button class="btn wide ghost" onclick="qMark('+q.id+',\'full\')">Paid in full by bank or Zelle, 5% off ('+qM(q.full5)+')</button>';
    else if(!q.bal_paid&&q.bal>0)acts+='<button class="btn wide ghost" onclick="qMark('+q.id+',\'bal\')">Balance received by bank or Zelle ('+qM(q.bal)+')</button>';
    if(!q.signed)acts+='<button class="btn wide ghost" onclick="admQuoteEdit('+q.id+')">Edit quote</button>';
    acts+='<button class="btn wide ghost" onclick="qCopy('+q.id+')">Make a copy</button>';
@@ -728,7 +729,7 @@ function admQuote(id){var q=qFind(id),b=$('adm-body');if(!q)return admQuotes();w
   else h+='<div class="card"><button class="btn wide ghost" onclick="qCopy('+q.id+')">Make a copy</button></div>';
   b.innerHTML=h}
 function qSend(id){var bt=$('qsend');bt.disabled=true;bt.textContent='Sending…';A('quote_send',{id:id}).then(function(d){bt.disabled=false;if(!d.ok){bt.textContent='Try again';alert(d.error);return}done('Quote sent','They got an email with the link to sign and pay.');A('quotes').then(function(x){if(x.ok){QUOTES=x.quotes;admQuote(id)}})})}
-function qMark(id,w){var q=qFind(id);if(!confirm('Mark the '+(w==='dep'?'deposit':'balance')+' of '+qM(w==='dep'?q.dep:q.bal)+' as received by bank or Zelle? The client gets a thank-you email.'))return;
+function qMark(id,w){var q=qFind(id);if(!confirm('Mark the '+(w==='full'?'full payment (5% off)':w==='dep'?'deposit':'balance')+' of '+qM(w==='full'?q.full5:w==='dep'?q.dep:q.bal)+' as received by bank or Zelle? The client gets a thank-you email.'))return;
   A('quote_mark',{id:id,which:w}).then(function(d){if(!d.ok){alert(d.error);return}done('Marked paid','We emailed '+E(q.client.split(' ')[0])+' a thank-you.');A('quotes').then(function(x){if(x.ok){QUOTES=x.quotes;admQuote(id)}})})}
 function qCopy(id){A('quote_copy',{id:id}).then(function(d){if(!d.ok){alert(d.error);return}A('quotes').then(function(x){if(x.ok){QUOTES=x.quotes;admQuoteEdit(d.id)}})})}
 function qCancel(id){if(!confirm('Cancel this quote? The client\'s link will say it was canceled.'))return;A('quote_cancel',{id:id}).then(function(d){if(!d.ok&&d.paid){if(!confirm(d.error+'\n\nAlready refunded? Cancel anyway.'))return;return A('quote_cancel',{id:id,confirm_paid:true}).then(function(){admQuotes()})}if(!d.ok){alert(d.error);return}admQuotes()})}

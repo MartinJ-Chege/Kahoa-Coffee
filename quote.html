@@ -87,7 +87,8 @@ function draw(){var q=Q,st=/^(Not sent|Sent|New request)$/.test(q.status)?'Ready
    '<tr class="t"><td>Subtotal</td><td class="n"></td><td class="n"></td><td class="r">'+M(q.sub)+'</td></tr><tr class="t"><td>Texas sales tax (8.25%)</td><td class="n"></td><td class="n"></td><td class="r">'+M(q.tax)+'</td></tr>'+
    '<tr class="g"><td>Total</td><td class="n"></td><td class="n"></td><td class="r">'+M(q.total)+'</td></tr></tbody></table>'+
    (fee?'<div class="two"><div class="opt"><small>Bank transfer or Zelle</small><b>'+M(q.total)+'</b><span>No fee</span></div><div class="opt"><small>Card</small><b>'+M(q.total_card)+'</b><span>Includes 3% card processing</span></div></div>':'')+
-   '<div class="sched"><div><span><b>'+(q.deposit_pct>=100?'Full payment':'Deposit ('+q.deposit_pct+'%)')+'</b> · holds your date</span><span>'+M(q.dep)+(fee?' · card '+M(q.dep_card):'')+'</span></div>'+
+   '<div class="sched"><div><span><b>'+(q.deposit_pct>=100?'Full payment':'Deposit ('+q.deposit_pct+'%)')+'</b> · holds your date'+(q.deposit_pct>=100&&q.full5!=null?' (5% off for paying in full)':'')+'</span><span>'+M(q.deposit_pct>=100&&q.full5!=null?q.full5:q.dep)+(fee?' · card '+M(q.deposit_pct>=100&&q.full5!=null?q.full5_card:q.dep_card):'')+'</span></div>'+
+   (q.full5!=null&&q.deposit_pct<100&&!q.dep_paid?'<div><span><b>Or pay in full now</b> · save 5%</span><span>'+M(q.full5)+(fee?' · card '+M(q.full5_card):'')+'</span></div>':'')+
    (q.bal>0?'<div><span><b>Balance</b> · due '+E(balDue(q.event_date))+'</span><span>'+M(q.bal)+(fee?' · card '+M(q.bal_card):'')+'</span></div>':'')+'</div></div>';
   h+='<div class="card"><h2>Agreement</h2><div class="terms">'+(function(t){return /AGREEMENT/.test(t[0])?t.slice(2):t})(q.terms.split('\n\n')).map(function(p){return '<p>'+E(p).replace(/^(\d+\.\s[^.]+\.)/,'<b>$1</b>')+'</p>'}).join('')+'</div>';
   if(q.signed)h+='<div class="signed" style="margin-top:16px">'+(q.signed.sig?'<img src="'+q.signed.sig+'" alt="Signature">':'')+'<div><b>'+E(q.signed.name)+'</b>'+(q.signed.title?E(q.signed.title)+' · ':'')+'Signed electronically '+E(W(q.signed.at))+'</div></div>';
@@ -101,12 +102,14 @@ function draw(){var q=Q,st=/^(Not sent|Sent|New request)$/.test(q.status)?'Ready
    '<label class="agree"><input type="checkbox" id="sa"><span>I agree to this quote and the Kahoa Coffee LLC event agreement above'+(q.company?', for '+E(q.company):'')+'.</span></label>'+
    '<button class="btn" id="sb" onclick="kqSign()">Sign agreement</button><div class="err" id="serr"></div></div>';
   else{h+='<div class="card" id="paycard"><h2>Payment</h2>';
-    if(q.dep_paid)h+='<div class="paid">✓ '+(q.bal>0?'Deposit':'Payment')+' of '+M(q.dep_paid.amount)+' received '+E(W(q.dep_paid.at).replace(/ at .*/,''))+(q.dep_paid.method==='card'?' by card':' by bank transfer or Zelle')+'</div>';
+    if(q.dep_paid)h+='<div class="paid">✓ '+(q.bal>0&&!(q.bal_paid&&/full/.test(q.bal_paid.method||''))?'Deposit':'Payment in full')+' of '+M(q.dep_paid.amount)+' received '+E(W(q.dep_paid.at).replace(/ at .*/,''))+(q.dep_paid.method==='card'?' by card':' by bank transfer or Zelle')+'</div>';
     if(q.bal_paid&&q.bal_paid.amount>0)h+='<div class="paid">✓ Balance of '+M(q.bal_paid.amount)+' received '+E(W(q.bal_paid.at).replace(/ at .*/,''))+(q.bal_paid.method==='card'?' by card':' by bank transfer or Zelle')+'</div>';
     var which=!q.dep_paid?'dep':(!q.bal_paid&&q.bal>0?'bal':null);
     if(!which)h+='<p style="margin:14px 0 0">You\'re paid in full. Asante sana! We can\'t wait to serve your guests.</p>';
-    else{var bank=which==='dep'?q.dep:q.bal,cardAmt=which==='dep'?q.dep_card:q.bal_card;
-      h+='<p style="margin:'+(q.dep_paid?'14px':'0')+' 0 12px;font-size:14px">'+(which==='dep'?(q.deposit_pct>=100?'Pay in full to hold your date.':'Pay your '+q.deposit_pct+'% deposit to hold your date.'):'Your balance is due '+E(balDue(q.event_date))+'.')+'</p>'+
+    else{var canFull=which==='dep'&&q.full5!=null;if(canFull&&q.deposit_pct>=100)full=true;if(!canFull)full=false;
+      var bank=which==='dep'?(full?q.full5:q.dep):q.bal,cardAmt=which==='dep'?(full?q.full5_card:q.dep_card):q.bal_card;
+      h+='<p style="margin:'+(q.dep_paid?'14px':'0')+' 0 12px;font-size:14px">'+(which==='dep'?(full?'Pay in full to hold your date'+(q.full5!=null?' and save 5%':'')+'.':'Pay your '+q.deposit_pct+'% deposit to hold your date.'):'Your balance is due '+E(balDue(q.event_date))+'.')+'</p>'+
+      (canFull&&q.deposit_pct<100?'<div class="tabs" style="margin-bottom:10px"><button class="'+(!full?'on':'')+'" onclick="kqFull(false)">Deposit · '+M(q.dep)+'</button><button class="'+(full?'on':'')+'" onclick="kqFull(true)">Pay in full, save 5% · '+M(q.full5)+'</button></div>':'')+
       '<div class="tabs"><button id="tc" class="'+(tab==='card'?'on':'')+'" onclick="kqTab(\'card\')">Card · '+M(cardAmt)+'</button><button id="tb" class="'+(tab==='bank'?'on':'')+'" onclick="kqTab(\'bank\')">Bank or Zelle · '+M(bank)+'</button></div>'+
       '<div id="pcard" style="display:'+(tab==='card'?'block':'none')+'"><div id="card"></div><button class="btn dark" id="pb" onclick="kqPay()">Pay '+M(cardAmt)+' by card</button><p style="font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0">Secure card payment by Square.'+(fee?' Card price includes a 3% processing fee. Pay by bank or Zelle to skip it.':'')+'</p><div class="err" id="perr"></div></div>'+
       '<div id="pbank" style="display:'+(tab==='bank'?'block':'none')+'"><p style="margin:0 0 10px;font-size:14px">Send <b>'+M(bank)+'</b> and put <b>'+E(q.num)+'</b> in the memo. We\'ll email you as soon as it arrives.</p>'+(BANK&&/zelle/i.test(BANK)?'<img class="zqr" src="/zelle-qr.png" alt="Zelle QR code for Kahoa Coffee LLC"><div class="ztag">Zelle: <b>kahoacoffee</b><small>Kahoa Coffee LLC</small></div>':'')+'<div class="bank">'+(BANK?E(BANK):'Email <a href="mailto:info@kahoa.shop?subject='+encodeURIComponent('Bank transfer for quote '+q.num)+'">info@kahoa.shop</a> and we\'ll send our bank transfer and Zelle details right away.')+'</div></div>'}
@@ -116,7 +119,8 @@ function draw(){var q=Q,st=/^(Not sent|Sent|New request)$/.test(q.status)?'Ready
   if(!q.signed&&!q.canceled&&!q.expired)setupPad();
   if(q.signed&&!q.canceled&&tab==='card'&&$('card'))initCard();
 }
-var pad,ctx,drawn=false,down=false;
+var pad,ctx,drawn=false,down=false,full=false;
+window.kqFull=function(v){full=!!v;if(card){try{card.destroy()}catch(x){}card=null}draw()};
 function setupPad(){pad=$('pad');var r=pad.getBoundingClientRect(),dpr=window.devicePixelRatio||1;pad.width=r.width*dpr;pad.height=r.height*dpr;ctx=pad.getContext('2d');ctx.scale(dpr,dpr);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#1C0E06';drawn=false;
   function pt(e){var b=pad.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
   pad.onpointerdown=function(e){down=true;pad.setPointerCapture(e.pointerId);var p=pt(e);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]+.1,p[1]+.1);ctx.stroke();drawn=true;$('padhint').style.display='none'};
@@ -139,9 +143,9 @@ async function initCard(){if(card||starting)return;starting=true;
   starting=false}
 window.kqPay=async function(){var e=$('perr'),b=$('pb');e.textContent='';
   if(!card){await initCard();if(!card)return}
-  var which=!Q.dep_paid?'dep':'bal',amt=which==='dep'?Q.dep_card:Q.bal_card,label=b.textContent;b.disabled=true;b.textContent='Processing…';
+  var which=!Q.dep_paid?'dep':'bal',useFull=which==='dep'&&full&&Q.full5!=null,amt=which==='dep'?(useFull?Q.full5_card:Q.dep_card):Q.bal_card,label=b.textContent;b.disabled=true;b.textContent='Processing…';
   try{var t=await card.tokenize();if(t.status!=='OK')throw new Error(t.errors&&t.errors[0]?t.errors[0].message:'Check your card details.');
-    var d=await post('quote_pay',{amount:amt,source_id:t.token,verification_token:(t.details&&t.details.verificationToken)||undefined});
+    var d=await post('quote_pay',{full:useFull,amount:amt,source_id:t.token,verification_token:(t.details&&t.details.verificationToken)||undefined});
     if(!d.ok)throw new Error(d.error||'The payment did not go through.');
     try{await card.destroy()}catch(x){}card=null;Q=d.quote;draw();window.scrollTo({top:0,behavior:'smooth'})}
   catch(x){b.disabled=false;b.textContent=label;e.textContent=x.message}};
