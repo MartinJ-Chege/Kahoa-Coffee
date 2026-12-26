@@ -163,7 +163,7 @@ body{margin:0;background:var(--coffee-dark);color:var(--cream);font-family:Monts
 <div class="cc-pkg"><h3>Flagship Festival Takeover</h3><div class="cc-tagline">Multi-day takeovers for festival weeks and flagship events</div><ul><li>Everything in the Signature Brand Activation, with 8-hour days (2-day minimum) and 4 baristas a day</li><li>Our branded lounge bar: two espresso stations behind one bar, with your logo on a lit header</li><li>A VIP pour-over reserve of single-origin Kenyan coffee for guests, sponsors and press</li><li>A full branded build-out: banners or a backdrop, table covers and menu boards</li><li>3 signature drinks made for your brand</li><li>Gift packs for VIPs, speakers and press (up to 50 a day) and daily recap reports</li></ul><p class="ev-bestfor" style="font-size:12.5px;line-height:1.6;margin:14px 0 18px;">Best for festival weeks, multi-day sponsor events and large public activations.</p><a class="cc-pkg-btn" onclick="evPick('Flagship Festival Takeover')">Request a Quote</a></div>
 </div>
 <div class="ev-know"><h3>Good to know</h3><ul>
-<li><b>Deposit:</b> 50% holds your date. The Hosted Coffee Bar is paid by card online. Quotes can be paid by bank transfer or Zelle, or by card (3% card fee).</li>
+<li><b>Deposit:</b> 50% holds your date. Bank transfer and Zelle have no fee. Card payments add a 3% processing fee, including the Hosted Coffee Bar deposit paid online.</li>
 <li><b>Balance:</b> due 7 days before your event.</li>
 <li><b>Cancelling:</b> more than 30 days before your event, we refund your deposit. 30 days or less, the deposit isn&rsquo;t refunded.</li>
 <li><b>Peak weeks and short notice:</b> +15% for SXSW, ACL and Formula 1 weekends, and +15% if you book less than 14 days out.</li>
@@ -238,8 +238,8 @@ body{margin:0;background:var(--coffee-dark);color:var(--cream);font-family:Monts
 <ol>
 <li><b>Who you're booking with:</b> Kahoa Coffee LLC in Austin, Texas.</li>
 <li><b>What you get:</b> about 4 hours of service and 2 trained baristas, serving up to about 750 cups (about 600 guests). You give us a place to load in and a regular power outlet at the venue.</li>
-<li><b>Today:</b> half of the $3,500 price ($1,750) plus 8.25% sales tax. Your date is yours as soon as the payment goes through. If your venue is outside our area or can't fit our setup (space, power or access), we may cancel and refund everything you paid.</li>
-<li><b>7 days before your event:</b> the other $1,750 plus tax, and any of these that apply. We tell you in writing first.
+<li><b>Today:</b> half of the $3,500 price ($1,750) plus 8.25% sales tax and a 3% card processing fee. Your date is yours as soon as the payment goes through. If your venue is outside our area or can't fit our setup (space, power or access), we may cancel and refund everything you paid.</li>
+<li><b>7 days before your event:</b> the other $1,750 plus tax (by bank transfer or Zelle, or by card plus 3%), and any of these that apply. We tell you in writing first.
 <ul style="margin:4px 0 0;padding-left:16px"><li>+15% for SXSW, ACL or Formula 1 weekends</li><li>+15% if you booked less than 14 days before the event</li><li>Travel: free within 30 miles of downtown Austin, then $1.50 a mile for the round trip</li></ul></li>
 <li><b>Longer service:</b> the Hosted Coffee Bar is about 4 hours. If you want us longer, ask before your event and we'll quote it.</li>
 <li><b>Cancelling:</b> more than 30 days before your event, we refund your deposit. 30 days or less before, the deposit isn't refunded.</li>
@@ -313,9 +313,9 @@ function calc(){
   var cupsOn=$('rs-cups').checked&&cupsOK();
   var qty=Math.max(CUPMIN,parseInt($('rs-cups-qty').value)||CUPMIN);
   var dep=PKG*DEP,cups=cupsOn?Math.round(qty*CUP*100)/100:0;
-  var pre=dep+cups,tax=Math.round(pre*TAX*100)/100,now=pre+tax;
+  var pre=dep+cups,tax=Math.round(pre*TAX*100)/100,baseC=Math.round((pre+tax)*100),cardC=Math.round(baseC*10300/10000),fee=(cardC-baseC)/100,now=cardC/100;
   var bal=PKG-dep,balTax=Math.round(bal*TAX*100)/100;
-  return {cupsOn:cupsOn,qty:qty,dep:dep,cups:cups,tax:tax,now:now,bal:bal,balTax:balTax};
+  return {cupsOn:cupsOn,qty:qty,dep:dep,cups:cups,tax:tax,fee:fee,now:now,bal:bal,balTax:balTax};
 }
 function render(){
   var d=daysOut();
@@ -328,9 +328,9 @@ function render(){
   var h='<div class="r"><span>Hosted Coffee Bar deposit (50% of $3,500)</span><span>'+money(c.dep)+'</span></div>';
   if(c.cupsOn)h+='<div class="r"><span>Custom cups ('+c.qty+' x $0.75)</span><span>'+money(c.cups)+'</span></div>';
   h+='<div class="r"><span>Sales tax (8.25%)</span><span>'+money(c.tax)+'</span></div>';
-  h+='<div class="r t"><span>Due today</span><span>'+money(c.now)+'</span></div>';
+  h+='<div class="r"><span>Card processing fee (3%)</span><span>'+money(c.fee)+'</span></div>';h+='<div class="r t"><span>Due today</span><span>'+money(c.now)+'</span></div>';
   var extra=(d!==null&&d>=0&&d<14)?' plus the 15% rush premium (booked under 14 days out)':'';
-  h+='<div class="r b"><span>Balance due 7 days before your event: '+money(c.bal+c.balTax)+' incl. tax'+extra+'</span></div>';
+  h+='<div class="r b"><span>Balance due 7 days before your event: '+money(c.bal+c.balTax)+' incl. tax'+extra+', by bank transfer or Zelle, or by card plus 3%</span></div>';h+='<div class="r b" style="opacity:.75"><span>Prefer to pay the deposit by bank transfer or Zelle with no card fee? <a onclick="evPick(\'Hosted Coffee Bar\')" style="color:#E8C878;text-decoration:underline;cursor:pointer">Request a quote</a> instead.</span></div>';
   $('rs-sum').innerHTML=h;
   $('rs-pay').textContent='Pay '+money(c.now)+' and reserve';
 }
@@ -368,7 +368,7 @@ window.evReservePay=async function(){
     if(t.status!=='OK')throw new Error(t.errors&&t.errors[0]?t.errors[0].message:'Card error. Please check your card details.');
     var items=[{product_name:'Hosted Coffee Bar deposit, 50% ('+f.date+' '+f.time+', '+f.company+')',grind:'',quantity:1,unit_price_cents:Math.round(c.dep*100)}];
     if(c.cupsOn)items.push({product_name:'Custom logo cups, paid in full',grind:'$0.75 each',quantity:c.qty,unit_price_cents:75});
-    items.push({product_name:'Sales tax 8.25%',grind:'',quantity:1,unit_price_cents:Math.round(c.tax*100)});
+    items.push({product_name:'Sales tax 8.25%',grind:'',quantity:1,unit_price_cents:Math.round(c.tax*100)});items.push({product_name:'Card processing fee 3%',grind:'',quantity:1,unit_price_cents:Math.round(c.fee*100)});
     var payload={source_id:t.token,verification_token:(t.details&&t.details.verificationToken)||undefined,cart_items:items,shipping:null,
       buyer:{name:f.fname+' '+f.lname,email:f.email,phone:f.phone,address:f.loc}};
     var r=await fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
@@ -378,9 +378,9 @@ window.evReservePay=async function(){
     if(calHold.ok)KahoaCal.confirm(calHold.hold_id,data.payment_id);
     $('rs-done-cups').textContent=c.cupsOn?', including your cup proof':'';
     $('rs-done-ref').textContent='Reference '+ref+(data.receipt_number?' · Receipt #'+data.receipt_number:'');
-    var notes=calNote+' HOSTED COFFEE BAR DEPOSIT. Company: '+f.company+'. Date: '+f.date+' '+f.time+'. Guests: '+f.guests+'. Venue: '+f.loc+'. Deposit $'+c.dep.toFixed(2)+(c.cupsOn?'. CUSTOM CUPS: '+c.qty+' cups = $'+c.cups.toFixed(2)+' paid in full, send proof':'. No custom cups')+'. Tax $'+c.tax.toFixed(2)+'. Charged today $'+c.now.toFixed(2)+'. Balance due 7 days before: $'+(c.bal+c.balTax).toFixed(2)+' incl tax, plus any peak/rush/travel/extras. Agreed to Kahoa Coffee LLC event terms: YES. Notes: '+(f.notes||'none')+'. Ref '+ref+'. Square payment '+(data.payment_id||'');
+    var notes=calNote+' HOSTED COFFEE BAR DEPOSIT. Company: '+f.company+'. Date: '+f.date+' '+f.time+'. Guests: '+f.guests+'. Venue: '+f.loc+'. Deposit $'+c.dep.toFixed(2)+(c.cupsOn?'. CUSTOM CUPS: '+c.qty+' cups = $'+c.cups.toFixed(2)+' paid in full, send proof':'. No custom cups')+'. Tax $'+c.tax.toFixed(2)+'. Card fee (3%) $'+c.fee.toFixed(2)+'. Charged today $'+c.now.toFixed(2)+'. Balance due 7 days before: $'+(c.bal+c.balTax).toFixed(2)+' incl tax, plus any peak/rush/travel/extras. Agreed to Kahoa Coffee LLC event terms: YES. Notes: '+(f.notes||'none')+'. Ref '+ref+'. Square payment '+(data.payment_id||'');
     try{if(typeof emailjs!=='undefined'){emailjs.init(EJKEY);
-      var tp={is_booking:'yes',booking_details:['Hosted Coffee Bar'+(c.cupsOn?' with '+c.qty+' custom cups':''),'Date: '+f.date+' at '+f.time,'Guests: about '+f.guests,'Venue: '+f.loc,'','Paid today: $'+c.now.toFixed(2)+(c.cupsOn?' (deposit plus custom cups, paid in full)':' (deposit)'),'Balance due 7 days before your event: $'+(c.bal+c.balTax).toFixed(2)+' including tax, plus any extras we agree on.','Reference: '+ref].join('\n'),to_email:'info@kahoa.shop',checkout_url:data.receipt_url||'',order_type:'EVENTS: HOSTED COFFEE BAR DEPOSIT',customer_name:f.fname+' '+f.lname+' ('+f.company+')',customer_email:f.email,customer_phone:f.phone,customer_address:f.loc,product_name:'Hosted Coffee Bar'+(c.cupsOn?' + '+c.qty+' custom cups':''),grind:f.date+' '+f.time,price:'$'+c.now.toFixed(2)+' charged today',notes:notes};
+      var tp={is_booking:'yes',booking_details:['Hosted Coffee Bar'+(c.cupsOn?' with '+c.qty+' custom cups':''),'Date: '+f.date+' at '+f.time,'Guests: about '+f.guests,'Venue: '+f.loc,'','Paid today: $'+c.now.toFixed(2)+(c.cupsOn?' (deposit plus custom cups, paid in full, incl. tax and 3% card fee)':' (deposit, incl. tax and 3% card fee)'),'Balance due 7 days before your event: $'+(c.bal+c.balTax).toFixed(2)+' including tax, plus any extras we agree on.','Reference: '+ref].join('\n'),to_email:'info@kahoa.shop',checkout_url:data.receipt_url||'',order_type:'EVENTS: HOSTED COFFEE BAR DEPOSIT',customer_name:f.fname+' '+f.lname+' ('+f.company+')',customer_email:f.email,customer_phone:f.phone,customer_address:f.loc,product_name:'Hosted Coffee Bar'+(c.cupsOn?' + '+c.qty+' custom cups':''),grind:f.date+' '+f.time,price:'$'+c.now.toFixed(2)+' charged today',notes:notes};
       emailjs.send(EJSVC,EJTMPL,tp).catch(function(e){console.error(e);});
       emailjs.send(EJSVC,EJTMPL,Object.assign({},tp,{to_email:f.email,order_type:'Your Kahoa Hosted Coffee Bar reservation',notes:'Thank you! We received your deposit of $'+c.now.toFixed(2)+' and your date, '+f.date+', is booked. Balance due 7 days before your event: $'+(c.bal+c.balTax).toFixed(2)+' incl. tax, plus any extras listed in your terms.'+(c.cupsOn?' We will email your custom cup proof to approve.':'')+' Reference '+ref+'. Kahoa Coffee LLC, info@kahoa.shop'})).catch(function(e){console.error(e);});
     }}catch(e){}
