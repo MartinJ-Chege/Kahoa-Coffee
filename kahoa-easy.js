@@ -18,14 +18,17 @@
   /* ---------- look-neutral CSS ---------- */
   var css = '' +
     '@media (hover:none) and (pointer:coarse){' +
-    '#squareModal input,#squareModal select,#squareModal textarea,#subscribeModal input,#subscribeModal select,#subscribeModal textarea{font-size:16px!important}' +
+    'input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}' +
     '#squareModal button[aria-label$="quantity"]{width:40px!important;height:40px!important}#squareModal #qty-display{height:40px!important}}' +
     '.ke-step{letter-spacing:2px;text-transform:uppercase;color:var(--caramel,#C07A2A);text-align:center;margin:0 0 10px;font-size:10px;font-weight:600;font-family:Montserrat,sans-serif}' +
     '.ke-help{color:var(--text-light,#8B6040);text-align:center;margin:12px 0 0;font-size:12px;line-height:1.6;font-family:Montserrat,sans-serif}' +
     '.ke-help a{color:var(--caramel,#C07A2A);font-weight:600;text-decoration:none;white-space:nowrap}' +
     '.ke-err{color:#a3463b;background:#fdecea;margin:0 0 14px;padding:10px 12px;font-family:Montserrat,sans-serif;font-size:13px;line-height:1.5;display:none}' +
     '.ke-saved{color:var(--text-light,#8B6040);font-size:11px;margin:0 0 10px;font-family:Montserrat,sans-serif}' +
+    'body.ke-modal #kahoa-proof-popup,body.ke-modal #kahoa-help-tip,body.ke-modal #kahoa-help-btn{display:none!important}' +
     '.ke-saved button{background:none;border:0;padding:0 0 0 4px;color:var(--caramel,#C07A2A);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}';
+  /* hide the 'recent order' popup and help bubble while a checkout or form window is open, so they never cover a button */
+  setInterval(function () { try { var open = ['squareModal','subPickModal','subscribeModal','wholesaleModal','kahoa-notify-modal'].some(function (id) { var m = $(id); return m && getComputedStyle(m).display !== 'none' && m.getBoundingClientRect().height > 0; }); document.body.classList.toggle('ke-modal', open); } catch (e) {} }, 400);
   function addCss() { if ($('ke-css')) return; var st = document.createElement('style'); st.id = 'ke-css'; st.textContent = css; document.head.appendChild(st); }
 
   /* ---------- remember details on this device ---------- */

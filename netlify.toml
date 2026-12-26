@@ -67,8 +67,14 @@
 
 [[redirects]]
   from = "/sample"
-  to = "/sample.html"
+  to = "/shop.html"
   status = 301
+
+[[redirects]]
+  from = "/sample.html"
+  to = "/shop.html"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/socials"
