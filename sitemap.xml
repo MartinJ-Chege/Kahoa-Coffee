@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kahoa.shop/</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://kahoa.shop/shop.html</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kahoa.shop/community.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kahoa.shop/our-story.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kahoa.shop/brew-guide.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kahoa.shop/reviews.html</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
