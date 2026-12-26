@@ -18,26 +18,26 @@ body{font-family:'Montserrat',sans-serif;background:var(--coffee-dark);color:#ff
 .logo{text-align:center;margin-bottom:28px;}
 .logo img{height:52px;width:auto;}
 .hero{text-align:center;margin-bottom:28px;}
-.badge{display:inline-block;background:rgba(212,168,67,0.15);border:1px solid rgba(212,168,67,0.4);color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:5px 14px;margin-bottom:14px;}
+.badge{display:inline-block;background:rgba(212,168,67,0.15);border:1px solid rgba(212,168,67,0.4);color:var(--gold);font-size:11.5px;letter-spacing:3px;text-transform:uppercase;padding:5px 14px;margin-bottom:14px;}
 .badge.keg{background:rgba(74,144,217,0.14);border-color:rgba(74,144,217,0.45);color:var(--keg);}
 h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-height:1.2;margin-bottom:8px;}
 .sub{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.7;}
-.sec-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(212,168,67,0.6);font-weight:600;margin-bottom:12px;}
+.sec-label{font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:rgba(212,168,67,0.6);font-weight:600;margin-bottom:12px;}
 .card{background:rgba(255,255,255,0.03);border:1px solid rgba(212,168,67,0.15);padding:20px;margin-bottom:20px;}
 .field{margin-bottom:14px;}
-.field label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:5px;font-weight:600;}
+.field label{display:block;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:5px;font-weight:600;}
 .field input,.field select,.field textarea{width:100%;border:1px solid var(--border);padding:11px 13px;font-family:'Montserrat',sans-serif;font-size:13px;background:rgba(255,255,255,0.04);color:#fff;outline:none;}
 .field select option{color:#1A0C05;}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);}
 .field textarea{resize:vertical;min-height:56px;}
-.field .hint{font-size:10px;color:rgba(255,255,255,0.35);margin-top:4px;line-height:1.5;}
+.field .hint{font-size:11.5px;color:rgba(255,255,255,0.35);margin-top:4px;line-height:1.5;}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .sum-row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:12px;line-height:1.5;}
 .sum-row span:first-child{color:rgba(255,255,255,0.5);flex-shrink:0;}
 .sum-row span:last-child{text-align:right;color:#fff;}
 .sum-total{display:flex;justify-content:space-between;gap:16px;padding:10px 0 0;font-size:13px;font-weight:700;color:var(--gold);}
-.sum-note{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.6;margin-top:10px;}
-.edit-link{display:inline-block;margin-top:12px;font-size:11px;color:var(--gold);text-decoration:none;font-weight:600;}
+.sum-note{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;margin-top:10px;}
+.edit-link{display:inline-block;margin-top:12px;font-size:12px;color:var(--gold);text-decoration:none;font-weight:600;}
 .terms-box{max-height:340px;overflow-y:auto;background:rgba(0,0,0,0.25);border:1px solid rgba(212,168,67,0.12);padding:16px 18px;font-size:12px;line-height:1.75;color:rgba(255,255,255,0.72);margin-bottom:18px;}
 .terms-box h3{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold);font-weight:600;margin:16px 0 6px;}
 .terms-box h3:first-child{margin-top:0;}
@@ -80,9 +80,9 @@ h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-he
 
   <div class=card id=ba-keg-card style=display:none>
     <div class=sec-label>Service Location &amp; Contact</div>
-    <div class=field><label>Business / Location Name *</label><input id=kg-biz placeholder="e.g. Rosewood Cafe, Acme Office"></div>
+    <div class=field><label>Business / Location Name *</label><input id=kg-biz placeholder="e.g. Rosewood Cafe, Acme Office" aria-label="Business / Location Name"></div>
     <div class=field><label>Location Type *</label>
-      <select id=kg-type>
+      <select id=kg-type aria-label="Location Type">
         <option value="">Select one</option>
         <option>Office / Workplace</option>
         <option>Restaurant / Cafe</option>
@@ -92,40 +92,40 @@ h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-he
       </select>
     </div>
     <div class=two-col>
-      <div class=field><label>Contact First Name *</label><input id=kg-first autocomplete=given-name></div>
-      <div class=field><label>Contact Last Name *</label><input id=kg-last autocomplete=family-name></div>
+      <div class=field><label>Contact First Name *</label><input id=kg-first autocomplete=given-name aria-label="Contact First Name"></div>
+      <div class=field><label>Contact Last Name *</label><input id=kg-last autocomplete=family-name aria-label="Contact Last Name"></div>
     </div>
     <div class=two-col>
-      <div class=field><label>Email *</label><input id=kg-email type=email autocomplete=email></div>
-      <div class=field><label>Phone *</label><input id=kg-phone type=tel autocomplete=tel></div>
+      <div class=field><label>Email *</label><input id=kg-email type=email autocomplete=email aria-label="Email"></div>
+      <div class=field><label>Phone *</label><input id=kg-phone type=tel autocomplete=tel aria-label="Phone"></div>
     </div>
-    <div class=field><label>Delivery Address *</label><input id=kg-address autocomplete=street-address placeholder="Street address, suite / floor"></div>
+    <div class=field><label>Delivery Address *</label><input id=kg-address autocomplete=street-address placeholder="Street address, suite / floor" aria-label="Delivery Address"></div>
     <div class=two-col>
-      <div class=field><label>City *</label><input id=kg-city value="Austin"></div>
+      <div class=field><label>City *</label><input id=kg-city value="Austin" aria-label="City"></div>
       <div class=two-col style="gap:8px;">
-        <div class=field><label>State</label><input id=kg-state value="TX" maxlength=2></div>
-        <div class=field><label>ZIP *</label><input id=kg-zip maxlength=5 inputmode=numeric></div>
+        <div class=field><label>State</label><input id=kg-state value="TX" maxlength=2 aria-label="State"></div>
+        <div class=field><label>ZIP *</label><input id=kg-zip maxlength=5 inputmode=numeric aria-label="ZIP"></div>
       </div>
     </div>
     <div class=two-col>
       <div class=field><label>Delivery Frequency *</label>
-        <select id=kg-freq>
+        <select id=kg-freq aria-label="Delivery Frequency">
           <option>One-time</option>
           <option>Weekly</option>
           <option>Bi-weekly</option>
           <option>Monthly</option>
         </select>
       </div>
-      <div class=field><label>First Delivery Date *</label><input id=kg-first-date type=date></div>
+      <div class=field><label>First Delivery Date *</label><input id=kg-first-date type=date aria-label="First Delivery Date"></div>
     </div>
     <div class=field><label>Kegerator / Tap System *</label>
-      <select id=kg-kegerator>
+      <select id=kg-kegerator aria-label="Kegerator / Tap System">
         <option value=own>I have my own tap system</option>
         <option value=lease>Lease a kegerator from Kahoa ($50/mo)</option>
       </select>
       <div class=hint>Lease is waived automatically once you're on a standing order of 2+ kegs per month.</div>
     </div>
-    <div class=field><label>Delivery Access Notes (optional)</label><textarea id=kg-access placeholder="Loading dock, floor, delivery hours, who to ask for"></textarea></div>
+    <div class=field><label>Delivery Access Notes (optional)</label><textarea id=kg-access placeholder="Loading dock, floor, delivery hours, who to ask for" aria-label="Delivery Access Notes (optional)"></textarea></div>
   </div>
 
   <div class=card>
@@ -181,7 +181,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-he
       <p>Empty kegs remain the property of Kahoa Coffee and are collected or swapped at your next delivery, or by arrangement for one-time orders. A refundable deposit of $50 per keg is charged on your first order only, not on later deliveries, and is refunded to your card when the empty kegs are returned in good condition. Lost or damaged kegs are billed at replacement cost, less any deposit held. Please keep kegs refrigerated after delivery; Kahoa Coffee is not responsible for quality loss from improper storage.</p>
       <div id=ba-keg-lease-terms style=display:none>
       <h3>4. Kegerator Lease</h3>
-      <p>The kegerator lease is $50 per month, billed monthly by card starting the day you sign up. The lease is waived once you are on a standing order of 2+ kegs per month (email us and we'll cancel the lease charge). A refundable equipment deposit of $200 applies, which we will invoice by email either as one payment or, if you choose, as two payments of $100 (the first when the lease starts and the second one month later), and return when the unit is returned in good condition. The deposit is waived once you are on a standing order of 2+ kegs per month. The kegerator remains the property of Kahoa Coffee. You are responsible for it while it is at your location; damage beyond normal wear or loss is billed at replacement cost. Provide a level spot with a standard power outlet, and do not move or modify the unit without telling us. Either of us may end the lease with 30 days' notice (email is fine), and you'll make the unit accessible for pickup.</p>
+      <p>The kegerator lease is $50 per month, billed monthly by card starting the day you sign up. The lease is waived once you are on a standing order of 2+ kegs per month (email us and we'll cancel the lease charge). There is no equipment deposit for the kegerator. The kegerator remains the property of Kahoa Coffee. You are responsible for it while it is at your location; damage beyond normal wear or loss is billed at replacement cost. Provide a level spot with a standard power outlet, and do not move or modify the unit without telling us. Either of us may end the lease with 30 days' notice (email is fine), and you'll make the unit accessible for pickup.</p>
       </div>
       <h3>5. Location &amp; Access</h3>
       <p>You confirm that the service location can receive deliveries and that someone will be available at delivery, or that you have arranged access in advance. We may reschedule a delivery if access is not available.</p>
@@ -193,16 +193,16 @@ h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-he
       <p>This keg order covers product and delivery only. If you also want on-site coffee service for an event, that is booked separately under Kahoa's Coffee Cart agreement.</p>
     </div>
 
-    <p style="font-size:10px;color:rgba(255,255,255,0.35);margin-bottom:16px;">This is a digital operating agreement between you and Kahoa Coffee to guide our booking and service process — it is not intended as a substitute for a lawyer-drafted contract.</p>
+    <p style="font-size:11.5px;color:rgba(255,255,255,0.35);margin-bottom:16px;">This is a digital operating agreement between you and Kahoa Coffee to guide our booking and service process — it is not intended as a substitute for a lawyer-drafted contract.</p>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:20px;">
       <div style="padding:14px 16px 14px 0;border-top:1px solid rgba(212,168,67,0.4);">
         <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;margin:0 0 4px;color:#fff;" id=ba-kahoa-sig>Martin Kibuthu</p>
-        <p style="font-size:10px;color:rgba(255,255,255,0.4);margin:0;">Kahoa Coffee &middot; Signed <span id=ba-kahoa-date></span></p>
+        <p style="font-size:11.5px;color:rgba(255,255,255,0.4);margin:0;">Kahoa Coffee &middot; Signed <span id=ba-kahoa-date></span></p>
       </div>
       <div style="padding:14px 0 14px 16px;border-top:1px solid rgba(255,255,255,0.15);" id=ba-client-sig-col>
         <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;margin:0 0 4px;color:rgba(255,255,255,0.25);" id=ba-client-sig-preview>Your signature</p>
-        <p style="font-size:10px;color:rgba(255,255,255,0.3);margin:0;" id=ba-client-sig-date>Client &middot; Not yet signed</p>
+        <p style="font-size:11.5px;color:rgba(255,255,255,0.3);margin:0;" id=ba-client-sig-date>Client &middot; Not yet signed</p>
       </div>
     </div>
 
@@ -210,7 +210,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-he
       <input type=checkbox id=ba-agree>
       <label for=ba-agree>I have read and agree to the terms above, and I understand that typing my name below serves as my signature.</label>
     </div>
-    <div class=field><label>Type Your Full Name To Sign *</label><input id=ba-signature placeholder="Type your full legal name" autocomplete=name></div>
+    <div class=field><label>Type Your Full Name To Sign *</label><input id=ba-signature placeholder="Type your full legal name" autocomplete=name aria-label="Type Your Full Name To Sign"></div>
     <div id=ba-err></div>
     <button type=submit class=sign-btn id=ba-submit>Sign &amp; Continue To Payment</button>
   </div>
