@@ -148,9 +148,9 @@
           params = Object.assign({}, params, { reorder_url: c ? 'https://kahoa.shop/shop.html?reorder=' + c : 'https://kahoa.shop/shop.html' });
         }
       } catch (e) {}
-      return orig.apply(this, [service, template, params].concat([].slice.call(arguments, 3)));
+      return orig.apply(ej, [service, template, params].concat([].slice.call(arguments, 3)));
     };
-    w._ke = 1; ej.send = w;
+    w._ke = 1; var o = Object.create(ej); Object.defineProperty(o, 'send', { configurable: true, writable: true, value: w }); try { window.emailjs = o; } catch (e) {}
   }
   function handleReorder() {
     var q; try { q = new URLSearchParams(location.search).get('reorder'); } catch (e) { return; }
