@@ -142,8 +142,10 @@
     var orig = ej.send;
     var w = function (service, template, params) {
       try {
-        if (params && params.to_email && !/info@kahoa\.shop/i.test(params.to_email) && /order confirmation/i.test(String(params.order_type || '')) && !params.reorder_url) {
-          var c = reorderCode(); if (c) params = Object.assign({}, params, { reorder_url: 'https://kahoa.shop/shop.html?reorder=' + c });
+        if (params && !params.reorder_url && template && template === window.EMAILJS_ORDER_TMPL) {
+          // The customer's confirmation gets their own items; every other email on this template gets the shop link, so the button is never empty.
+          var c = /order confirmation/i.test(String(params.order_type || '')) ? reorderCode() : '';
+          params = Object.assign({}, params, { reorder_url: c ? 'https://kahoa.shop/shop.html?reorder=' + c : 'https://kahoa.shop/shop.html' });
         }
       } catch (e) {}
       return orig.apply(this, [service, template, params].concat([].slice.call(arguments, 3)));
