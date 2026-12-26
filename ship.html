@@ -556,10 +556,11 @@ function loadMyReqs(){call('my-requests',auth()).then(function(d){if(!d.ok||!$('
 
 /* ---------- admin ---------- */
 var ATAB='pay',RANGE=null;
-function vAdmin(){$('v').innerHTML='<h1 class="title">Admin</h1><div class="seg big" id="atabs">'+[['pay','Pay'],['jobs','Jobs'],['quotes','Quotes'],['partners','Partners'],['req','Asks'],['team','Team']].map(function(x){return '<button id="a-'+x[0]+'" onclick="admTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div><div id="adm-body"></div>';
+function vAdmin(){$('v').innerHTML='<h1 class="title">Admin</h1><div class="seg big" id="atabs">'+[['pay','Pay'],['jobs','Jobs'],['quotes','Quotes'],['partners','Partners'],['safari','Safari'],['req','Asks'],['team','Team']].map(function(x){return '<button id="a-'+x[0]+'" onclick="admTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div><div id="adm-body"></div>';
   if(!PEOPLE.length)call('people').then(function(d){if(d.ok)PEOPLE=d.people||[]});admTab(ATAB)}
+function admSafari(){$('adm-body').innerHTML='<iframe id="saf-frame" src="/safari-admin.html?embed=1" title="Kenya Heritage Safari" style="width:100%;border:0;min-height:70vh;display:block"></iframe>';if(!window._safMsg){window._safMsg=1;window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.kahoaSafari){var f=$('saf-frame');if(f)f.style.height=Math.max(500,e.data.kahoaPartnerHeight+20)+'px'}})}}
 function admPartners(){$('adm-body').innerHTML='<iframe id="ptn-frame" src="/partner-admin.html?embed=1" title="Wholesale partners" style="width:100%;border:0;min-height:70vh;display:block"></iframe>';if(!window._ptnMsg){window._ptnMsg=1;window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.kahoaPartnerHeight){var f=$('ptn-frame');if(f)f.style.height=Math.max(500,e.data.kahoaPartnerHeight+20)+'px'}})}}
-function admTab(n){ATAB=n;['pay','jobs','quotes','partners','req','team'].forEach(function(x){$('a-'+x).className=x===n?'on':''});if(n==='partners')admPartners();if(n==='pay')admPay();if(n==='quotes')admQuotes();if(n==='jobs')admJobs();if(n==='req')admReq();if(n==='team')admTeam()}
+function admTab(n){ATAB=n;['pay','jobs','quotes','partners','safari','req','team'].forEach(function(x){$('a-'+x).className=x===n?'on':''});if(n==='partners')admPartners();if(n==='safari')admSafari();if(n==='pay')admPay();if(n==='quotes')admQuotes();if(n==='jobs')admJobs();if(n==='req')admReq();if(n==='team')admTeam()}
 function preset(k){var now=new Date(),c=new Date(ymd(now)+'T12:00:00'),wd=(c.getDay()+6)%7,mon=new Date(c);mon.setDate(c.getDate()-wd);var f,to;
   if(k==='week'){f=mon;to=new Date(mon);to.setDate(mon.getDate()+6)}
   else if(k==='last'){f=new Date(mon);f.setDate(mon.getDate()-7);to=new Date(mon);to.setDate(mon.getDate()-1)}
@@ -682,7 +683,7 @@ show(ME?'home':'who');
 
 /* ---------- Quotes & invoices (admin) ---------- */
 var QUOTES=[],QBANK='',QEDIT=null;
-var QPRESETS=[['Hosted Coffee Bar (about 4 hours, 3 baristas, no guest cap)',350000],['Signature Brand Activation (about 6 hours, 3 baristas, custom-printed cups)',650000],['Flagship Festival Takeover, per day (8 hours, branded lounge bar, 4 baristas)',850000],
+var QPRESETS=[['Hosted Coffee Bar (about 4 hours, 2 baristas, up to about 750 cups)',350000],['Signature Brand Activation (about 6 hours, 3 baristas, custom-printed cups)',650000],['Flagship Festival Takeover, per day (8 hours, branded lounge bar, 4 baristas)',850000],
  ['Coffee Cart: Coffee Break (1 hour, ~30 guests)',50000],['Kifaru Spice Cold Brew for Coffee Break',7500],['Coffee Cart: Essentials (2 hours, ~50 guests, espresso)',75000],['Coffee Cart: Premium (3 hours, ~100 guests)',110000],['Coffee Cart: Full Experience (4 hours, 150+ guests)',185000],
  ['Custom logo cups (per cup)',75],['Logo stickers on cups (per cup)',30],['Latte art printer (coffee cart; included in brand packages)',17500],['VIP Pour-Over Reserve (per day)',45000],['Extra signature drink',10000],['Event DJ (per hour)',15000],['Guest gift pack (each, 50 minimum)',500],['Mother\'s Love Bites & Kenyan Chai (per 50 guests)',8000],['Custom menu cards (per 100)',15000],
  ['Extra barista (per hour)',6000],['Extra hour of service',50000],['Peak week (SXSW, ACL, F1) +15%',0],['Rush booking (under 14 days) +15%',0],['Travel beyond 30 miles (per mile)',150]];
