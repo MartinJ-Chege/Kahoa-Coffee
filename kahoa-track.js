@@ -159,27 +159,29 @@
 })();
 
 /* Order emails: copies sent to info@kahoa.shop get is_internal, so the EmailJS order
-   template shows the "For Kahoa" section (order type and notes). Customer copies never do. */
+   template shows the "For Kahoa" section (order type and notes). Customer copies never do.
+   EmailJS locks its own send(), so we put a thin copy of the emailjs object in its place. */
 (function () {
   var tries = 0;
   function wrap() {
     var ej = window.emailjs;
-    if (ej && typeof ej.send === 'function' && !ej.__kahoaWrap) {
+    if (ej && typeof ej.send === 'function') {
+      if (ej.__kahoaInternal) return;
       var orig = ej.send;
-      ej.send = function (svc, tmpl, params) {
+      var o = Object.create(ej);
+      Object.defineProperty(o, 'send', { configurable: true, writable: true, value: function (svc, tmpl, params) {
         try {
           if (params && typeof params === 'object' && String(params.to_email || '').trim().toLowerCase() === 'info@kahoa.shop') {
             params = Object.assign({}, params, { is_internal: 'yes' });
-            var a = Array.prototype.slice.call(arguments); a[2] = params;
-            return orig.apply(this, a);
           }
         } catch (e) {}
-        return orig.apply(this, arguments);
-      };
-      ej.__kahoaWrap = true;
+        return orig.apply(ej, [svc, tmpl, params].concat([].slice.call(arguments, 3)));
+      } });
+      Object.defineProperty(o, '__kahoaInternal', { value: true });
+      try { window.emailjs = o; } catch (e) {}
       return;
     }
-    if (++tries < 100) setTimeout(wrap, 200);
+    if (++tries < 150) setTimeout(wrap, 200);
   }
   wrap();
 })();
