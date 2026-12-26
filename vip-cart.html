@@ -74,7 +74,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
 #vip-success{display:none;text-align:center;padding:40px 20px;}
 .cb-ad{display:block;color:rgba(255,255,255,0.55);font-size:11.5px;line-height:1.45;margin:3px 0 0 22px;font-weight:400}
 </style>
-<style>.cb-custom{border:1px solid rgba(212,168,67,0.3);border-radius:10px;margin:4px 0 22px;background:rgba(212,168,67,0.05)}.cb-custom>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:#fff;font-size:14px}.cb-custom>summary::-webkit-details-marker{display:none}.cb-custom>summary em{font-style:normal;color:rgba(255,255,255,0.55);font-size:12px}.cb-custom>summary small{display:block;font-size:11.5px;color:rgba(255,255,255,0.6);margin-top:4px;line-height:1.5}.cb-custom>summary i{font-style:normal;color:var(--gold);font-size:22px;line-height:1;transition:transform .2s}.cb-custom[open]>summary i{transform:rotate(45deg)}.cb-custom-in{padding:4px 16px 2px}#cb-sign-ov{position:fixed;inset:0;z-index:2000;background:rgba(10,5,2,.88);display:flex;flex-direction:column}#cb-sign-ov .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;color:#fff;font:600 13px Montserrat,sans-serif;background:#1C0E06;border-bottom:1px solid rgba(212,168,67,.3)}#cb-sign-ov button{background:none;border:1px solid rgba(212,168,67,.5);color:#D4A843;border-radius:6px;padding:8px 14px;font:600 13px Montserrat,sans-serif;cursor:pointer}#cb-sign-ov iframe{flex:1;width:100%;border:0;background:#fff}</style>
+<style>.cb-custom{border:1px solid rgba(212,168,67,0.3);border-radius:10px;margin:4px 0 22px;background:rgba(212,168,67,0.05)}.cb-custom>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:#fff;font-size:14px}.cb-custom>summary::-webkit-details-marker{display:none}.cb-custom>summary em{font-style:normal;color:rgba(255,255,255,0.55);font-size:12px}.cb-custom>summary small{display:block;font-size:11.5px;color:rgba(255,255,255,0.6);margin-top:4px;line-height:1.5}.cb-custom>summary i{font-style:normal;color:var(--gold);font-size:22px;line-height:1;transition:transform .2s}.cb-custom[open]>summary i{transform:rotate(45deg)}.cb-custom-in{padding:4px 16px 2px}.cb-skip{text-align:right;margin:2px 0 8px;font-size:12px}.cb-skip a{color:var(--gold);text-decoration:none;font-weight:600}#cb-sign-ov{position:fixed;inset:0;z-index:2000;background:rgba(10,5,2,.88);display:flex;flex-direction:column}#cb-sign-ov .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;color:#fff;font:600 13px Montserrat,sans-serif;background:#1C0E06;border-bottom:1px solid rgba(212,168,67,.3)}#cb-sign-ov button{background:none;border:1px solid rgba(212,168,67,.5);color:#D4A843;border-radius:6px;padding:8px 14px;font:600 13px Montserrat,sans-serif;cursor:pointer}#cb-sign-ov iframe{flex:1;width:100%;border:0;background:#fff}</style>
 </head>
 <body>
 <div class=wrap>
@@ -127,8 +127,9 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
     </div>
   </div>
 
-  <details id=cb-custom class=cb-custom>
-  <summary><span><b>Customize your bar</b> <em>(optional)</em><small>Service style, cold brew taps, signature drinks and add-ons. Your package works as it is; we confirm the menu with you before the event.</small></span><i aria-hidden=true>+</i></summary>
+  <p class=cb-skip><a href="#cb-details" onclick="var t=document.getElementById('cb-details');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}return false;">Happy with your package? Skip to your details &darr;</a></p>
+  <details id=cb-custom class=cb-custom open>
+  <summary><span><b>Build your bar</b> <em>(optional)</em><small>Pick your service style, cold brew taps, signature drinks and add-ons. Your package works as it is; we confirm the menu with you before the event.</small></span><i aria-hidden=true>+</i></summary>
   <div class=cb-custom-in>
   <p class=sec-label>Service Style</p>
   <div class=field style="margin-bottom:6px;">
@@ -218,7 +219,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
     <div class=cart-row style="font-weight:700;border-top:1px solid rgba(212,168,67,0.3);padding-top:8px;"><span>Event Total</span><span id=cb-grand-total>$0.00</span></div>
   </div>
 
-  <p class=sec-label>Payment</p>
+  <p class=sec-label id=cb-details style="scroll-margin-top:80px">Payment</p>
   <div style="display:flex;gap:10px;margin-bottom:20px;">
     <label class="prod-card" style="flex:1;cursor:pointer;text-align:center;padding:14px 8px;">
       <input type=radio name=cb-paytype value=deposit checked onchange=cbCalc()><br>
@@ -270,6 +271,7 @@ var ADDON_MANDAZI_PER50=80;
 var ADDON_COLDBREW_BREAK=75;
 var CB_TAX_RATE=0.0825;
 var CB_FULLPAY_DISCOUNT=0.05;
+function cbMoney(preTax,brandPreTax,pct){var pre=Math.round(preTax*100),br=Math.round(brandPreTax*100),tax=Math.floor((pre*825+5000)/10000),grand=pre+tax,brNow=br+Math.floor((br*825+5000)/10000),svc=grand-brNow,pc=Math.round(pct*100),svcFull=Math.floor((svc*95+50)/100);return {pre:pre,tax:tax,grand:grand,brNow:brNow,svc:svc,dep:Math.floor((svc*pc+50)/100)+brNow,full:svcFull+brNow,save:svc-svcFull};}
 function cbDepPct(){return cbSelectedPkg==='break'?0.5:0.3;}
 function cbDaysOut(){var d=(document.getElementById('cb-date')||{}).value;if(!d)return null;var t=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});return Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(t+'T12:00:00Z'))/86400000);}
 function cbShort(){var n=cbDaysOut();return n!==null&&n<=7;}
@@ -468,6 +470,7 @@ function cbCalc(){
   var preTax=pkgPrice+addonTotal;
   var taxTotal=preTax*CB_TAX_RATE;
   var grandTotal=preTax+taxTotal;
+  var _bp=(stickerOn?stickerPrice:0)+(sleeveOn?sleevePrice:0)+(printOn?printPrice:0),_m=cbMoney(preTax,_bp,cbDepPct());taxTotal=_m.tax/100;grandTotal=_m.grand/100;
 
   document.getElementById('cb-pkg-total').textContent='$'+pkgPrice.toFixed(2);
   document.getElementById('cb-addon-total').textContent='$'+addonTotal.toFixed(2);
@@ -483,6 +486,7 @@ function cbCalc(){
 
   var depositAmt=serviceTotal*cbDepPct()+brandingChargeNow;document.getElementById('cb-dep-label').textContent=Math.round(cbDepPct()*100)+'% Deposit';
   var fullPayAmt=serviceTotal*(1-CB_FULLPAY_DISCOUNT)+brandingChargeNow;
+  brandingChargeNow=_m.brNow/100;serviceTotal=_m.svc/100;depositAmt=_m.dep/100;fullPayAmt=_m.full/100;
   document.getElementById('cb-deposit-amt').textContent='$'+depositAmt.toFixed(2);
   document.getElementById('cb-full-amt').textContent='$'+fullPayAmt.toFixed(2);
   (function(){var dr=document.querySelector('input[name=cb-paytype][value=deposit]'),fr=document.querySelector('input[name=cb-paytype][value=full]');if(!dr||!fr)return;if(cbShort()){fr.checked=true;dr.disabled=true;dr.parentNode.style.opacity='0.45';document.getElementById('cb-dep-label').textContent='Deposit not available';}else{dr.disabled=false;dr.parentNode.style.opacity='';}})();
@@ -495,7 +499,7 @@ function cbCalc(){
   }else if(cbShort()){
     balanceNote.textContent='Your event is less than a week away, so full payment holds your date. You still save 5% on service, and nothing more is due before your event.'+brandingNote;
   }else{
-    balanceNote.textContent='Paid in full today \u2014 you save $'+(serviceTotal-serviceTotal*(1-CB_FULLPAY_DISCOUNT)).toFixed(2)+' on service, nothing more due before your event.'+brandingNote;
+    balanceNote.textContent='Paid in full today \u2014 you save $'+(_m.save/100).toFixed(2)+' on service, nothing more due before your event.'+brandingNote;
   }
 
   var leadTimeNote=document.getElementById('cb-branding-leadtime');
@@ -607,6 +611,7 @@ async function cbSubmit(){
   var servicePreTax=preTax-brandingPreTax;
   var serviceTotal=servicePreTax+servicePreTax*CB_TAX_RATE;
   var chargeNow=(payType==='deposit'?serviceTotal*cbDepPct():serviceTotal*(1-CB_FULLPAY_DISCOUNT))+brandingChargeNow;
+  var _m2=cbMoney(preTax,brandingPreTax,cbDepPct());chargeNow=(payType==='deposit'?_m2.dep:_m2.full)/100;taxTotal=_m2.tax/100;grandTotal=_m2.grand/100;brandingChargeNow=_m2.brNow/100;serviceTotal=_m2.svc/100;
 
   var addonList=[];
   if(teaOn)addonList.push('Plain hot tea & hot cocoa (free)');
