@@ -157,3 +157,29 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.addEventListener('load', function () { hookShop(); hookEmail(); });
 })();
+
+/* Order emails: copies sent to info@kahoa.shop get is_internal, so the EmailJS order
+   template shows the "For Kahoa" section (order type and notes). Customer copies never do. */
+(function () {
+  var tries = 0;
+  function wrap() {
+    var ej = window.emailjs;
+    if (ej && typeof ej.send === 'function' && !ej.__kahoaWrap) {
+      var orig = ej.send;
+      ej.send = function (svc, tmpl, params) {
+        try {
+          if (params && typeof params === 'object' && String(params.to_email || '').trim().toLowerCase() === 'info@kahoa.shop') {
+            params = Object.assign({}, params, { is_internal: 'yes' });
+            var a = Array.prototype.slice.call(arguments); a[2] = params;
+            return orig.apply(this, a);
+          }
+        } catch (e) {}
+        return orig.apply(this, arguments);
+      };
+      ej.__kahoaWrap = true;
+      return;
+    }
+    if (++tries < 100) setTimeout(wrap, 200);
+  }
+  wrap();
+})();
