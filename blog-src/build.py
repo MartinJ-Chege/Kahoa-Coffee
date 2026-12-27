@@ -32,7 +32,7 @@ for f in glob.glob(os.path.join(SRC, 'posts', '*.json')):
     p = json.load(open(f, encoding='utf-8')); p['slug'] = os.path.splitext(os.path.basename(f))[0]
     assert p['author'] in authors, 'unknown author ' + p['author']
     posts.append(p)
-posts.sort(key=lambda p: (p['date'], p['slug']), reverse=True)
+posts.sort(key=lambda p: (p['date'], p.get('rank', 0), p['slug']), reverse=True)
 
 def head(title, desc, url, og, og_alt, kw, typ, ld):
     t, d = esc(title, quote=False), attr(desc)
@@ -104,6 +104,13 @@ def og_card(path, title, photo, eyebrow, side=True):
     os.makedirs(os.path.dirname(path), exist_ok=True); c.save(path, quality=88)
 
 # ---------- post pages ----------
+CTA_SHOP = ('Taste Kenya for yourself', 'Single-origin Kenyan coffee, roasted in Texas and shipped fresh, with free local delivery in Austin.', 'Shop the coffee', '/shop.html')
+CTAS = {'cart': ('Bring the Kahoa coffee cart to your event', 'Four packages from $500, with prices shown upfront. Pick your date and book online in minutes.', 'See packages and book', '/coffee-cart.html'),
+        'brand': ('Plan your brand activation', 'Tell us your date, venue, guest count and goals. We send a custom quote within 1 business day.', 'Request a quote', '/events.html')}
+def cta_band(k):
+    h, t, label, href = CTAS.get(k, CTA_SHOP)
+    return f'<section class=cta-band><h2>{esc(h)}</h2><p>{esc(t)}</p><a class=btn-gold href={href}>{esc(label)}</a></section>'
+
 def build_post(p, others):
     a = authors[p['author']]; url = f'{SITE}/blog/{p["slug"]}.html'
     full_title = f'{p["title"]} | Kahoa Coffee Blog'
@@ -115,6 +122,10 @@ def build_post(p, others):
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Blogs", "item": SITE + "/blog.html"},
               {"@type": "ListItem", "position": 3, "name": p['title'], "item": url}]}]
+    faq_html = ''
+    if p.get('faq'):
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q_, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a_)}} for q_, a_ in p['faq']]})
+        faq_html = '<h2>Questions we get asked</h2><div class=faq>' + ''.join(f'<details><summary>{esc(q_)}</summary><p>{a_}</p></details>' for q_, a_ in p['faq']) + '</div>'
     q = urllib.parse.quote
     def svg(n, fill=True):
         i = ICONS[n]
@@ -137,13 +148,15 @@ def build_post(p, others):
     abox = (f'<div class=abox><div class=acard><img src="{a["image"]}" alt="{attr(a["image_alt"])}" width=92 height=92 loading=lazy><div><div class=lbl>Written by</div>'
             f'<h3>{esc(a["name"])}</h3><div class=role>{esc(a["role"])}</div><p>{esc(a["bio"])}</p><a href="{a["url"]}">Read our story &rarr;</a></div></div></div>')
     more = ''
-    if others: more = '<div class=more><h2>More stories</h2><div class=sgrid>' + ''.join(scard(o, authors[o['author']]) for o in others[:3]) + '</div></div>'
+    if others:
+        rel = sorted(others, key=lambda o: (o['category'] != p['category'], others.index(o)))
+        more = '<div class=more><h2>More stories</h2><div class=sgrid>' + ''.join(scard(o, authors[o['author']]) for o in rel[:3]) + '</div></div>'
     body = head(full_title, p['description'], url, SITE + og, p['title'], p['keywords'], 'article', ld)
     body += (f'<div class="crumbs first" role=navigation aria-label=Breadcrumb><a href=/>Home</a> &rsaquo; <a href=/blog.html>Blogs</a> &rsaquo; {esc(p["category"])}</div>\n'
              f'<header class=ptop><p class=cat>{esc(p["category"])}</p><h1>{p["h1_html"]}</h1><p class=lede>{esc(p["description"])}</p>'
              f'<div class=byline><img src="{a["image"]}" alt="{attr(a["image_alt"])}" width=44 height=44><div><b>{esc(a["name"])}</b><span>{esc(a["role"])} &middot; <time datetime="{p["date"]}">{fmt_date(p["date"])}</time> &middot; {p["read_min"]} min read</span></div></div></header>\n'
-             f'<div class=postwrap>{rail}<main class=post><div class=answer><p><strong>In short:</strong> {esc(p["summary"])}</p></div>\n{p["body_html"]}\n</main></div>\n{share}\n{abox}\n{more}\n{SHARE_JS}\n'
-             '<section class=cta-band><h2>Taste Kenya for yourself</h2><p>Single-origin Kenyan coffee, roasted in Texas and shipped fresh, with free local delivery in Austin.</p><a class=btn-gold href=/shop.html>Shop the coffee</a></section>')
+             f'<div class=postwrap>{rail}<main class=post><div class=answer><p><strong>In short:</strong> {esc(p["summary"])}</p></div>\n{p["body_html"]}\n{faq_html}\n</main></div>\n{share}\n{abox}\n{more}\n{SHARE_JS}\n' +
+             cta_band(p.get('cta')))
     open(os.path.join(ROOT, 'blog', p['slug'] + '.html'), 'w', encoding='utf-8').write(body + TAIL)
 
 # ---------- index ----------
