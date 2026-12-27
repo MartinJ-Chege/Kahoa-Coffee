@@ -2,7 +2,7 @@
 <!doctype html><html lang=en><head><meta charset=UTF-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <script src=https://web.squarecdn.com/v1/square.js defer></script>
-<script src=/kahoa-cal.js?v=2 defer></script>
+<script src=/kahoa-cal.js?v=3 defer></script>
 <title>Brand Activation Coffee Bar Austin &amp; San Antonio | SXSW, ACL</title>
 <meta name="description" content="Experiential marketing coffee bar for Austin and San Antonio, built around your brand for SXSW, ACL, F1 at COTA, launches and corporate events. Get a quote.">
 <link rel=canonical href="https://kahoa.shop/events.html">
@@ -288,7 +288,7 @@ async function initCard(){
 var calAttached=false;
 window.evReserveOpen=function(){
   var s=$('ev-reserve');s.style.display='block';render();s.scrollIntoView({behavior:'smooth'});initCard();
-  if(!calAttached&&window.KahoaCal){calAttached=true;KahoaCal.attach('rs-date',{leadDays:8,soonMsg:'This date is too close to reserve online. Send us a quote request and we\'ll reply the same day with full-payment pricing.',quote:{onclick:function(){evPick('Hosted Coffee Bar')}}});}
+  if(!calAttached&&window.KahoaCal){calAttached=true;KahoaCal.attach('rs-date',{timeId:'rs-time',okColor:'#8fd19e',minutes:function(){return 240;},leadDays:8,soonMsg:'This date is too close to reserve online. Send us a quote request and we\'ll reply the same day with full-payment pricing.',quote:{onclick:function(){evPick('Hosted Coffee Bar')}}});}
   try{if(typeof kahoaTrack==='function')kahoaTrack('begin_checkout',{item_name:'events-hosted-deposit'});}catch(e){}
 };
 ['rs-date','rs-guests','rs-cups','rs-cups-qty'].forEach(function(i){document.addEventListener('DOMContentLoaded',function(){var el=$(i);if(el){el.addEventListener('input',render);el.addEventListener('change',render);}});});

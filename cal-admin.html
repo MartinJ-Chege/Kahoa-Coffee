@@ -34,7 +34,7 @@ button.small{padding:6px 10px;font-size:12px}
 </style></head>
 <body><div class="wrap">
 <h1>Booking Calendar</h1>
-<p class="sub">One calendar for the coffee cart and events. Up to <b id="capn">2</b> bookings per date, one per cart, at any time of day. Private page, not linked anywhere on the site.</p>
+<p class="sub">One calendar for the coffee cart and events. Up to <b id="capn">3</b> carts can be out at the same time. Each booking holds its cart from 2 hours before it starts to 1 hour after it ends (travel, setup, pack-up). Signature and Flagship use 2 carts. Private page, not linked anywhere on the site.</p>
 
 <div class="card" id="login">
 <h2>Your key</h2>
@@ -44,16 +44,27 @@ button.small{padding:6px 10px;font-size:12px}
 
 <div id="app" style="display:none">
 <div class="card">
-<h2>Carts per day</h2>
-<p class="sub" style="margin-bottom:10px">How many events you can take on the same date. Each booking uses one cart and one team. Raise it when another cart is ready.</p>
+<h2>Carts at the same time</h2>
+<p class="sub" style="margin-bottom:10px">How many carts can be out at once. Raise it when another cart and team are ready.</p>
 <div class="row"><select id="c-cap"><option value="1">1 cart</option><option value="2">2 carts</option><option value="3">3 carts</option><option value="4">4 carts</option><option value="5">5 carts</option></select><button onclick="setCap()">Save</button></div>
 <div class="msg" id="c-msg"></div>
 <p class="sub" style="margin-top:10px">Every new booking is emailed to info@kahoa.shop with a one-tap link to add it to your Google Calendar, then again a week before and the day before.</p>
 </div>
 
 <div class="card">
-<h2>Close a date</h2>
-<p class="sub" style="margin-bottom:10px">Customers can't book a closed date. Use it for travel, personal days or anything else.</p>
+<h2>Block hours</h2>
+<p class="sub" style="margin-bottom:10px">Customers can't book carts during these hours. The rest of the day stays open.</p>
+<div class="row"><input id="t-date" type="date"><select id="t-carts"><option value="0">All carts</option><option value="1">1 cart</option><option value="2">2 carts</option></select></div>
+<div class="row"><label class="sub" style="margin:0">From<input id="t-start" type="time" value="13:00"></label><label class="sub" style="margin:0">Until<input id="t-end" type="time" value="17:00"></label></div>
+<label class="sub" style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input id="t-eod" type="checkbox" style="width:auto"> Until the end of the day</label>
+<input id="t-reason" placeholder="Reason (only you see this)" style="margin-bottom:10px">
+<button onclick="blockHours()">Block these hours</button>
+<div class="msg" id="t-msg"></div>
+</div>
+
+<div class="card">
+<h2>Close a whole day</h2>
+<p class="sub" style="margin-bottom:10px">Customers can't book any time on a closed day. Use it for travel, personal days or anything else.</p>
 <div class="row"><input id="b-date" type="date"><input id="b-reason" placeholder="Reason (only you see this)"></div>
 <button onclick="act('block',{date:v('b-date'),reason:v('b-reason')})">Close this date</button>
 <div class="msg" id="b-msg"></div>
@@ -61,10 +72,11 @@ button.small{padding:6px 10px;font-size:12px}
 
 <div class="card">
 <h2>Add a booking made outside the site</h2>
-<p class="sub" style="margin-bottom:10px">For Signature or Flagship events, phone bookings or anything paid by invoice. Each one takes one spot that day.</p>
+<p class="sub" style="margin-bottom:10px">For Signature or Flagship events, phone bookings or anything paid by invoice. Leave the times empty to hold the whole day.</p>
 <div class="row"><input id="a-date" type="date"><input id="a-name" placeholder="Client or company"></div>
-<input id="a-detail" placeholder="Details (package, time, venue)" style="margin-bottom:10px">
-<button onclick="act('add',{date:v('a-date'),name:v('a-name'),detail:v('a-detail')})">Add booking</button>
+<div class="row"><label class="sub" style="margin:0">Starts<input id="a-start" type="time"></label><label class="sub" style="margin:0">Ends<input id="a-end" type="time"></label></div>
+<div class="row"><select id="a-carts"><option value="1">1 cart</option><option value="2">2 carts (Signature or Flagship)</option><option value="3">3 carts</option></select><input id="a-detail" placeholder="Details (package, venue)"></div>
+<button onclick="addBooking()">Add booking</button>
 <div class="msg" id="a-msg"></div>
 </div>
 
@@ -85,20 +97,64 @@ function saveKey(){KEY=v('key');call({action:'list'}).then(function(r){if(r.s===
 function forget(){try{localStorage.removeItem('kahoa_cal_key');}catch(e){}location.reload();}
 function open(d){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';render(d);}
 function list(){call({action:'list'}).then(function(r){render(r.d);});}
+function hm(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?(+m[1])*60+(+m[2]):null;}
+function lab(m){if(m>=1440)return 'midnight';var h=Math.floor(m/60),mi=m%60;return (h%12||12)+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?' AM':' PM');}
+function hh(m){m=Math.min(m,1439);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+var BUF={before:120,after:60};
+function span(b){return b.start_min==null||b.end_min==null?[0,1440]:[Math.max(0,b.start_min-BUF.before),Math.min(1440,b.end_min+BUF.after)];}
+function peak(sp){var best=0;sp.forEach(function(p){var n=0;sp.forEach(function(q){if(q[0]<=p[0]&&p[0]<q[1])n+=q[2];});if(n>best)best=n;});return best;}
 function render(d){
   if(d.capacity){document.getElementById('capn').textContent=d.capacity;document.getElementById('c-cap').value=String(d.capacity);}
-  var days={};(d.bookings||[]).forEach(function(b){(days[b.date]=days[b.date]||{b:[],c:null}).b.push(b);});
-  (d.blocks||[]).forEach(function(b){(days[b.date]=days[b.date]||{b:[],c:null}).c=b;});
+  if(d.buffer)BUF=d.buffer;
+  var days={},get=function(k){return days[k]=days[k]||{b:{},t:[],c:null};};
+  (d.bookings||[]).forEach(function(b){var base=b.id.replace(/-(d\d+)?(c\d+)?$/,'');var g=get(b.date).b;(g[base]=g[base]||{b:b,n:0}).n++;});
+  (d.tblocks||[]).forEach(function(t){get(t.date).t.push(t);});
+  (d.blocks||[]).forEach(function(b){get(b.date).c=b;});
   var keys=Object.keys(days).sort();
-  if(!keys.length){document.getElementById('list').innerHTML='<p class="empty">No bookings or closed dates yet. Every date is open.</p>';return;}
-  document.getElementById('list').innerHTML=keys.map(function(k){var x=days[k];var n=x.b.length;
-    var pill=x.c?'<span class="pill closed">Closed</span>':n>=d.capacity?'<span class="pill full">Full ('+n+'/'+d.capacity+')</span>':'<span class="pill open">'+n+'/'+d.capacity+' booked</span>';
+  if(!keys.length){document.getElementById('list').innerHTML='<p class="empty">No bookings or blocks yet. Every date is open.</p>';return;}
+  document.getElementById('list').innerHTML=keys.map(function(k){
+    var x=days[k],groups=Object.keys(x.b).map(function(id){return x.b[id];});
+    groups.sort(function(a,b){return (a.b.start_min==null?-1:a.b.start_min)-(b.b.start_min==null?-1:b.b.start_min);});
+    var sp=[];groups.forEach(function(g){var s=span(g.b);sp.push([s[0],s[1],g.n]);});
+    x.t.forEach(function(t){sp.push([t.start_min,t.end_min,t.carts||d.capacity]);});
+    var pk=peak(sp);
+    var pill=x.c?'<span class="pill closed">Closed all day</span>':pk>=d.capacity?'<span class="pill full">Full at busiest time ('+pk+'/'+d.capacity+' carts)</span>':'<span class="pill open">Busiest time: '+pk+'/'+d.capacity+' carts</span>';
     var h='<div class="day"><div class="dh"><b>'+nice(k)+'</b>'+pill+'</div>';
-    if(x.c)h+='<div class="bk"><span>Closed'+(x.c.reason?': '+esc(x.c.reason):'')+'</span><button class="ghost small" onclick="act(\'unblock\',{date:\''+k+'\'})">Reopen</button></div>';
-    x.b.forEach(function(b){h+='<div class="bk"><span>'+(b.status==='held'?'<i>Paying now</i>: ':'')+esc(b.name||'(no name)')+' <small>'+esc(b.source||'')+(b.detail?' · '+esc(b.detail):'')+(b.email?' · '+esc(b.email):'')+'</small></span>'+(b.status==='booked'?'<button class="ghost small" onclick="if(confirm(\'Cancel this booking and free the spot? This does not refund the customer; do that in Square.\'))act(\'cancel\',{id:\''+b.id+'\'})">Cancel</button>':'')+'</div>';});
-    return h+'</div>';}).join('');
+    if(x.c)h+='<div class="bk"><span>Closed all day'+(x.c.reason?': '+esc(x.c.reason):'')+'</span><button class="ghost small" onclick="act(\'unblock\',{date:\''+k+'\'})">Reopen</button></div>';
+    x.t.forEach(function(t){h+='<div class="bk"><span>Blocked '+lab(t.start_min)+' to '+lab(t.end_min)+' <small>'+(t.carts?t.carts+' cart'+(t.carts>1?'s':''):'all carts')+(t.reason?' · '+esc(t.reason):'')+'</small></span><button class="ghost small" onclick="act(\'unblocktime\',{id:\''+t.id+'\'})">Remove</button></div>';});
+    groups.forEach(function(g){
+      var b=g.b,when=b.start_min==null?'All day':lab(b.start_min)+' to '+lab(b.end_min);
+      h+='<div class="bk"><span><b style="color:var(--gold)">'+when+'</b> · '+(b.status==='held'?'<i>Paying now</i>: ':'')+esc(b.name||'(no name)')+(g.n>1?' <b>('+g.n+' carts)</b>':'')+
+        ' <small>'+esc(b.source||'')+(b.detail?' · '+esc(b.detail):'')+(b.email?' · '+esc(b.email):'')+'</small>'+
+        '<span id="st-'+b.id+'" style="display:none;margin-top:6px"><span class="row" style="margin:6px 0"><input type="time" id="s-'+b.id+'" value="'+(b.start_min==null?'':hh(b.start_min))+'"><input type="time" id="e-'+b.id+'" value="'+(b.end_min==null?'':hh(b.end_min))+'"></span>'+
+        '<button class="small" onclick="setTime(\''+b.id+'\')">Save hours</button> <button class="ghost small" onclick="setTime(\''+b.id+'\',true)">Make it all day</button></span></span>'+
+        (b.status==='booked'?'<span style="display:flex;flex-direction:column;gap:6px"><button class="ghost small" onclick="var e=document.getElementById(\'st-'+b.id+'\');e.style.display=e.style.display===\'none\'?\'block\':\'none\'">Set hours</button>'+
+        '<button class="ghost small" onclick="if(confirm(\'Cancel this booking and free the cart'+(g.n>1?'s':'')+'? This does not refund the customer; do that in Square.\'))act(\'cancel\',{id:\''+b.id+'\'})">Cancel</button></span>':'')+'</div>';
+    });
+    return h+'</div>';
+  }).join('');
 }
-function setCap(){var n=Number(v('c-cap'));call({action:'capacity',capacity:n}).then(function(r){var m=document.getElementById('c-msg');m.textContent=r.d.ok?'Saved. Customers can now book '+n+' event'+(n>1?'s':'')+' on the same date.':'Something went wrong: '+(r.d.error||'');m.style.color=r.d.ok?'#6fcf8a':'#e06a6a';list();});}
+function say(id,ok,txt){var m=document.getElementById(id);m.textContent=txt;m.style.color=ok?'#6fcf8a':'#e06a6a';}
+function blockHours(){
+  var d=v('t-date'),s=v('t-start'),e=document.getElementById('t-eod').checked?'24:00':v('t-end');
+  if(!d||!s||!e)return say('t-msg',false,'Pick a date, a start and an end time.');
+  if(e!=='24:00'&&hm(e)<=hm(s))return say('t-msg',false,'The end time must be after the start time.');
+  call({action:'blocktime',date:d,start:s,end:e,carts:Number(v('t-carts')),reason:v('t-reason')}).then(function(r){say('t-msg',r.d.ok,r.d.ok?'Blocked.':'Something went wrong: '+(r.d.error||''));list();});
+}
+function addBooking(){
+  var d=v('a-date'),s=v('a-start'),e=v('a-end');
+  if(!d)return say('a-msg',false,'Pick a date first.');
+  if((s&&!e)||(e&&!s))return say('a-msg',false,'Fill in both times, or leave both empty for the whole day.');
+  if(s&&hm(e)<=hm(s))return say('a-msg',false,'The end time must be after the start time.');
+  call({action:'add',date:d,start:s,end:e,carts:Number(v('a-carts')),name:v('a-name'),detail:v('a-detail')}).then(function(r){
+    say('a-msg',r.d.ok&&!r.d.over&&!r.d.closed,r.d.ok?(r.d.closed?'Added, but that day is closed to customers.':r.d.over?'Added, but that time is now over your cart limit. Check you can staff it.':'Added.'):'Something went wrong: '+(r.d.error||''));list();});
+}
+function setTime(id,allDay){
+  var s=allDay?'':v('s-'+id),e=allDay?'':v('e-'+id);
+  if(!allDay&&(!s||!e||hm(e)<=hm(s)))return alert('Pick a start and an end time (end after start).');
+  call({action:'settime',id:id,start:s,end:e}).then(function(){list();});
+}
+function setCap(){var n=Number(v('c-cap'));call({action:'capacity',capacity:n}).then(function(r){var m=document.getElementById('c-msg');m.textContent=r.d.ok?'Saved. Up to '+n+' cart'+(n>1?'s':'')+' can now be booked at the same time.':'Something went wrong: '+(r.d.error||'');m.style.color=r.d.ok?'#6fcf8a':'#e06a6a';list();});}
 function act(action,extra){var body=Object.assign({action:action},extra);var m=action==='block'?'b-msg':action==='add'?'a-msg':null;
   if((action==='block'||action==='add')&&!body.date){if(m){document.getElementById(m).textContent='Pick a date first.';}return;}
   call(body).then(function(r){if(m){document.getElementById(m).textContent=r.d.ok?'Done.':'Something went wrong: '+(r.d.error||'');document.getElementById(m).style.color=r.d.ok?'#6fcf8a':'#e06a6a';}list();});}
