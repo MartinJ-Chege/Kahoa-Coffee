@@ -697,7 +697,7 @@ async function cbSubmit(){
 
   var errEl=document.getElementById('cb-err');
   errEl.style.display='none';
-  if(!name||!email||!location||!date||!time){errEl.textContent='Please fill in your name, email, event date, start time, and location.';errEl.style.display='block';return;}
+  if(!name||!email||!location||!date||!time){var _m=[];if(!name)_m.push('your name');if(!email)_m.push('email');if(!date)_m.push('event date');if(!time)_m.push('start time');if(!location)_m.push('event location');errEl.textContent='Please fill in: '+_m.join(', ')+'.';errEl.style.display='block';return;}
   if(styleChoice==='Pour-Over Reserve'&&document.getElementById('cb-addon-latte').checked){errEl.textContent='The latte art printer needs the espresso bar. Choose Espresso Bar or Both, or remove the printer.';errEl.style.display='block';return;}
   if(cbTooMany()){errEl.innerHTML=document.getElementById('cb-guest-warn').innerHTML;errEl.style.display='block';document.getElementById('cb-guests').scrollIntoView({behavior:'smooth',block:'center'});return;}
   var agreedOverage=document.getElementById('cb-agree-overage').checked;

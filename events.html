@@ -297,7 +297,7 @@ function err(t){var e=$('rs-err');e.textContent=t;e.style.display='block';}
 window.evReservePay=async function(){
   $('rs-err').style.display='none';
   var f={fname:v('rs-fname'),lname:v('rs-lname'),company:v('rs-company'),email:v('rs-email'),phone:v('rs-phone'),date:v('rs-date'),time:v('rs-time'),guests:v('rs-guests'),loc:v('rs-location'),notes:v('rs-notes')};
-  if(!f.fname||!f.lname||!f.company||!f.email||!f.phone||!f.date||!f.time||!f.guests||!f.loc)return err('Please fill in every field marked *.');
+  if(!f.fname||!f.lname||!f.company||!f.email||!f.phone||!f.date||!f.time||!f.guests||!f.loc){var _m=[];[['fname','first name'],['lname','last name'],['company','company'],['email','email'],['phone','phone'],['date','event date'],['time','start time'],['guests','guests'],['loc','venue address']].forEach(function(x){if(!f[x[0]])_m.push(x[1]);});return err('Please fill in: '+_m.join(', ')+'.');};
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))return err('Please enter a valid email address.');
   var d=daysOut();if(d!==null&&d<8){err('');$('rs-err').innerHTML='Your event is less than 8 days away, so it can\'t be reserved online. <a onclick="evPick(\'Hosted Coffee Bar\')" style="color:#b3261e;font-weight:700;text-decoration:underline;cursor:pointer">Request a quote</a> and we\'ll reply the same day.';return;}
   if(!$('rs-agree').checked)return err('Please agree to the Kahoa Coffee LLC event terms to continue.');
