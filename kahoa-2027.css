@@ -14,3 +14,5 @@
 .k27 .k7-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.k27 .k7-burger.open span:nth-child(2){opacity:0}.k27 .k7-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .k27 .k7-hcta{height:44px;padding:0 20px;border-radius:999px;background:#D4A843;color:#1C0E06;font:600 14px Montserrat,sans-serif;display:flex;align-items:center;text-decoration:none;border:0;cursor:pointer}
 @media(max-width:640px){.k27 .k7-headin{height:64px}.k27 .k7-logo img{height:34px}.k27 .k7-cartpill{display:none}.k27 .k7-hcta{height:40px;padding:0 14px;font-size:13px}}
+
+.k27 .k7-wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
