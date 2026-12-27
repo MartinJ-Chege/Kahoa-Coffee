@@ -210,3 +210,46 @@ if __name__ == '__main__':
         build_post(p, [o for o in posts if o is not p])
     build_index(); build_feed(); build_sitemap()
     print('built', len(posts), 'post(s)')
+
+
+# ── "From the blog" rows on main site pages (refreshed on every blog build) ──
+def site_rows():
+    def lane(p):
+        c = p.get('cta')
+        return 'cart' if c == 'cart' else 'brand' if c == 'brand' else 'coffee'
+    def card(p):
+        img = p['card_image']; pos = p.get('card_position', 'center')
+        return ('<a href="/blog/%s.html" style="display:block;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:#1C0E06;box-shadow:0 10px 30px rgba(28,14,6,.08)">'
+                '<img src="%s" alt="%s" loading="lazy" style="display:block;width:100%%;aspect-ratio:16 / 10;object-fit:cover;object-position:%s">'
+                '<span style="display:block;padding:18px 20px 22px"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8b1a1a;margin-bottom:8px">%s</span>'
+                '<span class="k7-serif" style="display:block;font-size:24px;line-height:1.15;font-weight:600">%s</span>'
+                '<span style="display:block;margin-top:10px;font-size:14px;font-weight:600;color:#5E4630">Read the story &rarr;</span></span></a>'
+                ) % (p['slug'], attr(img), attr(p.get('card_alt', '')), attr(pos), esc(p['category']), esc(p['title']))
+    def section(items, title, cols):
+        grid = 'display: grid; grid-template-columns: repeat(%d, minmax(0px, 1fr)); gap: 22px; margin-top: 28px;' % cols
+        return ('<section class="k7-rv" style="padding: 80px 0px; background: rgb(247, 241, 230);"><div class="k7-wrap">'
+                '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">'
+                '<div><p style="color: rgb(139, 26, 26); margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;">From the blog</p>'
+                '<h2 class="k7-serif" style="margin: 0px; font-size: 44px; line-height: 1.05; font-weight: 600;">%s</h2></div>'
+                '<a href="/blog.html" style="font-weight:600;color:#1C0E06;text-decoration:underline;text-underline-offset:4px">All stories &rarr;</a></div>'
+                '<div style="%s">%s</div></div></section>') % (title, grid, ''.join(card(p) for p in items))
+    newest = {}
+    for p in posts:  # already newest first
+        newest.setdefault(lane(p), []).append(p)
+    rows = {
+        'index.html': section([newest[k][0] for k in ('coffee', 'cart', 'brand') if newest.get(k)], 'Stories from the farm and the cart', 3),
+        'coffee-cart.html': section(newest.get('cart', [])[:2], 'Planning guides for your event', 2),
+        'events.html': section(newest.get('brand', [])[:2], 'Brand activation playbooks', 2),
+    }
+    for page, html_ in rows.items():
+        path = os.path.join(ROOT, page)
+        if not os.path.exists(path): continue
+        s = open(path, encoding='utf-8').read()
+        a, b = '<!-- BLOG-ROW-START -->', '<!-- BLOG-ROW-END -->'
+        if a in s and b in s:
+            s = s[:s.index(a) + len(a)] + html_ + s[s.index(b):]
+            open(path, 'w', encoding='utf-8').write(s)
+            print('blog row ->', page)
+
+
+site_rows()
