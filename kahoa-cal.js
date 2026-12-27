@@ -56,6 +56,14 @@
         var x = s === 'soon' && opts && opts.soonMsg ? ['#b3261e', opts.soonMsg] : (MSG[s] || MSG.none);
         m.style.color = (opts && opts.okColor && x[0] === '#2a7a3b') ? opts.okColor : x[0];
         m.textContent = x[1];
+        if ((s === 'soon' || s === 'full' || s === 'closed') && opts && opts.quote) {
+          var a = document.createElement('a');
+          a.textContent = ' ' + (opts.quote.text || 'Request a quote \u2192');
+          a.href = opts.quote.href || '#';
+          a.style.cssText = 'color:inherit;text-decoration:underline;font-weight:700;cursor:pointer;white-space:nowrap';
+          if (opts.quote.onclick) a.addEventListener('click', function (e) { e.preventDefault(); opts.quote.onclick(); });
+          m.appendChild(a);
+        }
         el.dataset.calStatus = s;
       });
     }

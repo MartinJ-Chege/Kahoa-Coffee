@@ -9,7 +9,7 @@
 <link rel=apple-touch-icon href=/kahoalogo.png>
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500;600;700&display=swap" media=print onload="this.media='all'"><noscript><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500;600;700&display=swap"></noscript>
 <script src=https://web.squarecdn.com/v1/square.js defer></script>
-<script src=/kahoa-cal.js defer></script>
+<script src=/kahoa-cal.js?v=2 defer></script>
 <style>
 html{scroll-behavior:smooth;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -544,7 +544,7 @@ window.addEventListener('load',function(){
   cbRestoreDraft();
   try{var _pk=(location.search.match(/[?&]pkg=(break|essentials|premium|full)\b/)||[])[1];if(_pk)cbSelectPkg(_pk);}catch(e){}
   cbCalc();
-  if(window.KahoaCal)KahoaCal.attach('cb-date',{leadDays:2,soonMsg:'This date is less than 48 hours away, so we can\'t book it online. Request a quote at kahoa.shop/coffee-cart.html or email info@kahoa.shop and we\'ll check if a barista is free.'});(function(){var e=document.getElementById('cb-date');if(e){e.addEventListener('change',cbCalc);e.addEventListener('input',cbCalc);}})();
+  if(window.KahoaCal)KahoaCal.attach('cb-date',{leadDays:2,soonMsg:'This date is less than 48 hours away, so we can\'t book it online. Send us a quote request and we\'ll check if a barista is free.',quote:{href:'/coffee-cart.html#cc-inquire'}});(function(){var e=document.getElementById('cb-date');if(e){e.addEventListener('change',cbCalc);e.addEventListener('input',cbCalc);}})();
 });
 async function cbSubmit(){
   if(!cbSelectedPkg){
@@ -570,7 +570,7 @@ async function cbSubmit(){
   if(cbTooMany()){errEl.innerHTML=document.getElementById('cb-guest-warn').innerHTML;errEl.style.display='block';document.getElementById('cb-guests').scrollIntoView({behavior:'smooth',block:'center'});return;}
   var agreedOverage=document.getElementById('cb-agree-overage').checked;
   if(!agreedOverage){errEl.textContent='Please tick the box about extra time and extra guests to continue.';errEl.style.display='block';return;}
-  var _dOut=cbDaysOut();if(_dOut!==null&&_dOut<2){errEl.textContent='This date is less than 48 hours away, so we can\'t book it online. Request a quote or email info@kahoa.shop and we\'ll check if a barista is free.';errEl.style.display='block';return;}
+  var _dOut=cbDaysOut();if(_dOut!==null&&_dOut<2){errEl.innerHTML='This date is less than 48 hours away, so we can\'t book it online. <a href="/coffee-cart.html#cc-inquire" style="color:var(--gold);font-weight:700;">Request a quote</a> and we\'ll check if a barista is free.';errEl.style.display='block';return;}
   if(cbShort()&&document.querySelector('input[name=cb-paytype]:checked').value==='deposit'){cbCalc();}
   var signedRec=cbSignedRecord();
   if(!signedRec){cbGoSign();return;}

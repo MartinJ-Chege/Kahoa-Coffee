@@ -2,7 +2,7 @@
 <!doctype html><html lang=en><head><meta charset=UTF-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <script src=https://web.squarecdn.com/v1/square.js defer></script>
-<script src=/kahoa-cal.js defer></script>
+<script src=/kahoa-cal.js?v=2 defer></script>
 <title>Brand Activation Coffee Bar Austin &amp; San Antonio | SXSW, ACL</title>
 <meta name="description" content="Experiential marketing coffee bar for Austin and San Antonio, built around your brand for SXSW, ACL, F1 at COTA, launches and corporate events. Get a quote.">
 <link rel=canonical href="https://kahoa.shop/events.html">
@@ -342,7 +342,7 @@ async function initCard(){
 var calAttached=false;
 window.evReserveOpen=function(){
   var s=$('ev-reserve');s.style.display='block';render();s.scrollIntoView({behavior:'smooth'});initCard();
-  if(!calAttached&&window.KahoaCal){calAttached=true;KahoaCal.attach('rs-date',{leadDays:8,soonMsg:'This date is too close to reserve online. Request a quote below and we\'ll reply the same day with full-payment pricing.'});}
+  if(!calAttached&&window.KahoaCal){calAttached=true;KahoaCal.attach('rs-date',{leadDays:8,soonMsg:'This date is too close to reserve online. Send us a quote request and we\'ll reply the same day with full-payment pricing.',quote:{onclick:function(){evPick('Hosted Coffee Bar')}}});}
   try{if(typeof kahoaTrack==='function')kahoaTrack('begin_checkout',{item_name:'events-hosted-deposit'});}catch(e){}
 };
 ['rs-date','rs-guests','rs-cups','rs-cups-qty'].forEach(function(i){document.addEventListener('DOMContentLoaded',function(){var el=$(i);if(el){el.addEventListener('input',render);el.addEventListener('change',render);}});});
@@ -353,7 +353,7 @@ window.evReservePay=async function(){
   var f={fname:v('rs-fname'),lname:v('rs-lname'),company:v('rs-company'),email:v('rs-email'),phone:v('rs-phone'),date:v('rs-date'),time:v('rs-time'),guests:v('rs-guests'),loc:v('rs-location'),notes:v('rs-notes')};
   if(!f.fname||!f.lname||!f.company||!f.email||!f.phone||!f.date||!f.time||!f.guests||!f.loc)return err('Please fill in every field marked *.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))return err('Please enter a valid email address.');
-  var d=daysOut();if(d!==null&&d<8)return err('Your event is less than 8 days away, so it can\'t be reserved online. Request a quote below and we\'ll reply the same day.');
+  var d=daysOut();if(d!==null&&d<8){err('');$('rs-err').innerHTML='Your event is less than 8 days away, so it can\'t be reserved online. <a onclick="evPick(\'Hosted Coffee Bar\')" style="color:#b3261e;font-weight:700;text-decoration:underline;cursor:pointer">Request a quote</a> and we\'ll reply the same day.';return;}
   if(!$('rs-agree').checked)return err('Please agree to the Kahoa Coffee LLC event terms to continue.');
   if(!card){await initCard();if(!card)return err('The payment form is still loading. Please try again in a moment.');}
   var c=calc(),btn=$('rs-pay');btn.disabled=true;btn.textContent='Checking your date...';
