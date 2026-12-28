@@ -137,6 +137,7 @@ h1{font-family:'Merriweather',serif;font-weight:900;color:var(--green);text-alig
 </style>
 <style id="k7-hgoal-css">.k27 .k7-hfloat.k7-hgoal{left:0!important;bottom:auto!important}</style>
 <style id="k7-hbag-css">.k27 .k7-hbagwrap::before{content:"";position:absolute;left:-10%;right:-10%;top:-12%;bottom:8%;background:radial-gradient(circle at 50% 45%,rgba(232,199,106,.42),rgba(232,199,106,0) 62%);pointer-events:none}.k27 .k7-hbagwrap img{position:relative;z-index:1;box-shadow:0 34px 60px -22px rgba(0,0,0,.6),0 0 0 2px rgba(232,199,106,.55);animation:k7bagfloat 6s ease-in-out infinite;transition:transform .5s ease}.k27 .k7-hbagwrap:hover img{animation-play-state:paused;transform:translateY(-6px) scale(1.015)}.k27 .k7-hbagwrap .k7-hgoal{z-index:1}.k27 .k7-hbag-tag{position:absolute;top:18px;left:18px;z-index:2;background:#8b1a1a;color:#fff;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:k7bagfloat 6s ease-in-out infinite}@keyframes k7bagfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@media (prefers-reduced-motion:reduce){.k27 .k7-hbagwrap img,.k27 .k7-hbag-tag{animation:none}}</style>
+<style id="hb-buy-css">.k27 .hb-buy{display:flex;flex-direction:column;gap:12px;max-width:520px}.k27 .hb-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.k27 .hb-g{display:flex;gap:6px;flex:1 1 220px}.k27 .hb-g button{flex:1;min-height:48px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 14px Montserrat,sans-serif;cursor:pointer;opacity:.75}.k27 .hb-g button[aria-pressed="true"]{opacity:1;background:#c9a227;border-color:#c9a227;color:#1b1b1b}.k27 .hb-q{display:flex;align-items:center;gap:4px;border:1.5px solid currentColor;border-radius:999px;padding:4px;min-height:48px}.k27 .hb-q button{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:inherit;font:700 20px/1 Montserrat,sans-serif;cursor:pointer}.k27 .hb-q span{min-width:26px;text-align:center;font-weight:700}.k27 .hb-go{width:100%;justify-content:center}.k27 .hb-note{margin:0;font-size:13px;opacity:.85}.k27 .hb-card h3{margin:0 0 4px;font-size:32px;font-weight:600;color:#1d4f2e}.k27 .hb-card img{width:100%;border-radius:16px;display:block;margin:6px 0 4px}.k27 .hb-card .hb-g button[aria-pressed="false"]{color:#1d4f2e}</style>
 </head>
 <body>
 
@@ -184,5 +185,27 @@ rb.onclick=function(){
 })();
 </script>
 <script src="/kahoa-nav.js?v=2" defer></script>
+<script id="hb-launch-js">(function(){
+if(!(Date.now()>=Date.UTC(2027,2,4,0,0,0)||/[?&]harambee=live/.test(location.search)))return;
+var NAME="Harambee Bag · Kahoa × Welcome Table",PRICE=24;
+function box(card){return '<div class="hb-buy">'+(card?'<h3 class="k7-serif">Get your Harambee Bag</h3><img src="/harambee-bag-sm.webp" alt="The Harambee Bag, front and back" width="720" height="658">':'')+
+ '<div class="hb-row"><div class="hb-g" role="group" aria-label="Grind"><button type="button" data-g="whole" aria-pressed="true">Whole bean</button><button type="button" data-g="ground" aria-pressed="false">Ground</button></div>'+
+ '<div class="hb-q" aria-label="Quantity"><button type="button" data-d="-1" aria-label="One fewer">&minus;</button><span>1</span><button type="button" data-d="1" aria-label="One more">+</button></div></div>'+
+ '<button type="button" class="k7-btn hb-go" style="background:'+(card?'#8b1a1a;color:#fff':'#c9a227;color:#1b1b1b')+'">Buy now &middot; $24</button>'+
+ '<p class="hb-note">12 oz, medium roast. Free delivery in Austin. $5 from every bag goes to CDF Freedom Schools&reg; Austin.</p></div>'}
+function wire(el){var g='whole',q=1,sp=el.querySelector('.hb-q span'),go=el.querySelector('.hb-go');
+ [].forEach.call(el.querySelectorAll('.hb-g button'),function(b){b.onclick=function(){g=b.getAttribute('data-g');[].forEach.call(el.querySelectorAll('.hb-g button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}});
+ [].forEach.call(el.querySelectorAll('.hb-q button'),function(b){b.onclick=function(){q=Math.max(1,Math.min(20,q+(+b.getAttribute('data-d'))));sp.textContent=q;go.innerHTML='Buy now &middot; $'+(PRICE*q)}});
+ go.onclick=function(){var items=[];try{items=JSON.parse(localStorage.getItem('kahoa_cart_v1'))||[]}catch(e){}
+  var ex=items.filter(function(i){return i.productKey==='harambee'&&i.grind===g})[0];
+  if(ex)ex.qty+=q;else items.push({productKey:'harambee',productName:NAME,grind:g,grindLabel:g==='whole'?'Whole Bean':'Ground',unitPrice:PRICE,qty:q});
+  try{localStorage.setItem('kahoa_cart_v1',JSON.stringify(items))}catch(e){}location.href='/shop.html#cart'}}
+var lf=document.getElementById('lform'),dn=document.getElementById('done');
+if(lf){var d=document.createElement('div');d.id='hb-buy-hero';d.innerHTML=box(false);lf.parentNode.insertBefore(d,lf);lf.style.display='none';if(dn)dn.style.display='none';wire(d)}
+var rs=document.getElementById('rsvp');if(rs){var c=document.createElement('div');c.className='hb-card';c.id='hb-buy-card';c.innerHTML=box(true);rs.parentNode.insertBefore(c,rs);rs.style.display='none';wire(c)}
+var tag=document.querySelector('.k7-hbag-tag');if(tag)tag.textContent='On sale now';
+var ln=document.querySelector('.k7-hbag-launch');if(ln)ln.innerHTML='<strong style="color: rgb(229, 197, 90);">The Harambee Bag is on sale now.</strong> Get yours below.';
+[].forEach.call(document.querySelectorAll('details'),function(dt){var sm=dt.querySelector('summary');if(sm&&/When can I buy the Harambee Bag/.test(sm.textContent)){var pp=dt.querySelector('p');if(pp)pp.textContent='It is on sale now: right here on this page or in the Kahoa shop.'}});
+})();</script>
 </body>
 </html>
