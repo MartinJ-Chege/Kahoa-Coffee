@@ -63,7 +63,7 @@ function render(){
     return '<div class="pcard'+(p.id===focus?' hl':'')+'" id="p-'+p.id+'"><h3>'+esc(p.business)+' <span class="pill '+s[0]+'">'+s[1]+'</span></h3>'+(p.admin_note?window.k7NotesHtml(p.id,p.admin_note):'')+
     '<div class="meta">'+esc(p.biz_type||'')+' · applied '+new Date(p.created_at).toLocaleDateString()+'<br>'+esc(p.contact)+' · <a href="mailto:'+esc(p.email)+'">'+esc(p.email)+'</a> · <a href="tel:'+esc(p.phone)+'">'+esc(p.phone)+'</a><br>'+esc([p.address,p.city,p.state,p.zip].filter(Boolean).join(', '))+'<br>'+
     'Wants: '+[p.wants_kegs?'kegs ('+esc(p.est_kegs||'?')+')':'',p.wants_kegerator?'a kegerator':'',p.wants_beans?'beans ('+esc(p.est_lbs||'?')+')':''].filter(Boolean).join(', ')+(p.resale_cert?'<br>Resale certificate: '+esc(p.resale_cert):'')+(p.notes?'<br>Note: '+esc(p.notes):'')+'<br>'+
-    'Agreement: '+(p.signed?'signed by '+esc(p.signed_name)+(p.signed_title?', '+esc(p.signed_title):'')+' on '+new Date(p.signed_at).toLocaleDateString():'not signed')+' · Card: '+(p.card?esc(p.card)+(p.autopay?' (autopay on)':' (autopay off)'):'none')+' · Keg deposits: '+p.keg_dep_held+' · Kegerator: '+(p.kegerator_dep?'requested':'no')+(p.first_delivery?' · First delivery '+ld(p.first_delivery):'')+(p.notice_end?'<br><b style="color:var(--warn)">Gave notice, ends '+ld(p.notice_end)+'</b>':'')+(sd?'<br>Standing order: '+esc(JSON.stringify(sd.items.cold||0))+' cold / '+(sd.items.nitro||0)+' nitro'+((sd.items.beans||[]).length?' + beans':'')+', '+sd.freq+', next '+ld(sd.next_date):'')+'</div>'+
+    'Agreement: '+(p.signed?'signed by '+esc(p.signed_name)+(p.signed_title?', '+esc(p.signed_title):'')+' on '+new Date(p.signed_at).toLocaleDateString():p.signed_name?'<b style="color:var(--warn)">needs to sign the updated version</b> (last signed by '+esc(p.signed_name)+')':'not signed')+' · Card: '+(p.card?esc(p.card)+(p.autopay?' (autopay on)':' (autopay off)'):'none')+' · Keg deposits: '+p.keg_dep_held+' · Kegerator: '+(p.kegerator_dep?'requested':'no')+(p.first_delivery?' · First delivery '+ld(p.first_delivery):'')+(p.notice_end?'<br><b style="color:var(--warn)">Gave notice, ends '+ld(p.notice_end)+'</b>':'')+(sd?'<br>Standing order: '+esc(JSON.stringify(sd.items.cold||0))+' cold / '+(sd.items.nitro||0)+' nitro'+((sd.items.beans||[]).length?' + beans':'')+', '+sd.freq+', next '+ld(sd.next_date):'')+'</div>'+
     '<div class="acts">'+(p.status==='pending'?'<button class="btn small" data-a="approve" data-id="'+p.id+'">Approve &amp; email sign-in link</button><button class="btn small line" data-a="decline" data-id="'+p.id+'">Decline</button>':
      '<label>Terms <select data-terms="'+p.id+'"><option value="prepaid"'+(p.terms==='prepaid'?' selected':'')+'>Prepaid</option><option value="net15"'+(p.terms==='net15'?' selected':'')+'>Net 15</option><option value="net30"'+(p.terms==='net30'?' selected':'')+'>Net 30</option></select></label>'+
      '<label><input type="checkbox" data-tax="'+p.id+'"'+(p.tax_exempt?' checked':'')+'> Tax exempt</label><label><input type="checkbox" data-keg="'+p.id+'"'+(p.kegerator_out?' checked':'')+'> Kegerator installed</label>'+
@@ -139,8 +139,8 @@ window.k7ServiceRender=function(D){try{prev&&prev(D)}catch(e){}var A=window.k7Ad
     fill(true);inf.textContent=info(p.equip);
     sel.addEventListener('change',function(){fill(false)});
     btn.addEventListener('click',function(){var k=sel.value,lv=li.value.trim(),dv=di.value.trim();
-      if(!confirm('Set '+p.business+' to '+EQ[k][0]+' at $'+(lv||d(EQ[k][1]))+'/mo with a $'+(dv||d(EQ[k][2]))+' deposit? Their agreement and order prices will use this.'))return;
-      btn.disabled=true;A.call({action:'equipment',partner_id:p.id,equip:k,lease_c:lv===''?'':Math.round(Number(lv)*100),kdep_c:dv===''?'':Math.round(Number(dv)*100)}).then(function(r){btn.disabled=false;if(!r||!r.ok){A.note((r&&r.error)||'Could not save.');return}A.note('Kegerator option saved for '+p.business+'.',true);A.load()}).catch(function(){btn.disabled=false;A.note('Could not reach the server.')})});
+      if(!confirm('Set '+p.business+' to '+EQ[k][0]+' at $'+(lv||d(EQ[k][1]))+'/mo with a $'+(dv||d(EQ[k][2]))+' deposit? Their agreement and order prices will use this.'+(p.signed?' They have already signed, so they will need to sign again and will get an email asking them to.':'')))return;
+      btn.disabled=true;A.call({action:'equipment',partner_id:p.id,equip:k,lease_c:lv===''?'':Math.round(Number(lv)*100),kdep_c:dv===''?'':Math.round(Number(dv)*100)}).then(function(r){btn.disabled=false;if(!r||!r.ok){A.note((r&&r.error)||'Could not save.');return}A.note('Kegerator option saved for '+p.business+'.'+(r.resign?' They were emailed to sign the updated agreement.':''),true);A.load()}).catch(function(){btn.disabled=false;A.note('Could not reach the server.')})});
     var acts=card.querySelector('.acts');if(acts&&acts.nextSibling)card.insertBefore(row,acts.nextSibling);else card.appendChild(row)});
 };
 })();</script>
@@ -158,6 +158,20 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   A.call({action:'list'}).then(function(r){var p=r&&r.partners&&r.partners.find(function(x){return x.id===id});if(!p){A.note('Could not load the notes. Please refresh.');return}
     var L=lines(p.admin_note);if(L[i]===undefined){A.load();return}L.splice(i,1);b.disabled=true;
     return A.call({action:'note',partner_id:id,note:L.join('\n')}).then(function(r2){if(!r2||!r2.ok){b.disabled=false;A.note((r2&&r2.error)||'Could not delete.');return}A.note('Note deleted.',true);A.load()})}).catch(function(){A.note('Could not reach the server.')})});
+})();</script>
+<script id="k7-contract-admin-js">(function(){
+function k7PrintCopy(w,title,text){var e=function(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+e(title)+'</title><style>body{font:15px/1.55 Georgia,serif;color:#222;max-width:760px;margin:32px auto;padding:0 20px}pre{white-space:pre-wrap;font:inherit}button{font:600 14px sans-serif;padding:10px 18px;border-radius:8px;border:0;background:#2b1a0e;color:#fff;cursor:pointer;margin:0 8px 18px 0}@media print{button,.np{display:none}}</style></head><body><div class="np"><button onclick="window.print()">Print or save as PDF</button></div>'+text+'</body></html>');w.document.close()}
+var prev=window.k7ServiceRender;
+window.k7ServiceRender=function(D){try{prev&&prev(D)}catch(e){}var A=window.k7Admin;if(!A||!D||!D.partners)return;
+  D.partners.forEach(function(p){if(!p.signed_name)return;var card=document.getElementById('p-'+p.id);if(!card||card.querySelector('.k7-copies'))return;var acts=card.querySelector('.acts');if(!acts)return;
+    var b=document.createElement('button');b.type='button';b.className='btn small line k7-copies';b.textContent='Signed copies';acts.appendChild(b);
+    b.addEventListener('click',function(){var w=window.open('','_blank');if(!w){A.note('Please allow pop-ups to view the signed copy.');return}w.document.write('Loading…');
+      A.call({action:'contracts',partner_id:p.id}).then(function(r){if(!r||!r.ok){w.close();A.note((r&&r.error)||'Could not load the signed copies.');return}
+        if(!r.contracts.length){w.close();A.note('No saved signed copy yet for '+p.business+'.');return}
+        var e=function(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+        var h=r.contracts.map(function(c,i){return (i?'<hr style="margin:40px 0;page-break-before:always">':'')+'<p class="np" style="font:600 13px sans-serif;color:#8a5528">'+(i===0?(r.signed?'Current signed copy':'Last signed copy (they need to sign the updated version)'):'Earlier signed copy')+' · signed '+new Date(c.signed_at).toLocaleString()+'</p><pre>'+e(c.text)+'</pre>'}).join('');
+        k7PrintCopy(w,'Signed partner agreement - '+r.business,h)}).catch(function(){w.close();A.note('Could not reach the server.')})})});
+};
 })();</script>
 </body>
 </html>

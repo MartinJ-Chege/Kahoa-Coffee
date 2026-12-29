@@ -406,5 +406,17 @@ window.k7CareRender=function(){try{prev&&prev()}catch(e){}
   if(t)t.textContent='('+terms(e)+' Want a different kegerator? Text (512) 956-4807.)';
 };
 })();</script>
+<script id="k7-contract-js">(function(){
+function k7PrintCopy(w,title,text){var e=function(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+e(title)+'</title><style>body{font:15px/1.55 Georgia,serif;color:#222;max-width:760px;margin:32px auto;padding:0 20px}pre{white-space:pre-wrap;font:inherit}button{font:600 14px sans-serif;padding:10px 18px;border-radius:8px;border:0;background:#2b1a0e;color:#fff;cursor:pointer;margin:0 8px 18px 0}@media print{button,.np{display:none}}</style></head><body><div class="np"><button onclick="window.print()">Print or save as PDF</button></div>'+text+'</body></html>');w.document.close()}
+var prev=window.k7CareRender;
+window.k7CareRender=function(){try{prev&&prev()}catch(e){}
+  var P=window.k7P,D=P&&P.D&&P.D();if(!D||!D.partner)return;var p=D.partner,box=document.getElementById('signed-box'),sec=document.querySelector('section[data-v="agreement"]');if(!sec)return;
+  var n=document.getElementById('k7-resign');if(D.resign&&!p.signed){if(!n){n=document.createElement('div');n.id='k7-resign';n.className='msg err';n.style.marginBottom='14px';sec.insertBefore(n,sec.firstChild)}n.textContent='Your kegerator terms changed, so the agreement below has been updated. Please review it and sign again before your next order.';var ol=document.getElementById('order-locked');if(ol)ol.innerHTML='Please <a href="#" data-goto="agreement">sign the updated partner agreement</a> before your next order.'}else if(n)n.remove();
+  if(p.signed&&D.signed_copy&&box){var at=document.getElementById('agree-text');if(at){at.innerHTML='';var pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:inherit;margin:0';pre.textContent=D.signed_copy;at.appendChild(pre)}
+    box.textContent='Signed by '+p.signed_name+' on '+new Date(p.signed_at).toLocaleString()+' (version '+p.agreement_ver+'). This is the exact copy you signed. ';
+    var b=document.createElement('button');b.type='button';b.className='btn small line';b.textContent='Print or save a copy';b.style.marginLeft='6px';
+    b.addEventListener('click',function(){var w=window.open('','_blank');if(!w){alert('Please allow pop-ups to print your copy.');return}var t=D.signed_copy.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});k7PrintCopy(w,'Kahoa partner agreement - '+p.business,'<pre>'+t+'</pre>')});box.appendChild(b)}
+};
+})();</script>
 </body>
 </html>
