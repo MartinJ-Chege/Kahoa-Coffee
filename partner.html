@@ -10,7 +10,34 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/partner.css?v=1">
 <script src="https://web.squarecdn.com/v1/square.js" defer></script>
-</head>
+<style id="k7c-css">
+.k7c-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+@media(max-width:760px){.k7c-grid{grid-template-columns:1fr 1fr}}
+.k7c-grid button{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;font:inherit;color:var(--text);min-height:86px}
+.k7c-grid button b{display:block;font-size:14px;line-height:1.3;color:var(--coffee-dark)}
+.k7c-grid button small{display:block;font-size:12px;line-height:1.35;color:var(--text-light);margin-top:4px}
+.k7c-grid button:hover,.k7c-grid button.on{border-color:var(--coffee-dark);background:#fffaf1}
+.k7c-grid button[data-care="repair"],.k7c-grid button[data-care="rush"]{border-color:#e7c27a;background:#fffaf0}
+.k7c-form{background:#fff;border:1.5px solid var(--coffee-dark);border-radius:12px;padding:18px;margin:6px 0 10px}
+.k7c-form h4{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;margin:0 0 10px;color:var(--coffee-dark)}
+.k7c-pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.k7c-pills label{border:1.5px solid var(--line);border-radius:20px;padding:7px 12px;font-size:13px;cursor:pointer;background:#fff}
+.k7c-pills input{position:absolute;opacity:0;pointer-events:none}
+.k7c-pills label:has(input:checked){border-color:var(--coffee-dark);background:var(--coffee-dark);color:var(--gold)}
+.k7c-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.k7c-row2{grid-template-columns:1fr}}
+.k7c-form textarea{width:100%;min-height:84px;font:inherit;font-size:15px;padding:10px;border:1px solid #d6c6ac;border-radius:6px;margin-top:6px;resize:vertical}
+.k7c-kegs{display:grid;gap:8px;margin-bottom:12px}
+.k7c-keg{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.k7c-sum{background:var(--cream);border-radius:8px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.k7c-sum div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.k7c-sum .t{font-weight:700;border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.k7c-req{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;background:#fff}
+.k7c-req .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.k7c-req b{font-size:14.5px}.k7c-req p{margin:4px 0 0;font-size:13px;color:var(--text-mid)}
+.k7c-clean{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--cream);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14px}
+.k7c-clean.due{background:#fbf0d8}
+.k7-help-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--cream);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:14px}
+</style></head>
 <body>
 <header class="pt-top">
   <a class="logo" href="/"><img src="/kahoa-logo-transparent.png" alt="Kahoa Coffee" width="140" height="34"></a>
@@ -38,6 +65,7 @@
     <button data-t="home" class="on">Overview</button>
     <button data-t="order">Place an order</button>
     <button data-t="orders">Orders</button>
+    <button data-t="care">Help &amp; service</button>
     <button data-t="agreement">Agreement</button>
     <button data-t="account">Payment &amp; account</button>
   </nav>
@@ -57,10 +85,10 @@
       <div>
         <h3>Kifaru kegs</h3>
         <div class="items">
-          <div class="item"><div class="d"><b>Kifaru Spice Cold Brew</b><small>5-gallon keg · about 80 twelve-ounce servings · <span data-p="cold"></span></small></div><div class="qty" data-k="cold"><button type="button" data-d="-1" aria-label="Less">−</button><span>0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
+          <div class="item"><div class="d"><b>Kifaru Spice Cold Brew</b><small>5-gallon keg · about 80 eight-ounce servings · <span data-p="cold"></span></small></div><div class="qty" data-k="cold"><button type="button" data-d="-1" aria-label="Less">−</button><span>0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
           <div class="item"><div class="d"><b>Kifaru Spice Nitro</b><small>5-gallon keg · about 64 servings · <span data-p="nitro"></span></small></div><div class="qty" data-k="nitro"><button type="button" data-d="-1" aria-label="Less">−</button><span>0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
         </div>
-        <label class="chk" id="kegerator-row" style="margin-top:12px"><input type="checkbox" id="o-kegerator"> <span>Install a Kahoa kegerator with this order <span class="muted">(no equipment deposit; $50/mo lease, waived at 2+ kegs a month; we handle all maintenance)</span></span></label>
+        <label class="chk" id="kegerator-row" style="margin-top:12px"><input type="checkbox" id="o-kegerator"> <span>Install a Kahoa kegerator with this order <span class="muted" id="k7-keg-terms">(Refurbished kegerator: $50 a month, no deposit, no minimum. Brand-new units: refundable deposit and a 12-month minimum. Lease waived at 2+ kegs a month. We handle all maintenance.)</span></span></label>
         <h3 style="margin-top:26px">Coffee beans <span class="muted" style="font-family:Montserrat;font-size:13px">5 lb cases · <span id="tier-text"></span></span></h3>
         <div class="items" id="beans"></div>
         <button type="button" class="btn small line" id="add-bean" style="margin-top:10px">+ Add a coffee</button>
@@ -150,6 +178,23 @@
       </div>
     </div>
   </section>
+<!-- HELP & SERVICE -->
+  <section data-v="care" class="hide" id="k7c">
+    <h3>Help &amp; service</h3>
+    <p class="muted" style="margin-top:-4px">Something not right, running low, or planning ahead? Tell us here and we take it from there. Need us right now? Call or text <a href="tel:+15129564807">(512) 956-4807</a>.</p>
+    <div id="k7c-clean"></div>
+    <div class="k7c-grid" id="k7c-grid">
+      <button type="button" data-care="repair"><b>Report a kegerator problem</b><small>Not cold, foamy, not pouring, leaking</small></button>
+      <button type="button" data-care="rush"><b>Emergency keg delivery</b><small>Running out? Rush kegs on our next run · $25</small></button>
+      <button type="button" data-care="cleaning"><b>Book line cleaning</b><small>Clean lines, better taste · included</small></button>
+      <button type="button" data-care="pickup"><b>Empty keg pickup</b><small>Collect empties between deliveries</small></button>
+      <button type="button" data-care="training"><b>Staff training</b><small>Pouring, cleaning and serving Kifaru</small></button>
+      <button type="button" data-care="tap_loan"><b>Borrow a tap for an event</b><small>Serve Kifaru at your own event</small></button>
+    </div>
+    <div id="k7c-form" class="k7c-form hide"></div>
+    <h3 style="margin-top:30px">Your requests</h3>
+    <div id="k7c-list"><p class="muted">No requests yet.</p></div>
+  </section>
 </div></main>
 
 <div class="foot">Questions? <a href="mailto:info@kahoa.shop">info@kahoa.shop</a> · (512) 956-4807 · Kahoa Coffee LLC, Austin, Texas</div>
@@ -170,6 +215,7 @@ function longDate(d){return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',
 function tab(t){document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});document.querySelectorAll('[data-v]').forEach(function(s){s.classList.toggle('hide',s.dataset.v!==t)});if(t==='account')mountCard('card-el');if(t==='order')refreshQuote();history.replaceState(null,'','#'+t);window.scrollTo(0,0)}
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
 document.addEventListener('click',function(e){var g=e.target.closest('[data-goto]');if(g){e.preventDefault();tab(g.dataset.goto)}});
+window.k7P={S:function(){return S},D:function(){return D},post:function(a,b){return post(a,b)},tab:function(t){tab(t)},tokenize:function(e){return tokenize(e)},mount:function(e){return mountCard(e)},reload:function(){return load()},esc:esc,money:money,longDate:longDate};
 
 // ---- Square cards ----
 async function sqInit(){if(sq)return sq;for(var i=0;i<40&&!window.Square;i++)await new Promise(function(r){setTimeout(r,150)});if(!window.Square)throw new Error('Payment form could not load.');sq=await Square.payments(APP,LOC);return sq}
@@ -191,8 +237,8 @@ async function boot(){
 }
 async function load(first){
   var r=await post('me');if(!r.ok){if(!r.signin){show('signin');$('signin-why').textContent=r.error||'Please sign in.'}return}
-  D=r;render();show('app');$('signout').classList.remove('hide');
-  if(first){var h=(location.hash||'').slice(1);tab(['home','order','orders','agreement','account'].indexOf(h)>-1?h:(!D.partner.signed?'agreement':'home'))}
+  D=r;render();window.k7CareRender&&window.k7CareRender();show('app');$('signout').classList.remove('hide');
+  if(first){var h=(location.hash||'').slice(1);tab(['home','order','orders','care','agreement','account'].indexOf(h)>-1?h:(!D.partner.signed?'agreement':'home'))}
 }
 
 // ---- render ----
@@ -237,7 +283,7 @@ function render(){
   $('card-form-title').textContent=p.card?'Replace your card':'Save a card';
   $('card-form').classList.toggle('hide',!p.signed);
   if(!p.signed)$('card-now').innerHTML+='<p class="muted" style="margin:8px 0 0">Sign the partner agreement first, then save your card here.</p>';
-  $('acct-kv').innerHTML=[['Business',p.business],['Email',p.email],['Payment terms',p.terms_label],['Sales tax',p.tax_exempt?'Exempt (certificate on file)':'8.25% on kegs and lease'],['Keg deposits held',p.keg_dep_held+' keg'+(p.keg_dep_held===1?'':'s')],['Kegerator',p.kegerator_dep?'Set up':'None yet'],['Agreement',p.signed?'Signed, version '+p.agreement_ver:'Not signed yet']].map(function(k){return '<dt>'+k[0]+'</dt><dd>'+esc(k[1])+'</dd>'}).join('');
+  $('acct-kv').innerHTML=[['Business',p.business],['Email',p.email],['Payment terms',p.terms_label],['Sales tax',p.tax_exempt?'Exempt (certificate on file)':'8.25% on kegs and lease'],['Keg deposits held',p.keg_dep_held+' keg'+(p.keg_dep_held===1?'':'s')],['Kegerator',(p.kegerator_dep||p.kegerator_out)&&p.equip?p.equip.label+' · $'+(p.equip.lease/100)+'/mo'+(p.equip.dep?' · $'+(p.equip.dep/100)+' refundable deposit':'')+(p.equip.min_end?' · minimum term to '+p.equip.min_end:'')+' (lease waived at 2+ kegs a month)':'None yet'],['Agreement',p.signed?'Signed, version '+p.agreement_ver:'Not signed yet']].map(function(k){return '<dt>'+k[0]+'</dt><dd>'+esc(k[1])+'</dd>'}).join('');
   var f=$('prof');['contact','phone','address','city','state','zip'].forEach(function(k){if(document.activeElement!==f[k])f[k].value=p[k]||''});
   $('notice-box').innerHTML=p.notice_end?'<div class="msg ok">Notice received. Your agreement ends '+longDate(p.notice_end)+'.</div>':'<button class="btn small line" id="notice-btn" type="button">Give 2 weeks\' notice</button>';
   if(!p.notice_end)$('notice-btn').onclick=giveNotice;
@@ -298,5 +344,79 @@ function giveNotice(){var reason=prompt('We are sorry to see you go. Anything yo
 boot();
 })();
 </script>
+<script id="k7c-js">(function(){
+var P=window.k7P;if(!P)return;var $=function(i){return document.getElementById(i)},esc=P.esc,money=P.money;
+var CARE=null,KIND=null,rush={cold:0,nitro:0},qT=null;
+var ISS=[['not_cold','Not cold'],['foamy','Foamy or flat'],['no_pour','Not pouring'],['leak','Leaking'],['noise','Noisy or not running'],['other','Something else']];
+var SLOTS='<option value="any">Any time</option><option value="morning">Morning (8 to 12)</option><option value="afternoon">Afternoon (12 to 5)</option>';
+function today(){return new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'})}
+function addDays(d,n){var t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+function shortDate(d){return d?new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}):''}
+function dateField(lbl){return '<label class="f">'+lbl+'<input type="date" name="want_date" min="'+addDays(today(),1)+'" required></label>'}
+function slotField(lbl){return '<label class="f">'+(lbl||'Time of day')+'<select name="slot">'+SLOTS+'</select></label>'}
+function detailsField(lbl,ph){return '<label class="f">'+lbl+'<textarea name="details" maxlength="1000" placeholder="'+esc(ph||'')+'"></textarea></label>'}
+function strip(){var home=document.querySelector('[data-v="home"]');if(!home||document.getElementById('k7-help-strip'))return;var d=document.createElement('div');d.id='k7-help-strip';d.className='k7-help-strip';d.innerHTML='<span><b>Kegerator acting up or running low?</b> We are a tap away.</span><button type="button" class="btn small dark" data-goto="care">Help &amp; service</button>';home.insertBefore(d,home.firstChild)}
+window.k7CareRender=function(){var D=P.D();CARE=D&&D.care;strip();if(!CARE)return;renderClean();renderList()};
+function renderClean(){var el=$('k7c-clean'),D=P.D();if(!el)return;var has=D.partner&&(D.partner.kegerator_out||CARE.last_clean);if(!has){el.innerHTML='';el.className='';return}
+  var due=CARE.next_clean&&CARE.next_clean<=today();el.className='k7c-clean'+(due?' due':'');
+  el.innerHTML='<span>'+(CARE.last_clean?'Last line cleaning: <b>'+shortDate(CARE.last_clean)+'</b>. '+(due?'<b>A cleaning is due now.</b>':'Next one due around <b>'+shortDate(CARE.next_clean)+'</b>.'):'No line cleaning on record yet.')+'</span><button type="button" class="btn small line" data-care="cleaning">Book cleaning</button>'}
+var STL={new:['wait','Received'],scheduled:['ok','Scheduled'],done:['grey','Done'],cancelled:['grey','Cancelled']};
+function renderList(){var el=$('k7c-list');if(!el)return;var rs=CARE.requests||[];if(!rs.length){el.innerHTML='<p class="muted">No requests yet.</p>';return}
+  el.innerHTML=rs.map(function(r){var st=STL[r.status]||['grey',r.status],x=r.extra||{};
+    var when=r.status==='scheduled'&&r.sched_date?'Scheduled for '+shortDate(r.sched_date):r.kind==='rush'?'Rush delivery'+(r.order_num?' · order '+esc(r.order_num):''):r.want_date?'Requested for '+shortDate(r.want_date)+(r.slot_label?', '+esc(r.slot_label.toLowerCase()):''):'Sent '+new Date(r.created_at).toLocaleDateString();
+    var bits=[x.event?esc(x.event):'',x.kegs?x.kegs+' empty keg'+(x.kegs>1?'s':''):'',x.people?x.people+' '+(x.people>1?'people':'person'):'',r.details?esc(r.details):''].filter(Boolean).join(' · ');
+    return '<div class="k7c-req"><div class="top"><div><b>'+esc(r.label)+'</b><p>'+when+(bits?'<br>'+bits:'')+(r.sched_note?'<br><i>'+esc(r.sched_note)+'</i>':'')+'</p></div><span class="pill '+st[0]+'">'+(r.status==='scheduled'&&r.sched_date?'Scheduled':st[1])+'</span></div>'+
+      ((r.status==='new'||r.status==='scheduled')&&r.kind!=='rush'?'<button type="button" class="btn small line" style="margin-top:8px" data-care-cancel="'+r.id+'">Cancel request</button>':'')+'</div>'}).join('')}
+function open(kind){KIND=kind;document.querySelectorAll('#k7c-grid button').forEach(function(b){b.classList.toggle('on',b.dataset.care===kind)});var f=$('k7c-form'),D=P.D(),h='';
+  if(kind==='repair')h='<h4>Report a kegerator problem</h4><b style="font-size:13px">What is going on?</b><div class="k7c-pills">'+ISS.map(function(x,i){return '<label><input type="radio" name="issue" value="'+x[0]+'"'+(i===0?' checked':'')+'> '+x[1]+'</label>'}).join('')+'</div>'+detailsField('Tell us more (optional)','What you see, when it started, anything you tried')+slotField('Best time to reach you')+'<p class="muted" style="font-size:13px">We will call or text you to sort it out.</p>';
+  else if(kind==='rush')h='<h4>Emergency keg delivery</h4><p class="muted" style="margin-top:-6px;font-size:13.5px">Rush kegs on our next delivery run (planned for '+shortDate(CARE.rush_date)+'). We call to confirm the time. Rush delivery is $25.</p><div class="k7c-kegs"><div class="k7c-keg"><span><b>Kifaru Spice Cold Brew</b><br><small class="muted">5-gallon keg · '+money(D.prices.cold)+'</small></span><div class="qty" data-rk="cold"><button type="button" data-d="-1" aria-label="Less">−</button><span>0</span><button type="button" data-d="1" aria-label="More">+</button></div></div><div class="k7c-keg"><span><b>Kifaru Spice Nitro</b><br><small class="muted">5-gallon keg · '+money(D.prices.nitro)+'</small></span><div class="qty" data-rk="nitro"><button type="button" data-d="-1" aria-label="Less">−</button><span>0</span><button type="button" data-d="1" aria-label="More">+</button></div></div></div><div id="k7c-sum" class="k7c-sum"><span class="muted">Pick your kegs to see the total.</span></div>'+detailsField('Anything we should know? (optional)','Best time, back door, who to ask for')+payBox();
+  else if(kind==='cleaning')h='<h4>Book line cleaning</h4><p class="muted" style="margin-top:-6px;font-size:13.5px">Line cleaning is included with your Kahoa kegerator.</p><div class="k7c-row2">'+dateField('Preferred date')+slotField()+'</div>'+detailsField('Notes (optional)','Access, parking, who to ask for');
+  else if(kind==='pickup')h='<h4>Empty keg pickup</h4><div class="k7c-row2">'+dateField('Pickup date')+'<label class="f">Empty kegs<input type="number" name="kegs" min="1" max="20" value="1"></label></div>'+slotField()+detailsField('Notes (optional)','Where the empties are');
+  else if(kind==='training')h='<h4>Staff training</h4><p class="muted" style="margin-top:-6px;font-size:13.5px">We show your team how to pour, clean and serve Kifaru at its best.</p><div class="k7c-row2">'+dateField('Preferred date')+'<label class="f">How many people?<input type="number" name="people" min="1" max="50" value="2"></label></div>'+slotField()+detailsField('What should we cover? (optional)','New staff, nitro pours, cleaning');
+  else if(kind==='tap_loan')h='<h4>Borrow a tap for an event</h4><label class="f">Event name<input name="event" maxlength="160" required placeholder="Spring market, staff party, grand opening"></label><div class="k7c-row2">'+dateField('Event date')+'<label class="f">Expected guests<input name="guests" maxlength="20" placeholder="About 100"></label></div><label class="f">Event address<input name="where" maxlength="200" placeholder="Leave blank if it is at your business"></label>'+detailsField('Anything else? (optional)','Indoor or outdoor, power available, timing')+'<p class="muted" style="font-size:13px">We will confirm the details with you.</p>';
+  f.innerHTML='<form id="k7c-f" novalidate>'+h+'<div id="k7c-msg" class="msg"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="k7c-send" type="submit">'+(kind==='rush'?'Order emergency delivery':'Send to Kahoa')+'</button><button class="btn line" type="button" id="k7c-close">Close</button></div></form>';
+  f.classList.remove('hide');if(kind==='rush'){rush={cold:0,nitro:0};payInit()}f.scrollIntoView({behavior:'smooth',block:'start'})}
+function payBox(){var p=P.D().partner,pre=p.terms==='prepaid';return '<div class="paybox" style="margin-top:10px"><b>How would you like to pay?</b>'+(p.card?'<label class="radio"><input type="radio" name="k7pay" value="saved_card" checked> <span>Charge my card on file <span class="muted">'+esc(p.card)+'</span></span></label>':'')+'<label class="radio"><input type="radio" name="k7pay" value="new_card"'+(p.card?'':' checked')+'> <span>Pay now with a card</span></label><div id="k7c-card-wrap" class="'+(p.card?'hide':'')+'"><div id="k7c-card-el"></div></div>'+(pre?'':'<label class="radio"><input type="radio" name="k7pay" value="later"> <span>Add it to my invoice ('+esc(p.terms_label)+')</span></label>')+'</div>'}
+function payInit(){var w=$('k7c-card-wrap');if(w&&!w.classList.contains('hide'))P.mount('k7c-card-el')}
+function quote(){clearTimeout(qT);qT=setTimeout(function(){var el=$('k7c-sum');if(!el)return;if(rush.cold+rush.nitro<1){el.innerHTML='<span class="muted">Pick your kegs to see the total.</span>';return}
+  P.post('care_quote',{items:rush}).then(function(r){if(!r.ok||!$('k7c-sum'))return;$('k7c-sum').innerHTML=(r.lines||[]).map(function(l){return '<div><span>'+esc(l.d)+(l.q>1?' × '+l.q:'')+'</span><span>'+money(l.q*l.c)+'</span></div>'}).join('')+'<div class="t"><span>Total</span><span>'+money(r.total)+'</span></div>'})},250)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-care]');if(b){e.preventDefault();P.tab('care');open(b.dataset.care);return}
+  if(e.target.id==='k7c-close'){$('k7c-form').classList.add('hide');document.querySelectorAll('#k7c-grid button').forEach(function(x){x.classList.remove('on')});return}
+  var q=e.target.closest('[data-rk] button');if(q){var k=q.parentNode.dataset.rk;rush[k]=Math.max(0,Math.min(20,rush[k]+(+q.dataset.d)));q.parentNode.querySelector('span').textContent=rush[k];quote();return}
+  var c=e.target.closest('[data-care-cancel]');if(c){if(!confirm('Cancel this request?'))return;c.disabled=true;P.post('care_cancel',{id:c.dataset.careCancel}).then(function(r){c.disabled=false;if(!r.ok){alert(r.error||'Could not cancel.');return}P.reload()})}});
+document.addEventListener('change',function(e){if(e.target.name==='k7pay'){var w=$('k7c-card-wrap');if(w){w.classList.toggle('hide',e.target.value!=='new_card');if(e.target.value==='new_card')P.mount('k7c-card-el')}}});
+document.addEventListener('submit',async function(e){if(e.target.id!=='k7c-f')return;e.preventDefault();var f=e.target,btn=$('k7c-send'),m=$('k7c-msg'),body={kind:KIND};
+  function err(t){m.className='msg err';m.textContent=t;btn.disabled=false}
+  ['details','want_date','slot','kegs','people','event','where','guests'].forEach(function(n){if(f.elements[n])body[n]=f.elements[n].value});
+  if(KIND==='repair'){var is=f.querySelector('input[name="issue"]:checked');body.issue=is?is.value:'other';if(body.issue==='other'&&!body.details.trim())return err('Tell us a little about what is going on.')}
+  if(body.want_date!==undefined&&!body.want_date)return err('Pick a date.');
+  if(KIND==='tap_loan'&&!body.event.trim())return err('Tell us the name of your event.');
+  btn.disabled=true;m.className='msg';m.textContent='';
+  if(KIND==='rush'){if(rush.cold+rush.nitro<1)return err('Pick at least one keg.');body.items={cold:rush.cold,nitro:rush.nitro};var pay=f.querySelector('input[name="k7pay"]:checked');body.pay=pay?pay.value:'new_card';
+    if(body.pay==='new_card'){try{var t=await P.tokenize('k7c-card-el');body.source_id=t.source_id;body.verification_token=t.verification_token}catch(x){return err(x.message||'Check your card details.')}}}
+  var r=await P.post('care_request',body);if(!r.ok)return err(r.error||'Something went wrong. Please call or text (512) 956-4807.');
+  $('k7c-form').innerHTML='<div class="msg ok" style="display:block">'+(KIND==='rush'?'Emergency delivery ordered'+(r.order_num?' (order '+esc(r.order_num)+')':'')+'. We will call to confirm the time.':KIND==='repair'?'Got it. We will call or text you to sort it out.':'Request sent. We will confirm with you.')+'</div>';
+  document.querySelectorAll('#k7c-grid button').forEach(function(x){x.classList.remove('on')});P.reload()});
+})();</script><script id="k7-equip-js">(function(){
+function money(c){c=Number(c)||0;return '$'+(c%100?(c/100).toFixed(2):String(c/100))}
+function terms(e){if(!e)return '';return e.label+': '+money(e.lease)+' a month'+(e.dep?' plus a '+money(e.dep)+' refundable deposit':', no deposit')+(e.min?', '+e.min+'-month minimum':', no minimum')+'. Lease waived at 2+ kegs a month'+(e.dep?'; the deposit is refunded when the unit comes back':'')+'. We install it and handle all maintenance, line cleaning and nitrogen.'}
+var prev=window.k7CareRender;
+window.k7CareRender=function(){try{prev&&prev()}catch(e){}
+  var P=window.k7P,D=P&&P.D&&P.D(),p=D&&D.partner,e=p&&p.equip,t=document.getElementById('k7-keg-terms');if(!e)return;
+  if(t)t.textContent='('+terms(e)+' Want a different kegerator? Text (512) 956-4807.)';
+};
+})();</script>
+<script id="k7-contract-js">(function(){
+function k7PrintCopy(w,title,text){var e=function(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+e(title)+'</title><style>body{font:15px/1.55 Georgia,serif;color:#222;max-width:760px;margin:32px auto;padding:0 20px}pre{white-space:pre-wrap;font:inherit}button{font:600 14px sans-serif;padding:10px 18px;border-radius:8px;border:0;background:#2b1a0e;color:#fff;cursor:pointer;margin:0 8px 18px 0}@media print{button,.np{display:none}}</style></head><body><div class="np"><button onclick="window.print()">Print or save as PDF</button></div>'+text+'</body></html>');w.document.close()}
+var prev=window.k7CareRender;
+window.k7CareRender=function(){try{prev&&prev()}catch(e){}
+  var P=window.k7P,D=P&&P.D&&P.D();if(!D||!D.partner)return;var p=D.partner,box=document.getElementById('signed-box'),sec=document.querySelector('section[data-v="agreement"]');if(!sec)return;
+  var n=document.getElementById('k7-resign');if(D.resign&&!p.signed){if(!n){n=document.createElement('div');n.id='k7-resign';n.className='msg err';n.style.marginBottom='14px';sec.insertBefore(n,sec.firstChild)}n.textContent='Your kegerator terms changed, so the agreement below has been updated. Please review it and sign again before your next order.';var ol=document.getElementById('order-locked');if(ol)ol.innerHTML='Please <a href="#" data-goto="agreement">sign the updated partner agreement</a> before your next order.'}else if(n)n.remove();
+  if(p.signed&&D.signed_copy&&box){var at=document.getElementById('agree-text');if(at){at.innerHTML='';var pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:inherit;margin:0';pre.textContent=D.signed_copy;at.appendChild(pre)}
+    box.textContent='Signed by '+p.signed_name+' on '+new Date(p.signed_at).toLocaleString()+' (version '+p.agreement_ver+'). This is the exact copy you signed. ';
+    var b=document.createElement('button');b.type='button';b.className='btn small line';b.textContent='Print or save a copy';b.style.marginLeft='6px';
+    b.addEventListener('click',function(){var w=window.open('','_blank');if(!w){alert('Please allow pop-ups to print your copy.');return}var t=D.signed_copy.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});k7PrintCopy(w,'Kahoa partner agreement - '+p.business,'<pre>'+t+'</pre>')});box.appendChild(b)}
+};
+})();</script>
 </body>
 </html>

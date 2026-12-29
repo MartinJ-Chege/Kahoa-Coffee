@@ -17,15 +17,25 @@
 .acts label{font-size:13px;display:flex;gap:6px;align-items:center}
 .acts input[type=checkbox]{width:18px;height:18px;margin:0}
 </style>
-</head>
+<style id="k7-pnote-css">.k7-pnote{margin:8px 0 10px;padding:9px 12px;background:#fff6d6;border:1px solid #ecd58a;border-left:4px solid #c9a227;border-radius:8px;font-size:14px;line-height:1.45;color:#3a2a10;white-space:pre-wrap}.k7-pnote b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b6a12;margin-bottom:2px}</style><style id="k7s-css">
+.k7s-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.k7s-card.new{border-left:4px solid #c9a227}.k7s-card.urgent{border-left:4px solid #a8471f}.k7s-card.hl{box-shadow:0 0 0 3px #e8c878}
+.k7s-card h3{font-size:20px;margin:0 0 2px}.k7s-meta{font-size:13.5px;color:var(--text-mid);line-height:1.55}
+.k7s-ctl{display:grid;grid-template-columns:160px 160px 1fr auto;gap:8px;align-items:end;margin-top:10px}
+@media(max-width:760px){.k7s-ctl{grid-template-columns:1fr 1fr}.k7s-ctl .wide{grid-column:1/-1}}
+.k7s-ctl label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-light)}
+.k7s-ctl select,.k7s-ctl input{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid #d6c6ac;border-radius:6px;margin-top:3px;background:#fff}
+.k7s-links{margin-top:8px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+</style></head>
 <body>
 <header class="pt-top"><a class="logo" href="/"><img src="/kahoa-logo-transparent.png" alt="Kahoa Coffee" width="140" height="34"></a><div class="who">Partner admin</div></header>
 <div class="wrap" style="padding:26px 20px 40px">
   <div id="nokey" class="hide"><h2>Partner admin</h2><p class="muted">Open this page from the link in your partner application emails, or paste your admin key.</p><input id="keyin" placeholder="Admin key"><button class="btn small" id="keybtn" style="margin-top:10px">Open</button></div>
   <div id="app" class="hide">
-    <nav class="tabs" id="tabs"><button data-t="partners" class="on">Partners</button><button data-t="orders">Orders</button></nav>
+    <nav class="tabs" id="tabs"><button data-t="partners" class="on">Partners</button><button data-t="orders">Orders</button><button data-t="service">Service <span id="k7s-count" class="pill wait" style="display:none;margin-left:4px"></span></button></nav>
     <section data-v="partners"><div id="plist"></div></section>
     <section data-v="orders" class="hide"><div id="olist"></div></section>
+    <section data-v="service" class="hide"><div id="slist"></div></section>
   </div>
   <div id="amsg" class="msg"></div>
 </div>
@@ -39,26 +49,26 @@ function ld(d){return new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekd
 var TEAM=null;try{TEAM=JSON.parse(localStorage.getItem('kahoa_team_me')||'null')}catch(e){}
 var EMBED=/[?&]embed=1/.test(location.search);if(EMBED){document.querySelector('.pt-top').style.display='none';document.querySelector('.wrap').style.padding='4px 2px 20px'}
 function call(b){if(K)b.key=K;if(TEAM&&TEAM.id&&TEAM.token){b.person_id=TEAM.id;b.token=TEAM.token};return fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
-function note(t,ok){var m=$('amsg');m.className='msg '+(ok?'ok':'err');m.textContent=t;setTimeout(function(){m.className='msg'},3500)}
-var h=new URLSearchParams((location.hash||'').slice(1));K=h.get('k')||(function(){try{return localStorage.getItem('kahoa_padmin')}catch(e){return null}})();focus=h.get('p');
-if(h.get('k')){try{localStorage.setItem('kahoa_padmin',h.get('k'))}catch(e){}history.replaceState(null,'',location.pathname+(focus?'#p='+focus:''))}
+function note(t,ok){var m=$('amsg');m.className='msg '+(ok?'ok':'err');m.textContent=t;setTimeout(function(){m.className='msg'},9000)}
+var h=new URLSearchParams((location.hash||'').slice(1));K=h.get('k')||(function(){try{return localStorage.getItem('kahoa_padmin')}catch(e){return null}})();focus=h.get('p');window.__k7s=h.get('s');
+if(h.get('k')){try{localStorage.setItem('kahoa_padmin',h.get('k'))}catch(e){}history.replaceState(null,'',location.pathname+(focus?'#p='+focus:window.__k7s?'#s='+window.__k7s:''))}
 $('keybtn').onclick=function(){K=$('keyin').value.trim();try{localStorage.setItem('kahoa_padmin',K)}catch(e){}load()};
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-v]').forEach(function(s){s.classList.toggle('hide',s.dataset.v!==b.dataset.t)});if(EMBED&&parent!==window)parent.postMessage({kahoaPartnerHeight:document.documentElement.scrollHeight},location.origin)}});
 function load(){if(!K&&!(TEAM&&TEAM.token)){$('nokey').classList.remove('hide');return}
-  call({action:'list'}).then(function(r){if(!r.ok){$('nokey').classList.remove('hide');$('app').classList.add('hide');note(r.error||'Not allowed');return}D=r;$('nokey').classList.add('hide');$('app').classList.remove('hide');render()})}
+  call({action:'list'}).then(function(r){if(!r.ok){$('nokey').classList.remove('hide');$('app').classList.add('hide');note(r.error||'Not allowed');return}D=r;$('nokey').classList.add('hide');$('app').classList.remove('hide');render();window.k7Admin={call:call,load:load,note:note,esc:esc,ld:ld};window.k7ServiceRender&&window.k7ServiceRender(r)})}
 var STP={pending:['wait','Waiting for you'],approved:['ok','Approved'],declined:['grey','Declined'],paused:['bad','Paused']};
 function render(){
   var ps=D.partners.slice().sort(function(a,b){return (a.status==='pending'?0:1)-(b.status==='pending'?0:1)||b.created_at-a.created_at});
   $('plist').innerHTML=ps.length?ps.map(function(p){var s=STP[p.status]||['grey',p.status];var sd=D.standing.find(function(x){return x.partner_id===p.id});
-    return '<div class="pcard'+(p.id===focus?' hl':'')+'" id="p-'+p.id+'"><h3>'+esc(p.business)+' <span class="pill '+s[0]+'">'+s[1]+'</span></h3>'+
+    return '<div class="pcard'+(p.id===focus?' hl':'')+'" id="p-'+p.id+'"><h3>'+esc(p.business)+' <span class="pill '+s[0]+'">'+s[1]+'</span></h3>'+(p.admin_note?window.k7NotesHtml(p.id,p.admin_note):'')+
     '<div class="meta">'+esc(p.biz_type||'')+' · applied '+new Date(p.created_at).toLocaleDateString()+'<br>'+esc(p.contact)+' · <a href="mailto:'+esc(p.email)+'">'+esc(p.email)+'</a> · <a href="tel:'+esc(p.phone)+'">'+esc(p.phone)+'</a><br>'+esc([p.address,p.city,p.state,p.zip].filter(Boolean).join(', '))+'<br>'+
     'Wants: '+[p.wants_kegs?'kegs ('+esc(p.est_kegs||'?')+')':'',p.wants_kegerator?'a kegerator':'',p.wants_beans?'beans ('+esc(p.est_lbs||'?')+')':''].filter(Boolean).join(', ')+(p.resale_cert?'<br>Resale certificate: '+esc(p.resale_cert):'')+(p.notes?'<br>Note: '+esc(p.notes):'')+'<br>'+
-    'Agreement: '+(p.signed?'signed by '+esc(p.signed_name)+(p.signed_title?', '+esc(p.signed_title):'')+' on '+new Date(p.signed_at).toLocaleDateString():'not signed')+' · Card: '+(p.card?esc(p.card)+(p.autopay?' (autopay on)':' (autopay off)'):'none')+' · Keg deposits: '+p.keg_dep_held+' · Kegerator: '+(p.kegerator_dep?'requested':'no')+(p.first_delivery?' · First delivery '+ld(p.first_delivery):'')+(p.notice_end?'<br><b style="color:var(--warn)">Gave notice, ends '+ld(p.notice_end)+'</b>':'')+(sd?'<br>Standing order: '+esc(JSON.stringify(sd.items.cold||0))+' cold / '+(sd.items.nitro||0)+' nitro'+((sd.items.beans||[]).length?' + beans':'')+', '+sd.freq+', next '+ld(sd.next_date):'')+'</div>'+
+    'Agreement: '+(p.signed?'signed by '+esc(p.signed_name)+(p.signed_title?', '+esc(p.signed_title):'')+' on '+new Date(p.signed_at).toLocaleDateString():p.signed_name?'<b style="color:var(--warn)">needs to sign the updated version</b> (last signed by '+esc(p.signed_name)+')':'not signed')+' · Card: '+(p.card?esc(p.card)+(p.autopay?' (autopay on)':' (autopay off)'):'none')+' · Keg deposits: '+p.keg_dep_held+' · Kegerator: '+(p.kegerator_dep?'requested':'no')+(p.first_delivery?' · First delivery '+ld(p.first_delivery):'')+(p.notice_end?'<br><b style="color:var(--warn)">Gave notice, ends '+ld(p.notice_end)+'</b>':'')+(sd?'<br>Standing order: '+esc(JSON.stringify(sd.items.cold||0))+' cold / '+(sd.items.nitro||0)+' nitro'+((sd.items.beans||[]).length?' + beans':'')+', '+sd.freq+', next '+ld(sd.next_date):'')+'</div>'+
     '<div class="acts">'+(p.status==='pending'?'<button class="btn small" data-a="approve" data-id="'+p.id+'">Approve &amp; email sign-in link</button><button class="btn small line" data-a="decline" data-id="'+p.id+'">Decline</button>':
      '<label>Terms <select data-terms="'+p.id+'"><option value="prepaid"'+(p.terms==='prepaid'?' selected':'')+'>Prepaid</option><option value="net15"'+(p.terms==='net15'?' selected':'')+'>Net 15</option><option value="net30"'+(p.terms==='net30'?' selected':'')+'>Net 30</option></select></label>'+
      '<label><input type="checkbox" data-tax="'+p.id+'"'+(p.tax_exempt?' checked':'')+'> Tax exempt</label><label><input type="checkbox" data-keg="'+p.id+'"'+(p.kegerator_out?' checked':'')+'> Kegerator installed</label>'+
      '<button class="btn small line" data-a="resend" data-id="'+p.id+'">Email sign-in link</button>'+(p.status==='approved'?'<button class="btn small line" data-a="pause" data-id="'+p.id+'">Pause</button>':p.status==='paused'?'<button class="btn small line" data-a="unpause" data-id="'+p.id+'">Reactivate</button>':''))+'</div>'+
-    '<div class="acts"><input data-note="'+p.id+'" value="'+esc(p.admin_note||'')+'" placeholder="Private note" style="flex:1;min-width:200px;margin:0"><button class="btn small dark" data-a="note" data-id="'+p.id+'">Save note</button></div></div>'}).join(''):'<p class="muted">No partner applications yet.</p>';
+    '<div class="acts"><input data-note="'+p.id+'" value="" placeholder="Add a note, then press Enter or Save note" style="flex:1;min-width:200px;margin:0"><button class="btn small dark" data-a="note" data-id="'+p.id+'">Save note</button></div></div>'}).join(''):'<p class="muted">No partner applications yet.</p>';
   $('olist').innerHTML=D.orders.length?'<table class="ord"><thead><tr><th>Order</th><th>Partner</th><th>Delivery</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>'+D.orders.map(function(o){
     var it=o.items,a=[];if(it.cold)a.push(it.cold+'× cold brew');if(it.nitro)a.push(it.nitro+'× nitro');(it.beans||[]).forEach(function(b){a.push(b.cases+'× 5 lb '+b.blend+' ('+b.grind+')')});if(it.kegerator)a.push('install kegerator');
     return '<tr><td><b>'+esc(o.num)+'</b>'+(o.standing_id?'<br><span class="muted" style="font-size:12px">standing</span>':'')+(o.receipt_url?'<br><a href="'+esc(o.receipt_url)+'" target="_blank">receipt</a>':'')+'</td><td>'+esc(o.business)+'</td><td>'+ld(o.delivery_date)+'</td><td>'+esc(a.join(', '))+(o.note?'<br><span class="muted">'+esc(o.note)+'</span>':'')+'</td><td>'+money(o.total_c)+'<br><span class="muted" style="font-size:12px">'+esc(o.pay_method||'')+'</span></td><td><select data-ost="'+o.id+'">'+['due','paid','invoiced','delivered','cancelled'].concat(o.status==='cancel requested'?['cancel requested']:[]).map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</tbody></table>':'<p class="muted">No partner orders yet.</p>';
@@ -67,8 +77,8 @@ function render(){
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,id=b.dataset.id,body={partner_id:id};
   if(a==='approve'&&!confirm('Approve and email them their sign-in link?'))return;if(a==='decline'&&!confirm('Decline this application?'))return;
-  if(a==='unpause'){a='pause';body.on=false}else if(a==='pause')body.on=true;if(a==='note')body.note=document.querySelector('[data-note="'+id+'"]').value;
-  body.action=a;b.disabled=true;call(body).then(function(r){b.disabled=false;note(r.ok?'Done.':(r.error||'Failed'),r.ok);if(r.ok)load()})});
+  if(a==='unpause'){a='pause';body.on=false}else if(a==='pause')body.on=true;if(a==='note'){var nv=document.querySelector('[data-note="'+id+'"]').value.trim();if(!nv)return;var pp=D.partners.find(function(x){return x.id===id});body.note=window.k7NoteAdd((pp&&pp.admin_note)||'',nv);if(body.note===null){note('Notes are full. Delete an old note first.');return}}
+  if(a==='resend'&&!confirm('Email them a new sign-in link?'))return;body.action=a;b.disabled=true;call(body).then(function(r){b.disabled=false;var M={approve:'Approved. Their welcome email with the sign-in link is on its way.',resend:'New sign-in email sent.',note:'Note saved.',decline:'Declined.',pause:body.on?'Paused.':'Reactivated.'};note(r.ok?(M[a]||'Done.'):(r.error||'Failed'),r.ok);if(r.ok&&window.k7Mark){var L={approve:'Approved · welcome email sent',resend:'Sign-in email sent',note:'Note saved'};if(L[a])window.k7Mark(id,L[a])}if(r.ok)load()})});
 document.addEventListener('change',function(e){var t=e.target,body=null;
   if(t.dataset.terms){if(!confirm('Switch to '+t.options[t.selectedIndex].text+' terms? They will get an email if this is Net 15 or Net 30.')){load();return}body={action:'terms',partner_id:t.dataset.terms,terms:t.value}}
   else if(t.dataset.tax)body={action:'tax',partner_id:t.dataset.tax,on:t.checked};else if(t.dataset.keg)body={action:'kegerator_out',partner_id:t.dataset.keg,on:t.checked};
@@ -77,5 +87,91 @@ document.addEventListener('change',function(e){var t=e.target,body=null;
 load();
 })();
 </script>
+<script id="k7-admin-ux2">(function(){
+var KEY='k7_admin_marks';function get(){try{return JSON.parse(sessionStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function put(m){try{sessionStorage.setItem(KEY,JSON.stringify(m))}catch(e){}}
+function t(){return new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+window.k7Mark=function(id,txt){var m=get();m[id]=txt+' · '+t();put(m);paint()};
+function paint(){var m=get();Object.keys(m).forEach(function(id){var card=document.getElementById('p-'+id);if(!card)return;var el=card.querySelector('.k7-mark');if(!el){el=document.createElement('div');el.className='k7-mark';el.style.cssText='margin-top:8px;font-size:12.5px;font-weight:600;color:#2a7a3b';card.appendChild(el)}if(el.textContent!=='\u2713 '+m[id])el.textContent='\u2713 '+m[id]})}
+document.addEventListener('keydown',function(e){var i=e.target;if(i&&i.dataset&&i.dataset.note&&e.key==='Enter'){e.preventDefault();i.dataset.orig=i.value;var b=document.querySelector('button[data-a="note"][data-id="'+i.dataset.note+'"]');if(b)b.click()}},true);
+document.addEventListener('focusin',function(e){var i=e.target;if(i&&i.dataset&&i.dataset.note)i.dataset.orig=i.value},true);
+document.addEventListener('focusout',function(e){var i=e.target;if(i&&i.dataset&&i.dataset.note&&i.dataset.orig!==undefined&&i.value!==i.dataset.orig){var id=i.dataset.note,v=i.value;setTimeout(function(){var b=document.querySelector('button[data-a="note"][data-id="'+id+'"]');if(!b||document.activeElement===b||b.disabled)return;var cur=document.querySelector('[data-note="'+id+'"]');if(cur&&cur.value!==v)return;b.click()},180);i.dataset.orig=i.value}},true);
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('button[data-a="note"]');if(b){var i=document.querySelector('[data-note="'+b.dataset.id+'"]');if(i)i.dataset.orig=i.value}},true);
+function obs(){var l=document.getElementById('plist');if(l&&window.MutationObserver)new MutationObserver(function(){paint()}).observe(l,{childList:true});paint()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',obs);else obs();
+})();</script><script id="k7s-js">(function(){
+var STL={new:['wait','New'],scheduled:['ok','Scheduled'],done:['grey','Done'],cancelled:['grey','Cancelled']};
+window.k7ServiceRender=function(D){var A=window.k7Admin;if(!A)return;var esc=A.esc,ld=A.ld,list=D.service||[],el=document.getElementById('slist');
+  var open=list.filter(function(r){return r.status==='new'}).length,c=document.getElementById('k7s-count');if(c){c.textContent=open;c.style.display=open?'inline-block':'none'}
+  if(!el)return;if(!list.length){el.innerHTML='<p class="muted">No service requests yet. Partners send them from Help &amp; service in their account.</p>';return}
+  el.innerHTML=list.map(function(r){var st=STL[r.status]||['grey',r.status],x=r.extra||{},urgent=(r.kind==='repair'||r.kind==='rush')&&r.status==='new';
+    var want=r.kind==='rush'?'Rush delivery'+(r.order_num?' · order '+esc(r.order_num)+' (see Orders)':''):r.want_date?'Wants '+ld(r.want_date)+(r.slot_label?', '+esc(r.slot_label.toLowerCase()):''):(r.slot_label?'Best time to reach: '+esc(r.slot_label.toLowerCase()):'');
+    var bits=[x.event?'Event: '+esc(x.event):'',x.where?'Event address: '+esc(x.where):'',x.guests?'Guests: '+esc(x.guests):'',x.kegs?'Empty kegs: '+x.kegs:'',x.people?'People: '+x.people:''].filter(Boolean).join(' · ');
+    var date=r.sched_date||r.want_date||'';
+    return '<div class="k7s-card'+(r.status==='new'?(urgent?' urgent':' new'):'')+(r.id===window.__k7s?' hl':'')+'" id="s-'+r.id+'"><h3>'+esc(r.label)+' <span class="pill '+st[0]+'">'+st[1]+'</span></h3>'+
+      '<div class="k7s-meta"><b>'+esc(r.business)+'</b> · '+esc(r.contact||'')+(r.phone?' · <a href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a>':'')+' · sent '+new Date(r.created_at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'<br>'+esc(r.address||'')+(want?'<br>'+want:'')+(bits?'<br>'+bits:'')+(r.details?'<br>“'+esc(r.details)+'”':'')+(r.status==='scheduled'&&r.sched_date?'<br><b>Scheduled for '+ld(r.sched_date)+'</b>':'')+(r.sched_note?'<br><i>Message: '+esc(r.sched_note)+'</i>':'')+'</div>'+
+      '<div class="k7s-ctl"><div><label>Status</label><select data-ss="'+r.id+'">'+['new','scheduled','done','cancelled'].map(function(v){return '<option value="'+v+'"'+(v===r.status?' selected':'')+'>'+STL[v][1]+'</option>'}).join('')+'</select></div>'+
+      '<div><label>Date</label><input type="date" data-sd="'+r.id+'" value="'+esc(date)+'"></div>'+
+      '<div class="wide"><label>Message to partner (optional)</label><input data-sn="'+r.id+'" maxlength="300" value="'+esc(r.sched_note||'')+'" placeholder="e.g. Martin will come around 2pm"></div>'+
+      '<div class="wide"><button class="btn small dark" data-sv="'+r.id+'">Save &amp; notify</button></div></div>'+
+      '<div class="k7s-links">'+(r.gcal?'<a href="'+esc(r.gcal)+'" target="_blank" rel="noopener">Add to Google Calendar</a>':'')+(r.phone?'<a href="sms:'+esc(r.phone)+'">Text '+esc((r.contact||'').split(' ')[0]||'them')+'</a>':'')+(r.email?'<a href="mailto:'+esc(r.email)+'">Email</a>':'')+'</div></div>'}).join('');
+  if(window.__k7s){var card=document.getElementById('s-'+window.__k7s);if(card){var tb=document.querySelector('#tabs button[data-t="service"]');if(tb)tb.click();setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'center'})},80)}window.__k7s=null}};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-sv]');if(!b)return;var A=window.k7Admin,id=b.dataset.sv;
+  var st=document.querySelector('[data-ss="'+id+'"]').value,sd=document.querySelector('[data-sd="'+id+'"]').value,sn=document.querySelector('[data-sn="'+id+'"]').value;
+  if(st==='scheduled'&&!sd){A.note('Pick the date it is scheduled for.',false);return}
+  var msg={scheduled:'They will get an email that it is scheduled for that date.',done:'They will get an email that it is done.',cancelled:'They will get an email that it is cancelled.'}[st];
+  if(msg&&!confirm('Save? '+msg))return;b.disabled=true;
+  A.call({action:'service_update',id:id,status:st,sched_date:sd,sched_note:sn}).then(function(r){b.disabled=false;A.note(r.ok?'Saved.'+(msg?' Partner notified.':''):(r.error||'Failed'),r.ok);if(r.ok)A.load()})});
+})();</script><style id="k7-equip-css">.k7-eq{margin-top:10px;padding:10px 12px;border:1px dashed var(--line,#ddd);border-radius:8px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.k7-eq b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b4f2a;margin-right:4px}.k7-eq select,.k7-eq input{width:auto;margin:0;padding:7px 8px;font-size:13px}.k7-eq input{width:84px}.k7-eq .k7-eq-info{flex-basis:100%;color:#6b5a45}</style>
+<script id="k7-equip-admin-js">(function(){
+var EQ={refurb:['Refurbished',5000,0,0],compact_new:['New compact (15" wide)',5000,25000,12],commercial_new:['New commercial (23.5" wide, NSF)',10000,50000,12]};
+function d(c){return c==null||c===''?'':String(Math.round(c)/100)}
+function info(e){if(!e)return '';var s='Partner sees: '+e.label+', $'+d(e.lease)+'/mo'+(e.dep?', $'+d(e.dep)+' refundable deposit':', no deposit')+(e.min?', '+e.min+'-month minimum':', no minimum')+'. Lease waived at 2+ kegs a month'+(e.dep?'; deposit always applies':'')+'.';if(e.start)s+=' Installed '+e.start+(e.min_end?', minimum term to '+e.min_end:'')+'.';if(!e.chosen)s+=' (Default. Save to confirm.)';return s}
+var prev=window.k7ServiceRender;
+window.k7ServiceRender=function(D){try{prev&&prev(D)}catch(e){}var A=window.k7Admin;if(!A||!D||!D.partners)return;
+  D.partners.forEach(function(p){var card=document.getElementById('p-'+p.id);if(!card||card.querySelector('.k7-eq'))return;var e=p.equip||{key:'refurb'};
+    var row=document.createElement('div');row.className='k7-eq';
+    row.innerHTML='<b>Kegerator</b><select>'+Object.keys(EQ).map(function(k){return '<option value="'+k+'"'+(k===e.key?' selected':'')+'>'+EQ[k][0]+'</option>'}).join('')+'</select>'+
+      '<label>Lease $<input type="number" min="0" step="1" data-f="lease"></label><label>Deposit $<input type="number" min="0" step="1" data-f="dep"></label>'+
+      '<button type="button" class="btn small line">Save kegerator</button><span class="k7-eq-info"></span>';
+    var sel=row.querySelector('select'),li=row.querySelector('[data-f=lease]'),di=row.querySelector('[data-f=dep]'),inf=row.querySelector('.k7-eq-info'),btn=row.querySelector('button');
+    function fill(useSaved){var k=sel.value,def=EQ[k];li.value=d(useSaved&&e.chosen?e.lease:def[1]);di.value=d(useSaved&&e.chosen?e.dep:def[2])}
+    fill(true);inf.textContent=info(p.equip);
+    sel.addEventListener('change',function(){fill(false)});
+    btn.addEventListener('click',function(){var k=sel.value,lv=li.value.trim(),dv=di.value.trim();
+      if(!confirm('Set '+p.business+' to '+EQ[k][0]+' at $'+(lv||d(EQ[k][1]))+'/mo with a $'+(dv||d(EQ[k][2]))+' deposit? Their agreement and order prices will use this.'+(p.signed?' They have already signed, so they will need to sign again and will get an email asking them to.':'')))return;
+      btn.disabled=true;A.call({action:'equipment',partner_id:p.id,equip:k,lease_c:lv===''?'':Math.round(Number(lv)*100),kdep_c:dv===''?'':Math.round(Number(dv)*100)}).then(function(r){btn.disabled=false;if(!r||!r.ok){A.note((r&&r.error)||'Could not save.');return}A.note('Kegerator option saved for '+p.business+'.'+(r.resign?' They were emailed to sign the updated agreement.':''),true);A.load()}).catch(function(){btn.disabled=false;A.note('Could not reach the server.')})});
+    var acts=card.querySelector('.acts');if(acts&&acts.nextSibling)card.insertBefore(row,acts.nextSibling);else card.appendChild(row)});
+};
+})();</script>
+<style id="k7-notes-css">.k7-pnote ul{margin:2px 0 0;padding-left:18px}.k7-pnote li{margin:3px 0;white-space:pre-wrap}.k7-pnote li small{color:#8b6a12;font-weight:600;margin-right:6px}.k7-pnote li button{border:0;background:none;color:#a0522d;cursor:pointer;font-size:14px;line-height:1;padding:0 4px;margin-left:4px}.k7-pnote li button:hover{color:#7a1f1f}</style>
+<script id="k7-notes-js">(function(){
+var MAX=2000,MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function lines(all){return String(all||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+window.k7NoteAdd=function(all,txt){var out=[today()+' · '+txt.replace(/\s*\n\s*/g,' ')].concat(lines(all)).join('\n');return out.length>MAX?null:out};
+window.k7NotesHtml=function(id,all){var L=lines(all);if(!L.length)return '';return '<div class="k7-pnote"><b>Your notes</b><ul>'+L.map(function(x,i){var m=/^(\d{4})-(\d{2})-(\d{2}) · ([\s\S]*)$/.exec(x),d=m?MO[+m[2]-1]+' '+(+m[3]):'',t=m?m[4]:x;return '<li>'+(d?'<small>'+d+'</small>':'')+esc(t)+'<button type="button" title="Delete this note" aria-label="Delete this note" data-ndel="'+esc(id)+'" data-ni="'+i+'">\u00d7</button></li>'}).join('')+'</ul></div>'};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-ndel]');if(!b)return;var A=window.k7Admin;if(!A)return;
+  var id=b.dataset.ndel,i=+b.dataset.ni,li=b.closest('li'),txt=li?li.textContent.replace(/\u00d7$/,''):'';if(!confirm('Delete this note?\n\n'+txt))return;
+  var rows=document.querySelectorAll('button[data-ndel="'+id+'"]');var card=document.getElementById('p-'+id);
+  A.call({action:'list'}).then(function(r){var p=r&&r.partners&&r.partners.find(function(x){return x.id===id});if(!p){A.note('Could not load the notes. Please refresh.');return}
+    var L=lines(p.admin_note);if(L[i]===undefined){A.load();return}L.splice(i,1);b.disabled=true;
+    return A.call({action:'note',partner_id:id,note:L.join('\n')}).then(function(r2){if(!r2||!r2.ok){b.disabled=false;A.note((r2&&r2.error)||'Could not delete.');return}A.note('Note deleted.',true);A.load()})}).catch(function(){A.note('Could not reach the server.')})});
+})();</script>
+<script id="k7-contract-admin-js">(function(){
+function k7PrintCopy(w,title,text){var e=function(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+e(title)+'</title><style>body{font:15px/1.55 Georgia,serif;color:#222;max-width:760px;margin:32px auto;padding:0 20px}pre{white-space:pre-wrap;font:inherit}button{font:600 14px sans-serif;padding:10px 18px;border-radius:8px;border:0;background:#2b1a0e;color:#fff;cursor:pointer;margin:0 8px 18px 0}@media print{button,.np{display:none}}</style></head><body><div class="np"><button onclick="window.print()">Print or save as PDF</button></div>'+text+'</body></html>');w.document.close()}
+var prev=window.k7ServiceRender;
+window.k7ServiceRender=function(D){try{prev&&prev(D)}catch(e){}var A=window.k7Admin;if(!A||!D||!D.partners)return;
+  D.partners.forEach(function(p){if(!p.signed_name)return;var card=document.getElementById('p-'+p.id);if(!card||card.querySelector('.k7-copies'))return;var acts=card.querySelector('.acts');if(!acts)return;
+    var b=document.createElement('button');b.type='button';b.className='btn small line k7-copies';b.textContent='Signed copies';acts.appendChild(b);
+    b.addEventListener('click',function(){var w=window.open('','_blank');if(!w){A.note('Please allow pop-ups to view the signed copy.');return}w.document.write('Loading…');
+      A.call({action:'contracts',partner_id:p.id}).then(function(r){if(!r||!r.ok){w.close();A.note((r&&r.error)||'Could not load the signed copies.');return}
+        if(!r.contracts.length){w.close();A.note('No saved signed copy yet for '+p.business+'.');return}
+        var e=function(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+        var h=r.contracts.map(function(c,i){return (i?'<hr style="margin:40px 0;page-break-before:always">':'')+'<p class="np" style="font:600 13px sans-serif;color:#8a5528">'+(i===0?(r.signed?'Current signed copy':'Last signed copy (they need to sign the updated version)'):'Earlier signed copy')+' · signed '+new Date(c.signed_at).toLocaleString()+'</p><pre>'+e(c.text)+'</pre>'}).join('');
+        k7PrintCopy(w,'Signed partner agreement - '+r.business,h)}).catch(function(){w.close();A.note('Could not reach the server.')})})});
+};
+})();</script>
 </body>
 </html>
