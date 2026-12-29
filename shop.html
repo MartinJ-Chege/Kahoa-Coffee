@@ -1564,25 +1564,46 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 
-<script id="hb-launch-js">(function(){function go(){if(location.hash==='#cart'&&typeof kahoaCartOpen==='function'){if(typeof kahoaCartRender==='function')kahoaCartRender();kahoaCartOpen()}}window.addEventListener('load',function(){if((Date.now()>=Date.UTC(2027,2,4,0,0,0)||/[?&]harambee=live/.test(location.search))){[].forEach.call(document.querySelectorAll('[data-hb-launch]'),function(e){e.hidden=false})}setTimeout(go,300)});window.addEventListener('hashchange',go)})();</script><script id="k7-austin-only-js-v3">(function(){
+<script id="hb-launch-js">(function(){function go(){if(location.hash==='#cart'&&typeof kahoaCartOpen==='function'){if(typeof kahoaCartRender==='function')kahoaCartRender();kahoaCartOpen()}}window.addEventListener('load',function(){if((Date.now()>=Date.UTC(2027,2,4,0,0,0)||/[?&]harambee=live/.test(location.search))){[].forEach.call(document.querySelectorAll('[data-hb-launch]'),function(e){e.hidden=false})}setTimeout(go,300)});window.addEventListener('hashchange',go)})();</script><script id="k7-checkout-ship-js">(function(){
+var FAR=new Set('78745.78726.78735.78747.78733.78613.78748.78749.78626.78627.78732.78739.78736.78628.78734.78610.78737.78738.78633.78640'.split('.')),MIN=50,GREEN='#2a7a3b';
 var st=document.createElement('style');
-st.textContent='#squareModal.k7-ao #kahoa-ship-widget,#squareModal.k7-ao #free-shipping-nudge,#squareModal.k7-ao #k-ship-note,#squareModal.k7-ao #free-shipping-msg,#squareModal.k7-ao #local-free-msg,#squareModal.k7-ao .k7-ao-hide{display:none!important}#k7-ao-note{margin:6px 0 0;font-size:11.5px;color:#2a7a3b;text-align:right;line-height:1.4;font-weight:600}';
+st.textContent='#squareModal.k7-ao #kahoa-ship-widget,#squareModal.k7-quiet #kahoa-ship-widget,#squareModal.k7-far #free-shipping-nudge{display:none!important}#squareModal.k7-quiet #free-shipping-nudge,#squareModal.k7-quiet #k-ship-note,#squareModal.k7-quiet #free-shipping-msg,#squareModal.k7-quiet #local-free-msg,#squareModal.k7-quiet .k7-ship-calc{display:none!important}#squareModal.k7-nozip .k7-shiprow,#squareModal.k7-nozip #kahoa-ship-widget{display:none!important}#k7-ship-note2{margin:6px 0 0;font-size:11.5px;text-align:right;line-height:1.4;font-weight:600}#kahoa-cart-freeship-bar #kahoa-freeship-pct,#kahoa-cart-freeship-bar .freeship-progress-track,#kahoa-freeship-bar{display:none!important}';
 document.head.appendChild(st);
+function prod(){return (typeof squareProducts!=='undefined')?squareProducts[window.currentProduct]:null}
+function cartMode(){return !!window._kahoaCartCheckoutMode}
+function aoCtx(){var p=prod();return !!(p&&p.austinOnly&&!cartMode())}
+function sub(){try{if(cartMode()){var it=window._kahoaCartCheckoutItems||[];return it.reduce(function(a,i){return a+(i.unitPrice||0)*(i.qty||1)},0)}var p=prod();if(!p)return 0;var g=(typeof currentGrind!=='undefined'&&p.priceNum&&p.priceNum[currentGrind]!=null)?currentGrind:Object.keys(p.priceNum||{})[0];return (p.priceNum[g]||0)*((typeof currentQty!=='undefined'&&currentQty)||1)}catch(e){return 0}}
+function zip(){var z=document.getElementById('sq-zip');var v=z?(z.value||'').trim():'';return /^\d{5}/.test(v)?v.slice(0,5):''}
+var _il=window.isLocalZip;
+if(typeof _il==='function'){window.isLocalZip=function(z){var ok=_il.apply(this,arguments);if(!ok)return false;var z5=String(z||'').trim().slice(0,5);if(FAR.has(z5)&&sub()<MIN&&!aoCtx())return false;return true}}
+function farShort(){var z=zip();return !!(z&&_il&&_il(z)&&FAR.has(z)&&sub()<MIN)}
+var _gs=window.getShipping;if(typeof _gs==='function'){window.getShipping=function(){if(aoCtx())return 0;return _gs.apply(this,arguments)}}
+var _cf=window.kahoaCalcShippingFlat;if(typeof _cf==='function'){window.kahoaCalcShippingFlat=function(){if(aoCtx())return{amountCents:0,serviceName:'Local Austin Delivery',free:!0};return _cf.apply(this,arguments)}}
+var _pr=window.proceedToReview;if(typeof _pr==='function'){window.proceedToReview=function(){if(aoCtx()&&farShort()){alert('Free delivery to your area starts at $'+MIN+'. Add $'+(MIN-sub()).toFixed(2)+' more to continue (one more is usually enough), or call or text (512) 956-4807.');return}return _pr.apply(this,arguments)}}
 var busy=false;
 function apply(){if(busy)return;busy=true;try{
 var m=document.getElementById('squareModal');if(!m)return;
-var p=(typeof squareProducts!=='undefined')?squareProducts[window.currentProduct]:null;
-var on=!!(p&&p.austinOnly&&!window._kahoaCartCheckoutMode);
-if(m.classList.contains('k7-ao')!==on)m.classList.toggle('k7-ao',on);
-var ps=m.getElementsByTagName('p');for(var i=0;i<ps.length;i++){if(!ps[i].classList.contains('k7-ao-hide')&&/^\+ shipping calculated at checkout$/.test((ps[i].textContent||'').trim()))ps[i].classList.add('k7-ao-hide')}
-var n=document.getElementById('k7-ao-note'),a=document.getElementById('k-ship-note')||document.getElementById('free-shipping-nudge');
-if(on&&!n&&a&&a.parentNode){n=document.createElement('p');n.id='k7-ao-note';n.textContent='Austin-area delivery only. Delivery is free.';a.parentNode.insertBefore(n,a.nextSibling)}
-if(n){var want=on?'':'none';if(n.style.display!==want)n.style.display=want}
-}finally{busy=false}}
-var _gs=window.getShipping;if(typeof _gs==='function'){window.getShipping=function(){var p=(typeof squareProducts!=='undefined')?squareProducts[window.currentProduct]:null;if(p&&p.austinOnly&&!window._kahoaCartCheckoutMode)return 0;return _gs.apply(this,arguments)}}
-var _cf=window.kahoaCalcShippingFlat;if(typeof _cf==='function'){window.kahoaCalcShippingFlat=function(){var p=(typeof squareProducts!=='undefined')?squareProducts[window.currentProduct]:null;if(p&&p.austinOnly&&!window._kahoaCartCheckoutMode)return{amountCents:0,serviceName:'Local Austin Delivery',free:!0};return _cf.apply(this,arguments)}}
+var os=document.getElementById('order-shipping-display');var row=os?os.parentElement:null;
+if(row&&!row.classList.contains('k7-shiprow'))row.classList.add('k7-shiprow');
+var lab=row?row.firstElementChild:null;
+var ps=m.getElementsByTagName('p');for(var i=0;i<ps.length;i++){if(!ps[i].classList.contains('k7-ship-calc')&&/^\+ shipping calculated at checkout$/.test((ps[i].textContent||'').trim()))ps[i].classList.add('k7-ship-calc')}
+var z=zip(),ao=aoCtx(),local=!!(z&&window.isLocalZip(z)),short=farShort();
+var state=!z?'nozip':(ao&&short)?'aoshort':local?'local':short?'farship':'ship';
+m.classList.toggle('k7-ao',ao);
+m.classList.toggle('k7-nozip',state==='nozip');
+m.classList.toggle('k7-quiet',state!=='ship'&&state!=='farship');m.classList.toggle('k7-far',state==='farship');
+var n=document.getElementById('k7-ship-note2');
+if(!n&&row&&row.parentNode){n=document.createElement('p');n.id='k7-ship-note2';row.parentNode.insertBefore(n,row.nextSibling)}
+var txt='',col=GREEN;
+if(state==='local'){if(lab&&lab.textContent!=='Delivery')lab.textContent='Delivery';var want='Free local delivery';if(os.textContent!==want)os.innerHTML='<span style="color:'+GREEN+';font-weight:600">'+want+'</span>';if(ao)txt='Austin-area delivery only.'}
+else if(state==='aoshort'){if(lab&&lab.textContent!=='Delivery')lab.textContent='Delivery';var w2='Needs a $'+MIN+' order';if(os.textContent!==w2)os.innerHTML='<span style="color:#8B1A1A;font-weight:600">'+w2+'</span>';txt='Free delivery to your area starts at $'+MIN+'. Add $'+(MIN-sub()).toFixed(2)+' more to continue.';col='#8B1A1A'}
+else{if(lab&&lab.textContent!=='Shipping')lab.textContent='Shipping';if(state==='farship')txt='Free local delivery to your area starts at $'+MIN+' (add $'+(MIN-sub()).toFixed(2)+'). Under that, we ship it.';else if(state==='nozip'&&ao)txt='Austin-area delivery only.'}
+if(n){if(n.textContent!==txt)n.textContent=txt;n.style.color=col;var dsp=txt?'':'none';if(n.style.display!==dsp)n.style.display=dsp}
+var cs=document.getElementById('kahoa-cart-shipping'),cl=cs&&cs.previousElementSibling;if(cl&&cl.textContent==='Shipping')cl.textContent='Delivery';var ft=document.getElementById('kahoa-freeship-text');var fw='Free Austin-area delivery · free shipping elsewhere on $80+';if(ft&&ft.textContent!==fw)ft.textContent=fw;
+}catch(e){}finally{busy=false}}
 var _o=window.openSquare;if(typeof _o==='function'){window.openSquare=function(){var r=_o.apply(this,arguments);try{apply()}catch(e){}setTimeout(apply,60);return r}}
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='sq-zip')setTimeout(apply,30)},true);
-function obs(){var m=document.getElementById('squareModal');if(!m||!window.MutationObserver)return;var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;apply()},40)}).observe(m,{childList:true,subtree:true})}
+document.addEventListener('click',function(){setTimeout(apply,30)},true);
+function obs(){['squareModal','kahoa-cart-freeship-bar','kahoa-cart-shipping'].forEach(function(id){var m=document.getElementById(id);if(!m||!window.MutationObserver)return;var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;apply()},40)}).observe(m,{childList:true,subtree:true,characterData:true})});apply()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',obs);else obs();
 })();</script>
