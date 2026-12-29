@@ -122,5 +122,27 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-sv]'
   var msg={scheduled:'They will get an email that it is scheduled for that date.',done:'They will get an email that it is done.',cancelled:'They will get an email that it is cancelled.'}[st];
   if(msg&&!confirm('Save? '+msg))return;b.disabled=true;
   A.call({action:'service_update',id:id,status:st,sched_date:sd,sched_note:sn}).then(function(r){b.disabled=false;A.note(r.ok?'Saved.'+(msg?' Partner notified.':''):(r.error||'Failed'),r.ok);if(r.ok)A.load()})});
-})();</script></body>
+})();</script><style id="k7-equip-css">.k7-eq{margin-top:10px;padding:10px 12px;border:1px dashed var(--line,#ddd);border-radius:8px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.k7-eq b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b4f2a;margin-right:4px}.k7-eq select,.k7-eq input{width:auto;margin:0;padding:7px 8px;font-size:13px}.k7-eq input{width:84px}.k7-eq .k7-eq-info{flex-basis:100%;color:#6b5a45}</style>
+<script id="k7-equip-admin-js">(function(){
+var EQ={refurb:['Refurbished',5000,0,0],compact_new:['New compact (15" wide)',5000,25000,12],commercial_new:['New commercial (23.5" wide, NSF)',10000,50000,12]};
+function d(c){return c==null||c===''?'':String(Math.round(c)/100)}
+function info(e){if(!e)return '';var s='Partner sees: '+e.label+', $'+d(e.lease)+'/mo'+(e.dep?', $'+d(e.dep)+' refundable deposit':', no deposit')+(e.min?', '+e.min+'-month minimum':', no minimum')+'. Waived at 2+ kegs a month.';if(e.start)s+=' Installed '+e.start+(e.min_end?', minimum term to '+e.min_end:'')+'.';if(!e.chosen)s+=' (Default. Save to confirm.)';return s}
+var prev=window.k7ServiceRender;
+window.k7ServiceRender=function(D){try{prev&&prev(D)}catch(e){}var A=window.k7Admin;if(!A||!D||!D.partners)return;
+  D.partners.forEach(function(p){var card=document.getElementById('p-'+p.id);if(!card||card.querySelector('.k7-eq'))return;var e=p.equip||{key:'refurb'};
+    var row=document.createElement('div');row.className='k7-eq';
+    row.innerHTML='<b>Kegerator</b><select>'+Object.keys(EQ).map(function(k){return '<option value="'+k+'"'+(k===e.key?' selected':'')+'>'+EQ[k][0]+'</option>'}).join('')+'</select>'+
+      '<label>Lease $<input type="number" min="0" step="1" data-f="lease"></label><label>Deposit $<input type="number" min="0" step="1" data-f="dep"></label>'+
+      '<button type="button" class="btn small line">Save kegerator</button><span class="k7-eq-info"></span>';
+    var sel=row.querySelector('select'),li=row.querySelector('[data-f=lease]'),di=row.querySelector('[data-f=dep]'),inf=row.querySelector('.k7-eq-info'),btn=row.querySelector('button');
+    function fill(useSaved){var k=sel.value,def=EQ[k];li.value=d(useSaved&&e.chosen?e.lease:def[1]);di.value=d(useSaved&&e.chosen?e.dep:def[2])}
+    fill(true);inf.textContent=info(p.equip);
+    sel.addEventListener('change',function(){fill(false)});
+    btn.addEventListener('click',function(){var k=sel.value,lv=li.value.trim(),dv=di.value.trim();
+      if(!confirm('Set '+p.business+' to '+EQ[k][0]+' at $'+(lv||d(EQ[k][1]))+'/mo with a $'+(dv||d(EQ[k][2]))+' deposit? Their agreement and order prices will use this.'))return;
+      btn.disabled=true;A.call({action:'equipment',partner_id:p.id,equip:k,lease_c:lv===''?'':Math.round(Number(lv)*100),kdep_c:dv===''?'':Math.round(Number(dv)*100)}).then(function(r){btn.disabled=false;if(!r||!r.ok){A.note((r&&r.error)||'Could not save.');return}A.note('Kegerator option saved for '+p.business+'.',true);A.load()}).catch(function(){btn.disabled=false;A.note('Could not reach the server.')})});
+    var acts=card.querySelector('.acts');if(acts&&acts.nextSibling)card.insertBefore(row,acts.nextSibling);else card.appendChild(row)});
+};
+})();</script>
+</body>
 </html>

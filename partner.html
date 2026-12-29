@@ -85,10 +85,10 @@
       <div>
         <h3>Kifaru kegs</h3>
         <div class="items">
-          <div class="item"><div class="d"><b>Kifaru Spice Cold Brew</b><small>5-gallon keg · about 80 twelve-ounce servings · <span data-p="cold"></span></small></div><div class="qty" data-k="cold"><button type="button" data-d="-1" aria-label="Less">−</button><span>0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
+          <div class="item"><div class="d"><b>Kifaru Spice Cold Brew</b><small>5-gallon keg · about 80 eight-ounce servings · <span data-p="cold"></span></small></div><div class="qty" data-k="cold"><button type="button" data-d="-1" aria-label="Less">−</button><span>0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
           <div class="item"><div class="d"><b>Kifaru Spice Nitro</b><small>5-gallon keg · about 64 servings · <span data-p="nitro"></span></small></div><div class="qty" data-k="nitro"><button type="button" data-d="-1" aria-label="Less">−</button><span>0</span><button type="button" data-d="1" aria-label="More">+</button></div></div>
         </div>
-        <label class="chk" id="kegerator-row" style="margin-top:12px"><input type="checkbox" id="o-kegerator"> <span>Install a Kahoa kegerator with this order <span class="muted">(no equipment deposit; $50/mo lease, waived at 2+ kegs a month; we handle all maintenance)</span></span></label>
+        <label class="chk" id="kegerator-row" style="margin-top:12px"><input type="checkbox" id="o-kegerator"> <span>Install a Kahoa kegerator with this order <span class="muted" id="k7-keg-terms">(Refurbished kegerator: $50 a month, no deposit, no minimum. Brand-new units: refundable deposit and a 12-month minimum. Lease and deposit waived at 2+ kegs a month. We handle all maintenance.)</span></span></label>
         <h3 style="margin-top:26px">Coffee beans <span class="muted" style="font-family:Montserrat;font-size:13px">5 lb cases · <span id="tier-text"></span></span></h3>
         <div class="items" id="beans"></div>
         <button type="button" class="btn small line" id="add-bean" style="margin-top:10px">+ Add a coffee</button>
@@ -283,7 +283,7 @@ function render(){
   $('card-form-title').textContent=p.card?'Replace your card':'Save a card';
   $('card-form').classList.toggle('hide',!p.signed);
   if(!p.signed)$('card-now').innerHTML+='<p class="muted" style="margin:8px 0 0">Sign the partner agreement first, then save your card here.</p>';
-  $('acct-kv').innerHTML=[['Business',p.business],['Email',p.email],['Payment terms',p.terms_label],['Sales tax',p.tax_exempt?'Exempt (certificate on file)':'8.25% on kegs and lease'],['Keg deposits held',p.keg_dep_held+' keg'+(p.keg_dep_held===1?'':'s')],['Kegerator',p.kegerator_dep?'Set up':'None yet'],['Agreement',p.signed?'Signed, version '+p.agreement_ver:'Not signed yet']].map(function(k){return '<dt>'+k[0]+'</dt><dd>'+esc(k[1])+'</dd>'}).join('');
+  $('acct-kv').innerHTML=[['Business',p.business],['Email',p.email],['Payment terms',p.terms_label],['Sales tax',p.tax_exempt?'Exempt (certificate on file)':'8.25% on kegs and lease'],['Keg deposits held',p.keg_dep_held+' keg'+(p.keg_dep_held===1?'':'s')],['Kegerator',(p.kegerator_dep||p.kegerator_out)&&p.equip?p.equip.label+' · $'+(p.equip.lease/100)+'/mo'+(p.equip.dep?' · $'+(p.equip.dep/100)+' refundable deposit':'')+(p.equip.min_end?' · minimum term to '+p.equip.min_end:'')+' (lease waived at 2+ kegs a month)':'None yet'],['Agreement',p.signed?'Signed, version '+p.agreement_ver:'Not signed yet']].map(function(k){return '<dt>'+k[0]+'</dt><dd>'+esc(k[1])+'</dd>'}).join('');
   var f=$('prof');['contact','phone','address','city','state','zip'].forEach(function(k){if(document.activeElement!==f[k])f[k].value=p[k]||''});
   $('notice-box').innerHTML=p.notice_end?'<div class="msg ok">Notice received. Your agreement ends '+longDate(p.notice_end)+'.</div>':'<button class="btn small line" id="notice-btn" type="button">Give 2 weeks\' notice</button>';
   if(!p.notice_end)$('notice-btn').onclick=giveNotice;
@@ -397,5 +397,14 @@ document.addEventListener('submit',async function(e){if(e.target.id!=='k7c-f')re
   var r=await P.post('care_request',body);if(!r.ok)return err(r.error||'Something went wrong. Please call or text (512) 956-4807.');
   $('k7c-form').innerHTML='<div class="msg ok" style="display:block">'+(KIND==='rush'?'Emergency delivery ordered'+(r.order_num?' (order '+esc(r.order_num)+')':'')+'. We will call to confirm the time.':KIND==='repair'?'Got it. We will call or text you to sort it out.':'Request sent. We will confirm with you.')+'</div>';
   document.querySelectorAll('#k7c-grid button').forEach(function(x){x.classList.remove('on')});P.reload()});
-})();</script></body>
+})();</script><script id="k7-equip-js">(function(){
+function money(c){c=Number(c)||0;return '$'+(c%100?(c/100).toFixed(2):String(c/100))}
+function terms(e){if(!e)return '';return e.label+': '+money(e.lease)+' a month'+(e.dep?' plus a '+money(e.dep)+' refundable deposit':', no deposit')+(e.min?', '+e.min+'-month minimum':', no minimum')+'. Lease'+(e.dep?' and deposit':'')+' waived at 2+ kegs a month. We install it and handle all maintenance, line cleaning and nitrogen.'}
+var prev=window.k7CareRender;
+window.k7CareRender=function(){try{prev&&prev()}catch(e){}
+  var P=window.k7P,D=P&&P.D&&P.D(),p=D&&D.partner,e=p&&p.equip,t=document.getElementById('k7-keg-terms');if(!e)return;
+  if(t)t.textContent='('+terms(e)+' Want a different kegerator? Text (512) 956-4807.)';
+};
+})();</script>
+</body>
 </html>
