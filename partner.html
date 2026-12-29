@@ -331,7 +331,7 @@ $('o-btn').onclick=async function(){var b=this;msg('o-msg');var it=items();if(!i
 
 // ---- agreement ----
 $('s-btn').onclick=function(){var b=this,n=$('s-name').value.trim();if(!n||!$('s-agree').checked){msg('s-msg','Type your full name and tick the box to sign.');return}b.disabled=true;
-  post('sign',{name:n,title:$('s-title').value.trim(),agree:true}).then(function(r){b.disabled=false;if(!r.ok){msg('s-msg',r.error);return}load().then(function(){tab('account')})})};
+  post('sign',{name:n,title:$('s-title').value.trim(),agree:true}).then(function(r){b.disabled=false;if(!r.ok){msg('s-msg',r.error);return}load().then(function(){var c=D&&D.partner&&D.partner.card;tab(c?'order':'account');msg(c?'o-msg':'c-msg','Agreement signed. A copy is on its way to your email. Next: '+(c?'place your order.':'save a card for your orders.'),true)})})};
 
 // ---- card ----
 $('c-btn').onclick=async function(){var b=this;msg('c-msg');b.disabled=true;b.textContent='Saving…';
@@ -417,6 +417,23 @@ window.k7CareRender=function(){try{prev&&prev()}catch(e){}
     var b=document.createElement('button');b.type='button';b.className='btn small line';b.textContent='Print or save a copy';b.style.marginLeft='6px';
     b.addEventListener('click',function(){var w=window.open('','_blank');if(!w){alert('Please allow pop-ups to print your copy.');return}var t=D.signed_copy.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});k7PrintCopy(w,'Kahoa partner agreement - '+p.business,'<pre>'+t+'</pre>')});box.appendChild(b)}
 };
+})();</script>
+<style id="k7-inst-css">#k7-inst{width:100%}.k7-inst-note{font-size:13px;color:#6b4f2a;margin-top:6px}@media (max-width:640px){#tabs.tabs{flex-wrap:wrap;overflow:visible;gap:0 2px}#tabs.tabs button{padding:10px 9px;font-size:12.5px}}</style>
+<script id="k7-inst-js">(function(){
+var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function lg(d){var t=new Date(d+'T12:00:00Z');return WD[t.getUTCDay()]+', '+MO[t.getUTCMonth()]+' '+t.getUTCDate()}
+function sync(){var P=window.k7P,D=P&&P.D&&P.D(),p=D&&D.partner,dt=document.getElementById('o-date'),kg=document.getElementById('o-kegerator');if(!p||!dt||!kg)return;
+  var sel=document.getElementById('k7-inst'),note=document.getElementById('k7-inst-note');
+  var days=(p.install_dates||[]).filter(function(d){return d>=p.earliest}),need=kg.checked&&!p.kegerator_dep&&!p.kegerator_out&&(p.install_dates||[]).length;
+  if(!need){dt.style.display='';if(sel)sel.style.display='none';if(note)note.remove();return}
+  if(!note){note=document.createElement('div');note.id='k7-inst-note';note.className='k7-inst-note';dt.parentNode.appendChild(note)}
+  if(!days.length){dt.style.display='';if(sel)sel.style.display='none';note.textContent='Your agreed install day has passed. Please call or text (512) 956-4807 and we will set a new one.';return}
+  if(!sel){sel=document.createElement('select');sel.id='k7-inst';dt.parentNode.insertBefore(sel,dt.nextSibling);sel.addEventListener('change',function(){dt.value=sel.value;dt.dispatchEvent(new Event('change',{bubbles:true}))})}
+  var html=days.map(function(d){return '<option value="'+d+'">'+lg(d)+'</option>'}).join('');if(sel.dataset.h!==html){sel.innerHTML=html;sel.dataset.h=html}
+  sel.style.display='';dt.style.display='none';if(days.indexOf(dt.value)<0){sel.value=days[0];dt.value=days[0];dt.dispatchEvent(new Event('change',{bubbles:true}))}else sel.value=dt.value;
+  note.textContent='Your kegerator install day, as agreed with Kahoa. We install it and deliver your first keg in the same visit.'}
+var prev=window.k7CareRender;window.k7CareRender=function(){try{prev&&prev()}catch(e){}sync()};
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='o-kegerator')sync()});
 })();</script>
 </body>
 </html>

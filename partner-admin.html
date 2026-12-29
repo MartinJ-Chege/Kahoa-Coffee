@@ -173,5 +173,16 @@ window.k7ServiceRender=function(D){try{prev&&prev(D)}catch(e){}var A=window.k7Ad
         k7PrintCopy(w,'Signed partner agreement - '+r.business,h)}).catch(function(){w.close();A.note('Could not reach the server.')})})});
 };
 })();</script>
+<script id="k7-inst-admin-js">(function(){
+var prev=window.k7ServiceRender;
+window.k7ServiceRender=function(D){try{prev&&prev(D)}catch(e){}var A=window.k7Admin;if(!A||!D||!D.partners)return;
+  D.partners.forEach(function(p){var card=document.getElementById('p-'+p.id),eq=card&&card.querySelector('.k7-eq');if(!eq||card.querySelector('.k7-inst'))return;
+    var row=document.createElement('div');row.className='k7-eq k7-inst';var d=p.install_dates||[];
+    row.innerHTML='<b>Install days</b>'+[0,1,2].map(function(i){return '<input type="date" data-i="'+i+'" value="'+(d[i]||'')+'" style="width:auto">'}).join('')+'<button type="button" class="btn small line">Save install days</button><span class="k7-eq-info">'+(d.length?'Partner can only choose these days for the order that includes the kegerator.':'No install days set: the partner can choose any delivery day for the kegerator.')+'</span>';
+    row.querySelector('button').addEventListener('click',function(){var b=this,v=[].map.call(row.querySelectorAll('input'),function(x){return x.value}).filter(Boolean).join(',');b.disabled=true;
+      A.call({action:'install_dates',partner_id:p.id,dates:v}).then(function(r){b.disabled=false;if(!r||!r.ok){A.note((r&&r.error)||'Could not save.');return}A.note('Install days saved for '+p.business+'.',true);A.load()}).catch(function(){b.disabled=false;A.note('Could not reach the server.')})});
+    eq.parentNode.insertBefore(row,eq.nextSibling)});
+};
+})();</script>
 </body>
 </html>
