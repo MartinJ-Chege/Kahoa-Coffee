@@ -435,5 +435,15 @@ function sync(){var P=window.k7P,D=P&&P.D&&P.D(),p=D&&D.partner,dt=document.getE
 var prev=window.k7CareRender;window.k7CareRender=function(){try{prev&&prev()}catch(e){}sync()};
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='o-kegerator')sync()});
 })();</script>
+<script id="k7-kegreq-js">(function(){
+function lock(){var P=window.k7P,D=P&&P.D&&P.D(),p=D&&D.partner,kg=document.getElementById('o-kegerator');if(!p||!kg)return;
+  var need=!!(p.equip&&p.equip.chosen&&!p.kegerator_dep&&!p.kegerator_out),n=document.getElementById('k7-kegreq');
+  if(!need){if(kg.dataset.req){kg.disabled=false;delete kg.dataset.req}if(n)n.remove();return}
+  kg.dataset.req='1';kg.disabled=true;if(!kg.checked){kg.checked=true;kg.dispatchEvent(new Event('change',{bubbles:true}))}
+  if(!n){n=document.createElement('div');n.id='k7-kegreq';n.style.cssText='font-size:13px;font-weight:600;color:#2a7a3b;margin:6px 0 0 34px';var row=document.getElementById('kegerator-row');if(row)row.parentNode.insertBefore(n,row.nextSibling)}
+  n.textContent='\u2713 Your kegerator is included with this first order, as agreed. We install it on delivery day.'}
+var prev=window.k7CareRender;window.k7CareRender=function(){try{prev&&prev()}catch(e){}lock()};
+document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#tabs button[data-t="order"]'))setTimeout(lock,0)});
+})();</script>
 </body>
 </html>
