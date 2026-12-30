@@ -126,7 +126,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-sv]'
 <script id="k7-equip-admin-js">(function(){
 var EQ={refurb:['Refurbished',5000,0,0],compact_new:['New compact (15" wide)',5000,25000,12],commercial_new:['New commercial (23.5" wide, NSF)',10000,50000,12]};
 function d(c){return c==null||c===''?'':String(Math.round(c)/100)}
-function info(e){if(!e)return '';var s='Partner sees: '+e.label+', $'+d(e.lease)+'/mo'+(e.dep?', $'+d(e.dep)+' refundable deposit':', no deposit')+(e.min?', '+e.min+'-month minimum':', no minimum')+(e.key==='refurb'?'. Lease waived at 2+ kegs a month.':'. New unit: lease and deposit apply at any order size.');if(e.start)s+=' Installed '+e.start+(e.min_end?', minimum term to '+e.min_end:'')+'.';if(!e.chosen)s+=' (Default. Save to confirm.)';return s}
+function info(e){if(!e)return '';var s='Partner sees: '+e.label+', '+(e.lease?'$'+d(e.lease)+'/mo':'lease waived for this account')+(e.dep?', $'+d(e.dep)+' refundable deposit':', no deposit')+(e.min?', '+e.min+'-month minimum':', no minimum')+(!e.lease?'.':e.key==='refurb'?'. Lease waived at 2+ kegs a month.':'. New unit: lease and deposit apply at any order size.');if(e.start)s+=' Installed '+e.start+(e.min_end?', minimum term to '+e.min_end:'')+'.';if(!e.chosen)s+=' (Default. Save to confirm.)';return s}
 var prev=window.k7ServiceRender;
 window.k7ServiceRender=function(D){try{prev&&prev(D)}catch(e){}var A=window.k7Admin;if(!A||!D||!D.partners)return;
   D.partners.forEach(function(p){var card=document.getElementById('p-'+p.id);if(!card||card.querySelector('.k7-eq'))return;var e=p.equip||{key:'refurb'};
