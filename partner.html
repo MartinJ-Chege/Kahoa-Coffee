@@ -275,7 +275,7 @@ function render(){
   $('date-note').textContent=(p.terms==='prepaid'?'During your first 3 months, orders are paid in advance and delivered at least 5 business days out. ':'')+'Deliveries are on weekdays. Earliest: '+longDate(p.earliest)+'.';
   $('pay-saved-row').classList.toggle('hide',!p.card);$('pay-saved-label').textContent=p.card?'('+p.card+')':'';
   $('pay-later-label').textContent=p.terms==='prepaid'?'Pay later in my account (due 5 business days before delivery)':'Invoice me ('+p.terms_label+')';
-  var cur=document.querySelector('input[name=pay]:checked');if(!cur||(cur.value==='saved_card'&&!p.card)){var def=p.card?'saved_card':(p.terms==='prepaid'?'new_card':'later');document.querySelector('input[name=pay][value='+def+']').checked=true}
+  $('pay-later-row').classList.toggle('hide',p.terms==='prepaid');var cur=document.querySelector('input[name=pay]:checked');if(!cur||(cur.value==='saved_card'&&!p.card)||(cur.value==='later'&&p.terms==='prepaid')){var def=p.card?'saved_card':(p.terms==='prepaid'?'new_card':'later');document.querySelector('input[name=pay][value='+def+']').checked=true}
   syncPay();
   // account
   $('card-now').innerHTML=p.card?'<b>'+esc(p.card)+'</b><br><span class="muted">Automatic payments: '+(p.autopay?'<b style="color:var(--ok)">On</b>':'Off')+'</span><div style="margin-top:10px"><button class="btn small line" id="auto-toggle">'+(p.autopay?'Turn off automatic payments':'Turn on automatic payments')+'</button></div>':'<span class="muted">No card saved yet.</span>';
