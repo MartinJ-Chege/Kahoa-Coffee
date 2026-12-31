@@ -69,6 +69,7 @@
   from = "/sample"
   to = "/shop.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/sample.html"
