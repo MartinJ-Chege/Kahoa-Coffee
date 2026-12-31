@@ -747,7 +747,7 @@ function admQuoteEdit(id){var q=id?qFind(id):null,b=$('adm-body');QEDIT=id||null
    '<label class="lbl2">Venue / address (optional)</label><input type="text" id="qv" value="'+E(q?q.venue:'')+'" maxlength="200"></div>'+
    '<div class="card"><div class="qt">Line items</div><div id="qitems"></div>'+
    '<select id="qpre" onchange="qAddPreset()"><option value="">+ Add a common item…</option>'+QPRESETS.map(function(p,i){return '<option value="'+i+'">'+E(p[0])+(p[1]?' · '+qM(p[1]):'')+'</option>'}).join('')+'</select>'+
-   '<button class="link" onclick="qAddRow()">+ Add a blank line</button><div id="qtot" class="qtot"></div>'+
+   '<button class="link" onclick="qAddRow()">+ Add a blank line</button> <button class="link" onclick="qAddTravel()">+ Add travel from the venue address</button><div id="qtv" style="font-size:12px;opacity:.75;margin:4px 0 8px"></div><div id="qtot" class="qtot"></div>'+
    '<label class="lbl2">Deposit to hold the date</label><div class="row2"><input type="number" id="qdp" min="10" max="100" step="5" value="'+(q?q.deposit_pct:50)+'" oninput="qTot()"><span class="qpct">%</span></div></div>'+
    '<div class="card"><label class="lbl2" style="margin-top:0">Note to the client (optional)</label><textarea id="qn" rows="3" maxlength="1500" placeholder="Shows at the top of their quote and in the email">'+E(q?q.note:'')+'</textarea>'+
    '<button class="btn wide" onclick="qSave()">Save quote</button><div class="err" id="qerr"></div><div class="fine">Prices are before tax. We add 8.25% Texas sales tax. The client sees two prices: bank transfer or Zelle, and card (+3%).</div></div>';
@@ -764,4 +764,20 @@ function qTot(){var el=$('qtot');if(!el)return;var sub=window._QI.reduce(functio
 function qSave(){var e=$('qerr');e.textContent='';
   A('quote_save',{id:QEDIT,client:$('qc').value,company:$('qco').value,email:$('qe').value,phone:$('qph').value,event:$('qev').value,event_date:$('qd').value,days:Math.max(1,Math.min(14,Math.round(+$('qdays').value)||1)),start:$('qst').value,end:$('qen').value,venue:$('qv').value,note:$('qn').value,deposit_pct:+$('qdp').value,items:window._QI}).then(function(d){
     if(!d.ok){e.textContent=d.error;return}A('quotes').then(function(x){if(x.ok){QUOTES=x.quotes;admQuote(d.id)}})})}
-</script></body></html>
+</script><script id="k7-quote-travel">
+function qAddTravel(){var m=$('qtv'),v=($('qv').value||'').trim();if(!m)return;
+  if(v.length<6){m.textContent='Type the venue address above first.';return;}
+  m.textContent='Looking up the venue...';
+  fetch('https://kahoa-checkoutout.chegekibuthu1.workers.dev/travel/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address:v})}).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){m.textContent="Couldn't find that address on the map. Add travel by hand with 'Travel beyond 30 miles (per mile)'.";return;}
+    var days=Math.max(1,Math.min(14,Math.round(+($('qdays')?$('qdays').value:1))||1)),h=Math.floor(j.mins/60),drive=(h?h+' hr '+(j.mins%60)+' min':j.mins+' min');
+    window._QI=window._QI.filter(function(it){return !/^Travel \(|^Long-distance fee/.test(it.d||'')});
+    if(!window._QI.length)window._QI.push({d:'',q:1,p:0});
+    if(j.cents>0){var blank=window._QI.length===1&&!window._QI[0].d&&!window._QI[0].p;var add=[{d:'Travel ('+j.miles+' miles each way: '+(j.miles*2)+' round-trip miles x $1.50'+(days>1?', per event day':'')+')',q:days,p:j.cents}];
+      if(j.fee>0)add.push({d:'Long-distance fee (drive over 2 hours each way'+(days>1?', per event day':'')+')',q:days,p:j.fee});
+      window._QI=blank?add:window._QI.concat(add);qDraw();
+      m.textContent=(j.label||v)+': '+j.miles+' miles each way, about '+drive+' drive. Added '+qM((j.cents+j.fee)*days)+(days>1?' ('+days+' round trips; change to 1 if the team stays overnight)':'')+'.';}
+    else{qDraw();m.textContent=(j.label||v)+': '+j.miles+' miles from downtown Austin, so travel is included. Nothing added.';}
+  }).catch(function(){m.textContent="Couldn't reach the lookup. Try again, or add travel by hand.";});}
+</script>
+</body></html>
