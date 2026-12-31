@@ -276,7 +276,7 @@ document.addEventListener('DOMContentLoaded',function(){var e=document.getElemen
     </label>
     <label class="prod-card" style="flex:1;cursor:pointer;text-align:center;padding:14px 8px;">
       <input type=radio name=cb-paytype value=full onchange=cbCalc()><br>
-      <span style="font-size:13px;color:#fff;">Pay 100% <span style="color:var(--gold);">(Save 5%)</span></span><br>
+      <span style="font-size:13px;color:#fff;">Pay 100% <span id=cb-save5 style="color:var(--gold);">(Save 5%)</span></span><br>
       <span id=cb-full-amt style="color:var(--gold);font-weight:700;">$0.00</span>
     </label>
   </div>
@@ -308,7 +308,7 @@ var ADDON_MANDAZI_PER50=80;
 var ADDON_COLDBREW_BREAK=75;
 var CB_TAX_RATE=0.0825;
 var CB_FULLPAY_DISCOUNT=0.05;
-function cbMoney(preTax,brandPreTax,pct){var pre=Math.round(preTax*100),br=Math.round(brandPreTax*100),tax=Math.floor((pre*825+5000)/10000),grand=pre+tax,brNow=br+Math.floor((br*825+5000)/10000),svc=grand-brNow,pc=Math.round(pct*100),svcFull=Math.floor((svc*95+50)/100);return {pre:pre,tax:tax,grand:grand,brNow:brNow,svc:svc,dep:Math.floor((svc*pc+50)/100)+brNow,full:svcFull+brNow,save:svc-svcFull};}
+function cbMoney(preTax,brandPreTax,pct){var pre=Math.round(preTax*100),br=Math.round(brandPreTax*100),tax=Math.floor((pre*825+5000)/10000),grand=pre+tax,brNow=br+Math.floor((br*825+5000)/10000),svc=grand-brNow,pc=Math.round(pct*100),svcFull=(typeof cbShort==='function'&&cbShort())?svc:Math.floor((svc*95+50)/100);return {pre:pre,tax:tax,grand:grand,brNow:brNow,svc:svc,dep:Math.floor((svc*pc+50)/100)+brNow,full:svcFull+brNow,save:svc-svcFull};}
 function cbDepPct(){return cbSelectedPkg==='break'?0.5:0.3;}
 function cbDaysOut(){var d=(document.getElementById('cb-date')||{}).value;if(!d)return null;var t=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});return Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(t+'T12:00:00Z'))/86400000);}
 function cbShort(){var n=cbDaysOut();return n!==null&&n<=7;}
@@ -388,7 +388,7 @@ function cbGoSign(){
     ['Add-ons',txt('cb-addon-total')],['Travel',cbTravelTotalStr()],
     ['Sales tax (8.25%)',txt('cb-tax-total')],
     ['Event total',txt('cb-grand-total')],
-    [payType==='deposit'?'Due today ('+Math.round(cbDepPct()*100)+'% deposit'+((['cb-addon-sticker','cb-addon-sleeve','cb-addon-print'].some(function(i){var e=document.getElementById(i);return e&&e.checked}))?' + custom cups/stickers, paid in full':'')+')':'Due today (paid in full, 5% off service)',txt(payType==='deposit'?'cb-deposit-amt':'cb-full-amt')]
+    [payType==='deposit'?'Due today ('+Math.round(cbDepPct()*100)+'% deposit'+((['cb-addon-sticker','cb-addon-sleeve','cb-addon-print'].some(function(i){var e=document.getElementById(i);return e&&e.checked}))?' + custom cups/stickers, paid in full':'')+')':(cbShort()?'Due today (paid in full)':'Due today (paid in full, 5% off service)'),txt(payType==='deposit'?'cb-deposit-amt':'cb-full-amt')]
   ];
   var draft={service:'cart',key:cbOrderKey(),returnUrl:'/vip-cart.html',
     order:Object.assign({},f,{dateLong:cbDateLong(f.date),timeLabel:cbTimeLabel(f.time),paytype:payType}),
@@ -533,7 +533,7 @@ function cbCalc(){
   brandingChargeNow=_m.brNow/100;serviceTotal=_m.svc/100;depositAmt=_m.dep/100;fullPayAmt=_m.full/100;
   document.getElementById('cb-deposit-amt').textContent='$'+depositAmt.toFixed(2);
   document.getElementById('cb-full-amt').textContent='$'+fullPayAmt.toFixed(2);
-  (function(){var dr=document.querySelector('input[name=cb-paytype][value=deposit]'),fr=document.querySelector('input[name=cb-paytype][value=full]');if(!dr||!fr)return;if(cbShort()){fr.checked=true;dr.disabled=true;dr.parentNode.style.opacity='0.45';document.getElementById('cb-dep-label').textContent='Deposit not available';}else{dr.disabled=false;dr.parentNode.style.opacity='';}})();
+  (function(){var dr=document.querySelector('input[name=cb-paytype][value=deposit]'),fr=document.querySelector('input[name=cb-paytype][value=full]');if(!dr||!fr)return;var _s5=document.getElementById('cb-save5');if(_s5)_s5.style.display=cbShort()?'none':'';if(cbShort()){fr.checked=true;dr.disabled=true;dr.parentNode.style.opacity='0.45';document.getElementById('cb-dep-label').textContent='Deposit not available';}else{dr.disabled=false;dr.parentNode.style.opacity='';}})();
 
   var payType=document.querySelector('input[name=cb-paytype]:checked').value;
   var balanceNote=document.getElementById('cb-balance-note');
@@ -541,7 +541,7 @@ function cbCalc(){
   if(payType==='deposit'){
     balanceNote.textContent='Remaining $'+(grandTotal-depositAmt).toFixed(2)+' due 7 days before your event. We\'ll email you a link to pay it.'+brandingNote;
   }else if(cbShort()){
-    balanceNote.textContent='Your event is less than a week away, so full payment holds your date. You still save 5% on service, and nothing more is due before your event.'+brandingNote;
+    balanceNote.textContent='Your event is a week away or less, so full payment holds your date. Nothing more is due before your event.'+brandingNote;
   }else{
     balanceNote.textContent='Paid in full today \u2014 you save $'+(_m.save/100).toFixed(2)+' on service, nothing more due before your event.'+brandingNote;
   }
@@ -711,8 +711,8 @@ async function cbSubmit(){
       }catch(e){}}
       if(typeof emailjs!=='undefined'){
         emailjs.init(EJKEY);
-        var notes=calNote+' Package: '+pkgName+' ($'+pkgPrice.toFixed(2)+'). Service time: '+(CART_HRS[cbSelectedPkg]+xh)+' hours'+(xh?' ('+xh+' extra booked)':'')+'. Service Style: '+styleChoice+'. Cold Brew on Tap: '+flavorChoice+'. Signature Drinks: '+(drinkChoice||'None selected')+'. Add-ons: '+addonSummary+'. Subtotal: $'+preTax.toFixed(2)+'. Tax (8.25%): $'+taxTotal.toFixed(2)+'. Event total: $'+grandTotal.toFixed(2)+'. Charged today ('+(payType==='deposit'?Math.round(cbDepPct()*100)+'% deposit':'paid in full, 5% discount applied')+'): $'+chargeNow.toFixed(2)+'. '+(payType==='deposit'?'Balance due 7 days before event: $'+(grandTotal-chargeNow).toFixed(2)+'.':'Discount savings: $'+(grandTotal-chargeNow).toFixed(2)+'.')+' Event time: '+time+'. Signed: '+signature+'. Extra time ($'+(xhRate+CART_OT_ADD)+'/hr)/guests invoice terms acknowledged: '+(agreedOverage?'YES':'NO')+' ('+new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})+' Central).';
-        var _hrs=CART_HRS[cbSelectedPkg]+xh;var booking_details=['Package: '+pkgName+' ($'+pkgPrice.toFixed(2)+')','Date: '+cbDateLong(date)+' at '+cbTimeLabel(time),'Service time: '+_hrs+' hours'+(xh?' ('+xh+' extra hour'+(xh===1?'':'s')+' booked)':''),'Guests: about '+guests,'Service style: '+styleChoice,'On tap: '+flavorChoice,'Signature drinks: '+(drinkChoice||'None selected'),'Add-ons: '+addonSummary,'','Subtotal: $'+preTax.toFixed(2),cbTravelEmail(),'Sales tax (8.25%): $'+taxTotal.toFixed(2),'Event total: $'+grandTotal.toFixed(2),'Paid today: $'+chargeNow.toFixed(2)+(payType==='deposit'?' ('+Math.round(cbDepPct()*100)+'% deposit)':' (paid in full, 5% off service)'),(payType==='deposit'?'Balance due 7 days before your event: $'+(grandTotal-chargeNow).toFixed(2)+'. We will email you a link to pay it.':'Nothing more is due before your event.'),'','If your event runs past '+_hrs+' hours, extra time is $'+(xhRate+CART_OT_ADD)+' per hour. If more than 15% more guests come than your count, it is $7 per extra guest. Either is invoiced after the event.'].join('\n');
+        var notes=calNote+' Package: '+pkgName+' ($'+pkgPrice.toFixed(2)+'). Service time: '+(CART_HRS[cbSelectedPkg]+xh)+' hours'+(xh?' ('+xh+' extra booked)':'')+'. Service Style: '+styleChoice+'. Cold Brew on Tap: '+flavorChoice+'. Signature Drinks: '+(drinkChoice||'None selected')+'. Add-ons: '+addonSummary+'. Subtotal: $'+preTax.toFixed(2)+'. Tax (8.25%): $'+taxTotal.toFixed(2)+'. Event total: $'+grandTotal.toFixed(2)+'. Charged today ('+(payType==='deposit'?Math.round(cbDepPct()*100)+'% deposit':(cbShort()?'paid in full, booked within 7 days':'paid in full, 5% discount applied'))+'): $'+chargeNow.toFixed(2)+'. '+(payType==='deposit'?'Balance due 7 days before event: $'+(grandTotal-chargeNow).toFixed(2)+'.':(cbShort()?'No discount (booked within 7 days).':'Discount savings: $'+(grandTotal-chargeNow).toFixed(2)+'.'))+' Event time: '+time+'. Signed: '+signature+'. Extra time ($'+(xhRate+CART_OT_ADD)+'/hr)/guests invoice terms acknowledged: '+(agreedOverage?'YES':'NO')+' ('+new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})+' Central).';
+        var _hrs=CART_HRS[cbSelectedPkg]+xh;var booking_details=['Package: '+pkgName+' ($'+pkgPrice.toFixed(2)+')','Date: '+cbDateLong(date)+' at '+cbTimeLabel(time),'Service time: '+_hrs+' hours'+(xh?' ('+xh+' extra hour'+(xh===1?'':'s')+' booked)':''),'Guests: about '+guests,'Service style: '+styleChoice,'On tap: '+flavorChoice,'Signature drinks: '+(drinkChoice||'None selected'),'Add-ons: '+addonSummary,'','Subtotal: $'+preTax.toFixed(2),cbTravelEmail(),'Sales tax (8.25%): $'+taxTotal.toFixed(2),'Event total: $'+grandTotal.toFixed(2),'Paid today: $'+chargeNow.toFixed(2)+(payType==='deposit'?' ('+Math.round(cbDepPct()*100)+'% deposit)':(cbShort()?' (paid in full)':' (paid in full, 5% off service)')),(payType==='deposit'?'Balance due 7 days before your event: $'+(grandTotal-chargeNow).toFixed(2)+'. We will email you a link to pay it.':'Nothing more is due before your event.'),'','If your event runs past '+_hrs+' hours, extra time is $'+(xhRate+CART_OT_ADD)+' per hour. If more than 15% more guests come than your count, it is $7 per extra guest. Either is invoiced after the event.'].join('\n');
         var tp={is_booking:'yes',booking_details:booking_details,to_email:'info@kahoa.shop',checkout_url:data.receipt_url||'',order_type:'VIP COFFEE CART BOOKING',customer_name:name,customer_email:email,customer_phone:phone,customer_address:location,product_name:'Coffee Cart \u2014 '+pkgName,grind:date+' '+time,price:'$'+chargeNow.toFixed(2)+' charged today',notes:notes};
         emailjs.send(EJSVC,EJTMPL,tp).catch(function(e){console.error('Cart booking email error',e);});
         var custTp=Object.assign({},tp,{to_email:email,order_type:'Your Kahoa Coffee Cart Booking'});
