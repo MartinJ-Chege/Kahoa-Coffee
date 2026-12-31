@@ -94,7 +94,7 @@ function cbTravelDetail(){
   if(cbTravel.state==='fail')return "We couldn't find this address on the map. You can still book, and we'll email you any travel charge before your balance is due.";
   var t=cbTravel;
   if(!t.cents)return 'Included: '+(t.miles<=1?'under a mile':t.miles+' miles')+' from downtown Austin.';
-  return t.miles+' miles each way ('+cbTravelDrive(t.mins)+'): '+(t.miles*2)+' round-trip miles x $1.50 = $'+(t.cents/100).toFixed(2)+(t.fee?', plus $'+(t.fee/100).toFixed(2)+' long-distance fee (drive over 1½ hours)':'')+'.';
+  return t.miles+' miles each way ('+cbTravelDrive(t.mins)+'): '+(t.miles*2)+' round-trip miles x $1.50 = $'+(t.cents/100).toFixed(2)+(t.fee?', plus $'+(t.fee/100).toFixed(2)+' long-distance fee (drive over 2 hours)':'')+'.';
 }
 function cbTravelEmail(){return 'Travel: '+cbTravelTotalStr()+(cbTravelOk()&&cbTravel.cents?' ('+cbTravelDetail().replace(/\.$/,'')+')':'');}
 function cbTravelShow(){
@@ -258,7 +258,7 @@ document.addEventListener('DOMContentLoaded',function(){var e=document.getElemen
     <div class=field><label class=lb for=cb-phone>Phone</label><input type=tel id=cb-phone autocomplete=tel placeholder="Phone"></div>
     <div class=field><label class=lb for=cb-location>Event address</label><input type=text id=cb-location placeholder="Event Location / Address"></div>
   </div>
-  <p style="margin:-4px 0 8px;font-size:12px;color:rgba(255,255,255,0.5);">Travel within 30 miles of downtown Austin is included. Farther venues are $1.50 per mile for the round trip, plus $50 if the drive is over 1½ hours each way. Enter your address and you'll see the exact amount before you pay.</p><div id=cb-travel-note style="display:none;margin:0 0 12px;padding:10px 12px;border:1px solid rgba(255,255,255,.15);border-radius:6px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.85)"></div>
+  <p style="margin:-4px 0 8px;font-size:12px;color:rgba(255,255,255,0.5);">Travel within 30 miles of downtown Austin is included. Farther venues are $1.50 per mile for the round trip, plus $50 if the drive is over 2 hours each way. Enter your address and you'll see the exact amount before you pay.</p><div id=cb-travel-note style="display:none;margin:0 0 12px;padding:10px 12px;border:1px solid rgba(255,255,255,.15);border-radius:6px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.85)"></div>
 
   <div class=st><span class=stn>6</span><span class=stt>Review and book</span></div>
   <div class=cart-totals style="display:block;margin-bottom:20px;">
