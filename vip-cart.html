@@ -337,7 +337,7 @@ function cbGoSign(){
     ['Add-ons',txt('cb-addon-total')],
     ['Sales tax (8.25%)',txt('cb-tax-total')],
     ['Event total',txt('cb-grand-total')],
-    [payType==='deposit'?'Due today (30% deposit + any custom branding)':'Due today (paid in full, 5% off service)',txt(payType==='deposit'?'cb-deposit-amt':'cb-full-amt')]
+    [payType==='deposit'?'Due today ('+Math.round(cbDepPct()*100)+'% deposit'+((['cb-addon-sticker','cb-addon-sleeve','cb-addon-print'].some(function(i){var e=document.getElementById(i);return e&&e.checked}))?' + custom cups/stickers, paid in full':'')+')':'Due today (paid in full, 5% off service)',txt(payType==='deposit'?'cb-deposit-amt':'cb-full-amt')]
   ];
   var draft={service:'cart',key:cbOrderKey(),returnUrl:'/vip-cart.html',
     order:Object.assign({},f,{dateLong:cbDateLong(f.date),timeLabel:cbTimeLabel(f.time),paytype:payType}),
