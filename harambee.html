@@ -178,7 +178,7 @@ rb.onclick=function(){
   rb.disabled=true;rb.textContent='Saving…';rm.textContent='';
   fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'swahili-coffee-2027',name:n,email:e,phone:p,guests:$('rg').value,updates:$('ru').checked})})
   .then(function(r){return r.json()}).then(function(j){
-    if(j&&j.ok){try{localStorage.setItem(K,'1')}catch(x){}done()}
+    if(j&&j.ok){try{localStorage.setItem(K,'1')}catch(x){}done();try{window.kahoaConfetti&&kahoaConfetti($('rd'))}catch(x){}}
     else{rm.textContent=(j&&j.error)||'Something went wrong. Please try again.';rb.disabled=false;rb.textContent='Save my spot'}
   }).catch(function(){rm.textContent='Could not reach us. Please try again.';rb.disabled=false;rb.textContent='Save my spot'});
 };
@@ -207,5 +207,31 @@ var tag=document.querySelector('.k7-hbag-tag');if(tag)tag.textContent='On sale n
 var ln=document.querySelector('.k7-hbag-launch');if(ln)ln.innerHTML='<strong style="color: rgb(229, 197, 90);">The Harambee Bag is on sale now.</strong> Get yours below.';
 [].forEach.call(document.querySelectorAll('details'),function(dt){var sm=dt.querySelector('summary');if(sm&&/When can I buy the Harambee Bag/.test(sm.textContent)){var pp=dt.querySelector('p');if(pp)pp.textContent='It is on sale now: right here on this page or in the Kahoa shop.'}});
 })();</script>
+<script id="k7-rsvp-confetti">(function(){var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;var KE=['#C8102E','#1E8A3C','#111111','#FFFFFF','#C8102E','#1E8A3C'];function curl(col,len,amp){
+    var w=amp*2+6,h=len,m=w/2;
+    var d='M'+m+' 1 C '+(m+amp)+' '+(h*.17)+','+(m-amp)+' '+(h*.33)+','+m+' '+(h*.5)+' S '+(m-amp)+' '+(h*.83)+','+m+' '+(h-1);
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block;overflow:visible"><path d="'+d+'" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  }var layer;function confetti(x,y,soft){
+    if(RM||!document.body.animate)return;
+    if(!layer){layer=document.createElement('div');layer.setAttribute('aria-hidden','true');layer.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:10049;contain:strict;touch-action:none';document.body.appendChild(layer)}
+    var n=40;
+    for(var i=0;i<n;i++){(function(){
+      var el=document.createElement('i'),col=KE[Math.floor(Math.random()*KE.length)],len=28+Math.random()*22,amp=3+Math.random()*4;
+      el.innerHTML=curl(col,len,amp);
+      el.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;margin:'+(-len/2)+'px 0 0 '+(-(amp+3))+'px;pointer-events:none;will-change:transform,opacity;line-height:0';
+      layer.appendChild(el);
+      var sp=(soft?230:300)+Math.random()*(soft?170:260),ang=-Math.PI/2+(Math.random()-.5)*(soft?3.4:2.6);
+      var vx=Math.cos(ang)*sp,vy=Math.sin(ang)*sp*(soft&&Math.sin(ang)<0?.55:1);
+      var k=3.1,vt=95+Math.random()*60,T=2.9,sway=8+Math.random()*14,ph=Math.random()*6.28,spin=(Math.random()-.5)*900,flip=3+Math.random()*4,N=30,kfs=[];
+      for(var q=0;q<=N;q++){
+        var f=q/N,t=f*T,e=(1-Math.exp(-k*t))/k;
+        var px=vx*e+Math.sin(t*4+ph)*sway*Math.min(1,t*1.2);
+        var py=(vy-vt)*e+vt*t;
+        kfs.push({transform:'translate('+px.toFixed(1)+'px,'+py.toFixed(1)+'px) rotate('+(spin*Math.pow(f,.7)).toFixed(0)+'deg) scale('+Math.cos(t*flip).toFixed(2)+',1)',opacity:f>.7?Math.max(0,1-(f-.7)/.3):1});
+      }
+      var a=el.animate(kfs,{duration:T*1000+Math.random()*400,easing:'linear',fill:'forwards',delay:Math.random()*90});
+      a.onfinish=function(){el.remove()};
+    })()}
+  }window.kahoaConfetti=function(el){try{var r=el.getBoundingClientRect();confetti(r.left+r.width/2,Math.max(40,r.top+Math.min(r.height,120)/2),false)}catch(e){}}})();</script>
 </body>
 </html>
