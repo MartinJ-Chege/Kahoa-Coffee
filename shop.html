@@ -1606,4 +1606,24 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='sq-zip
 document.addEventListener('click',function(){setTimeout(apply,30)},true);
 function obs(){['squareModal','kahoa-cart-freeship-bar','kahoa-cart-shipping'].forEach(function(id){var m=document.getElementById(id);if(!m||!window.MutationObserver)return;var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;apply()},40)}).observe(m,{childList:true,subtree:true,characterData:true})});apply()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',obs);else obs();
-})();</script>
+})();</script><script id="k7-co-short">
+(function(){
+  function run(){
+    var a2=document.getElementById('sq-address2'),dn=document.getElementById('sq-delivery-notes');
+    if(!a2&&!dn)return;
+    var dnBox=dn?dn.parentNode:null; // label + input
+    var link=document.createElement('button');link.type='button';link.id='k7-co-more';
+    link.textContent='+ Add apartment or delivery notes';
+    link.style.cssText='display:block;background:none;border:0;padding:10px 0 2px;min-height:40px;color:#8a5528;font:600 13px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left';
+    var anchor=a2||dnBox;anchor.parentNode.insertBefore(link,anchor.nextSibling);
+    var open=false;
+    function show(focus){if(open)return;open=true;if(a2)a2.style.display='';if(dnBox)dnBox.style.display='';link.style.display='none';if(focus&&a2)try{a2.focus()}catch(e){}}
+    if(a2)a2.style.display='none';if(dnBox)dnBox.style.display='none';
+    link.addEventListener('click',function(e){e.preventDefault();show(true);});
+    function has(){return (a2&&(a2.value||'').trim())||(dn&&(dn.value||'').trim());}
+    if(has())show(false);
+    var t=setInterval(function(){if(open){clearInterval(t);return;}if(has())show(false);},700);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
