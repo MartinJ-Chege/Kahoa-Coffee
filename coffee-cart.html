@@ -139,7 +139,7 @@ body{margin:0;background:var(--coffee-dark);color:var(--cream);font-family:Monts
 @media(max-width:640px){#cc-packages{padding:56px 0!important}#cc-packages #cb-root{padding:0 18px}#cb-root #cb-packages{grid-template-columns:1fr}}
 </style>
 </head>
-<body><script id="k7-cart-travel">
+<body><style id="k7-cup-hide-menu">body:has(#snDrawer.open) #kahoa-help-btn,body:has(#snDrawer.open) #kahoa-help-tip,body:has(#snDrawer.open) #kahoa-help-panel{display:none!important}</style><script id="k7-cart-travel">
 var CB_TRAVEL_URL='https://kahoa-checkoutout.chegekibuthu1.workers.dev/travel/quote';
 var cbTravel={addr:'',state:'none',cents:0,fee:0,miles:0,mins:0,label:'',p:null},cbTravelT=null;
 function cbZip(){var z=document.getElementById('cb-zip');return z?z.value.replace(/\D/g,'').slice(0,5):'';}function cbStreet(){var e=document.getElementById('cb-location');return e?e.value.trim():'';}function cbFullAddr(){var s=cbStreet(),z=cbZip();return s&&z&&s.indexOf(z)<0?s+', '+z:s;}function cbTravelAddr(){return cbStreet().length>=3&&cbZip().length===5?cbFullAddr():'';}

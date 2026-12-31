@@ -130,7 +130,7 @@ body{margin:0;background:var(--coffee-dark);color:var(--cream);font-family:Monts
 #ev-reserve form,#ev-inquire form{border-radius:24px}
 </style>
 </head>
-<body><script id="k7-ev-travel">
+<body><style id="k7-cup-hide-menu">body:has(#snDrawer.open) #kahoa-help-btn,body:has(#snDrawer.open) #kahoa-help-tip,body:has(#snDrawer.open) #kahoa-help-panel{display:none!important}</style><script id="k7-ev-travel">
 var evTv={addr:'',state:'none',cents:0,fee:0,miles:0,mins:0,label:''},evTvT=null;
 function evZip(){var z=document.getElementById('rs-zip');return z?z.value.replace(/\D/g,'').slice(0,5):'';}function evFullAddr(){var e=document.getElementById('rs-location'),s=e?e.value.trim():'',z=evZip();return s&&z&&s.indexOf(z)<0?s+', '+z:s;}function evTvAddr(){var e=document.getElementById('rs-location'),s=e?e.value.trim():'';return s.length>=3&&evZip().length===5?evFullAddr():'';}
 function evTvOk(){return evTv.state==='ok'&&evTv.addr===evTvAddr();}
