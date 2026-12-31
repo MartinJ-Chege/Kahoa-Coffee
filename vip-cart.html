@@ -791,11 +791,6 @@ async function cbSubmit(){
   function run(){
     var P=document.getElementById('section-cart');if(!P)return;
     var st=[].slice.call(P.querySelectorAll(':scope > div.st'));
-    // 1) package cards: "What's included"
-    [].forEach.call(P.querySelectorAll('.cb-pkg'),function(card){var inc=card.querySelector('.pk-inc');if(!inc)return;var h=card.querySelector('.pk-h');var add=card.querySelector('.pk-addons');
-      var wrap=document.createElement('div');inc.parentNode.insertBefore(wrap,inc);if(h)wrap.appendChild(h);wrap.appendChild(inc);if(add)wrap.appendChild(add);
-      var b=document.createElement('button');b.type='button';b.className='k7-inc-btn';b.textContent="What's included \u25BE";wrap.parentNode.insertBefore(b,wrap);wrap.classList.add('k7-folded');
-      b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var o=wrap.classList.toggle('k7-folded');b.textContent=o?"What's included \u25BE":"Hide what's included \u25B4";});});
     // 2) signature drinks list
     var dr=null;
     if(st[2]){var e=st[2].nextElementSibling;while(e&&e!==st[3]){if(e.querySelector&&e.querySelector('.cb-drink')){dr=e;break;}e=e.nextElementSibling;}}
