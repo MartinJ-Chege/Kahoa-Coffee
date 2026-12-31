@@ -80,7 +80,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-he
 <body><script id="k7-cart-travel">
 var CB_TRAVEL_URL='https://kahoa-checkoutout.chegekibuthu1.workers.dev/travel/quote';
 var cbTravel={addr:'',state:'none',cents:0,fee:0,miles:0,mins:0,label:'',p:null},cbTravelT=null;
-function cbTravelAddr(){var e=document.getElementById('cb-location');return e?e.value.trim():'';}
+function cbZip(){var z=document.getElementById('cb-zip');return z?z.value.replace(/\D/g,'').slice(0,5):'';}function cbStreet(){var e=document.getElementById('cb-location');return e?e.value.trim():'';}function cbFullAddr(){var s=cbStreet(),z=cbZip();return s&&z&&s.indexOf(z)<0?s+', '+z:s;}function cbTravelAddr(){return cbStreet().length>=3&&cbZip().length===5?cbFullAddr():'';}
 function cbTravelCur(){var a=cbTravelAddr();return a.length>=6&&cbTravel.addr===a;}
 function cbTravelOk(){return cbTravelCur()&&cbTravel.state==='ok';}
 function cbTravelDollars(){return cbTravelOk()?(cbTravel.cents+cbTravel.fee)/100:0;}
@@ -89,7 +89,7 @@ function cbTravelKey(){return cbTravelCur()?cbTravel.state+':'+(cbTravel.cents+c
 function cbTravelDrive(m){if(!m)return '';var h=Math.floor(m/60),r=m%60;return 'about '+(h?h+' hr'+(r?' '+r+' min':''):r+' min')+' drive';}
 function cbTravelTotalStr(){if(cbTravelAddr().length<6)return 'Add your address';if(!cbTravelCur()||cbTravel.state==='pending')return 'Checking...';if(cbTravel.state==='fail')return 'To be confirmed';return cbTravelDollars()>0?'$'+cbTravelDollars().toFixed(2):'Included';}
 function cbTravelDetail(){
-  if(cbTravelAddr().length<6)return 'Enter your event address to see travel.';
+  if(cbTravelAddr().length<6)return 'Add the street address and ZIP code to see travel.';
   if(!cbTravelCur()||cbTravel.state==='pending')return 'Checking travel for this address...';
   if(cbTravel.state==='fail')return "We couldn't find this address on the map. You can still book, and we'll email you any travel charge before your balance is due.";
   var t=cbTravel;
@@ -110,7 +110,7 @@ function cbTravelQuote(force){
   if(!force&&cbTravel.addr===a&&cbTravel.state!=='none')return cbTravel.p||Promise.resolve();
   cbTravel={addr:a,state:'pending',cents:0,fee:0,miles:0,mins:0,label:'',p:null};try{cbCalc()}catch(e){}
   var me=cbTravel;
-  me.p=fetch(CB_TRAVEL_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address:a})}).then(function(r){return r.json()}).then(function(j){
+  me.p=fetch(CB_TRAVEL_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address:a,zip:cbZip()})}).then(function(r){return r.json()}).then(function(j){
     if(cbTravel!==me)return;
     if(j&&j.ok){me.state='ok';me.cents=j.cents|0;me.fee=j.fee|0;me.miles=j.miles|0;me.mins=j.mins|0;me.label=String(j.label||'');}else{me.state='fail';}
   }).catch(function(){if(cbTravel===me)me.state='fail';}).then(function(){if(cbTravel===me){try{cbCalc()}catch(e){}}});
@@ -123,10 +123,10 @@ async function cbTravelReady(){
   if(cbTravelKey()!==before&&cbTravelOk()&&cbTravel.cents){if(err){err.textContent='We worked out travel for your address: '+cbTravelTotalStr()+'. Please check your total and the agreement, then continue.';err.style.display='block';}return false;}
   return true;
 }
-document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('cb-location');if(!e)return;
+document.addEventListener('DOMContentLoaded',function(){['cb-location','cb-zip'].forEach(function(id){var e=document.getElementById(id);if(!e)return;
   e.addEventListener('input',function(){clearTimeout(cbTravelT);cbTravelShow();cbTravelT=setTimeout(function(){cbTravelQuote(false)},900);});
   e.addEventListener('change',function(){clearTimeout(cbTravelT);cbTravelQuote(false);});
-  if(e.value.trim().length>=6)cbTravelQuote(false);});
+  });if(cbTravelAddr())cbTravelQuote(false);});
 </script><style id="k7-ba-back-css">#cb-sign-ov .bar button{white-space:nowrap;flex:0 0 auto}</style><script id="k7-ba-back-listen">window.addEventListener("message",function(e){if(e.origin===location.origin&&e.data&&e.data.kahoa==="ba-back"){var o=document.getElementById("cb-sign-ov");if(o){var b=o.querySelector("button");if(b)b.click()}}});</script><div class="k27"><header class="k7-head" style="position:relative" id="siteNav"><div class="k7-wrap k7-headin"><a href="/" class="k7-logo" aria-label="Kahoa Coffee home"><img src="/kahoa-logo-tight.webp" alt="Kahoa Coffee" width="110" height="40"></a><div class="k7-headr"><a class="k7-hcta" href="/shop.html">Shop coffee</a><button type="button" id="snToggle" class="sn-toggle k7-burger" aria-label="Open menu" onclick="toggleSideNav()"><span></span><span></span><span></span></button></div></div></header></div>
 <div class=wrap>
   
@@ -256,8 +256,9 @@ document.addEventListener('DOMContentLoaded',function(){var e=document.getElemen
   </div>
   <div class=two-col>
     <div class=field><label class=lb for=cb-phone>Phone</label><input type=tel id=cb-phone autocomplete=tel placeholder="Phone"></div>
-    <div class=field><label class=lb for=cb-location>Event address</label><input type=text id=cb-location placeholder="Event Location / Address"></div>
+    <div class=field><label class=lb for=cb-location>Event street address</label><input type=text id=cb-location autocomplete=street-address placeholder="Street address or venue"></div>
   </div>
+  <div class=field style="max-width:240px"><label class=lb for=cb-zip>Event ZIP code</label><input id=cb-zip type=text inputmode=numeric autocomplete=postal-code maxlength=5 placeholder="e.g. 78701"></div>
   <p style="margin:-4px 0 8px;font-size:12px;color:rgba(255,255,255,0.5);">Travel within 30 miles of downtown Austin is included. Farther venues are $1.50 per mile for the round trip, plus $50 if the drive is over 2 hours each way. Enter your address and you'll see the exact amount before you pay.</p><div id=cb-travel-note style="display:none;margin:0 0 12px;padding:10px 12px;border:1px solid rgba(255,255,255,.15);border-radius:6px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.85)"></div>
 
   <div class=st><span class=stn>6</span><span class=stt>Review and book</span></div>
@@ -332,7 +333,7 @@ function cbVal(id){var el=document.getElementById(id);return el?el.value.trim():
 function cbDrinks(){return Array.prototype.slice.call(document.querySelectorAll('.cb-drink:checked')).map(function(e){return e.value;}).join(', ');} function cbTapsSync(){var c=document.getElementById('cb-tap-cold'),n=document.getElementById('cb-tap-nitro'),h=document.getElementById('cb-flavor');if(!c||!n||!h)return;if(!c.checked&&!n.checked){c.checked=true;}var v=[];if(c.checked)v.push('Kifaru Spice Cold Brew');if(n.checked)v.push('Kifaru Spice Nitro');h.value=v.join(' + ');h.dispatchEvent(new Event('input'));} function cbOrderFields(){
   var addons={};
   Object.keys(CB_ADDON_IDS).forEach(function(k){addons[k]=document.getElementById(CB_ADDON_IDS[k]).checked;});
-  return {pkg:cbSelectedPkg,date:cbVal('cb-date'),time:cbVal('cb-time'),guests:Math.max(1,parseInt(document.getElementById('cb-guests').value)||1),flavor:cbVal('cb-flavor'),drinks:cbDrinks(),style:cbVal('cb-style'),location:cbVal('cb-location'),xhours:cbXh(),addons:addons};
+  return {pkg:cbSelectedPkg,date:cbVal('cb-date'),time:cbVal('cb-time'),guests:Math.max(1,parseInt(document.getElementById('cb-guests').value)||1),flavor:cbVal('cb-flavor'),drinks:cbDrinks(),style:cbVal('cb-style'),location:cbFullAddr(),street:cbStreet(),zip:cbZip(),xhours:cbXh(),addons:addons};
 }
 function cbOrderKey(){return JSON.stringify(cbOrderFields())+'|tv:'+cbTravelKey();}
 function cbSignedRecord(){var s=baLoad(BA_SIGNED_KEY);return(s&&cbSelectedPkg&&s.key===cbOrderKey())?s:null;}
@@ -417,7 +418,7 @@ function cbRestoreDraft(){
   if(!d||!d.order)return;
   var o=d.order,c=d.client||{};
   var set=function(id,v){var el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.value=v;};
-  set('cb-date',o.date);set('cb-time',o.time);set('cb-guests',o.guests);set('cb-xhours',o.xhours||0);set('cb-flavor',o.flavor);(function(){var fl=o.flavor||'';var c=document.getElementById('cb-tap-cold'),n=document.getElementById('cb-tap-nitro');if(c)c.checked=fl.indexOf('Cold Brew')!==-1||fl.indexOf('Nitro')===-1;if(n)n.checked=fl.indexOf('Nitro')!==-1;var dl=(o.drinks||'').split(', ');document.querySelectorAll('.cb-drink').forEach(function(e){e.checked=dl.indexOf(e.value)!==-1;});})();set('cb-style',o.style);set('cb-location',o.location);
+  set('cb-date',o.date);set('cb-time',o.time);set('cb-guests',o.guests);set('cb-xhours',o.xhours||0);set('cb-flavor',o.flavor);(function(){var fl=o.flavor||'';var c=document.getElementById('cb-tap-cold'),n=document.getElementById('cb-tap-nitro');if(c)c.checked=fl.indexOf('Cold Brew')!==-1||fl.indexOf('Nitro')===-1;if(n)n.checked=fl.indexOf('Nitro')!==-1;var dl=(o.drinks||'').split(', ');document.querySelectorAll('.cb-drink').forEach(function(e){e.checked=dl.indexOf(e.value)!==-1;});})();set('cb-style',o.style);set('cb-location',o.street!=null?o.street:o.location);set('cb-zip',o.zip||'');
   set('cb-name',c.name);set('cb-email',c.email);set('cb-phone',c.phone);
   if(o.paytype){var r=document.querySelector('input[name=cb-paytype][value='+o.paytype+']');if(r)r.checked=true;}
   if(o.pkg)cbSelectPkg(o.pkg);
@@ -588,7 +589,7 @@ async function cbInitCard(){
   cbCardStarting=false;
 }
 window.addEventListener('load',function(){
-  ['cb-date','cb-time','cb-location','cb-flavor','cb-style'].forEach(function(id){
+  ['cb-date','cb-time','cb-location','cb-zip','cb-flavor','cb-style'].forEach(function(id){
     var el=document.getElementById(id);
     if(el){el.addEventListener('input',cbCalc);el.addEventListener('change',cbCalc);}
   });
@@ -607,7 +608,7 @@ async function cbSubmit(){
   var name=document.getElementById('cb-name').value.trim();
   var email=document.getElementById('cb-email').value.trim();
   var phone=document.getElementById('cb-phone').value.trim();
-  var location=document.getElementById('cb-location').value.trim();
+  var location=cbFullAddr(),evZip=cbZip();
   var date=document.getElementById('cb-date').value;
   var time=document.getElementById('cb-time').value;
   var guests=Math.max(1,parseInt(document.getElementById('cb-guests').value)||1);
@@ -617,6 +618,7 @@ async function cbSubmit(){
   var errEl=document.getElementById('cb-err');
   errEl.style.display='none';
   if(!name||!email||!location||!date||!time){var _m=[];if(!name)_m.push('your name');if(!email)_m.push('email');if(!date)_m.push('event date');if(!time)_m.push('start time');if(!location)_m.push('event location');errEl.textContent='Please fill in: '+_m.join(', ')+'.';errEl.style.display='block';return;}
+  if(!/^\d{5}$/.test(evZip)){errEl.textContent='Please add the 5-digit ZIP code for your event address.';errEl.style.display='block';var _zf=document.getElementById('cb-zip');if(_zf){_zf.scrollIntoView({behavior:'smooth',block:'center'});_zf.focus();}return;}
   if(styleChoice==='Pour-Over Reserve'&&document.getElementById('cb-addon-latte').checked){errEl.textContent='The latte art printer needs the espresso bar. Choose Espresso Bar or Both, or remove the printer.';errEl.style.display='block';return;}
   if(cbTooMany()){errEl.innerHTML=document.getElementById('cb-guest-warn').innerHTML;errEl.style.display='block';document.getElementById('cb-guests').scrollIntoView({behavior:'smooth',block:'center'});return;}
   var agreedOverage=document.getElementById('cb-agree-overage').checked;
@@ -695,7 +697,7 @@ async function cbSubmit(){
       unit_price_cents:Math.round(chargeNow*100),
       shipping:null,
       buyer:{name:name,email:email,phone:phone,address:location},
-      booking:(function(){var f=cbOrderFields();return {pkg:cbSelectedPkg,guests:guests,xhours:xh,date:date,pay_type:payType,drinks_n:document.querySelectorAll('.cb-drink:checked').length,addons:f.addons,location:location};})()
+      booking:(function(){var f=cbOrderFields();return {pkg:cbSelectedPkg,guests:guests,xhours:xh,date:date,pay_type:payType,drinks_n:document.querySelectorAll('.cb-drink:checked').length,addons:f.addons,location:location,zip:evZip};})()
     };
     var resp=await fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     var data=await resp.json();
@@ -755,7 +757,7 @@ async function cbSubmit(){
   }
   function next(){
     var v=function(id){var e=$(id);return e?String(e.value||'').trim():'';};
-    var t=!v('cb-date')||!v('cb-time')?$('cb-date'):(!v('cb-name')||!v('cb-email')||!v('cb-location'))?$('cb-name'):$('cb-details');
+    var t=!v('cb-date')||!v('cb-time')?$('cb-date'):(!v('cb-name')||!v('cb-email')||!v('cb-location')||!v('cb-zip'))?$('cb-name'):$('cb-details');
     var s=t&&(t.closest('.field')||t);try{(s||t).scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
     if(t&&t.tagName==='INPUT')setTimeout(function(){try{t.focus({preventScroll:true});}catch(e){}},400);
   }
