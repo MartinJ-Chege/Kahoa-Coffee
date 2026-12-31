@@ -37,7 +37,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-he
 .sum-row span:last-child{text-align:right;color:#fff;}
 .sum-total{display:flex;justify-content:space-between;gap:16px;padding:10px 0 0;font-size:13px;font-weight:700;color:var(--gold);}
 .sum-note{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;margin-top:10px;}
-.edit-link{display:inline-block;margin-top:12px;font-size:12px;color:var(--gold);text-decoration:none;font-weight:600;}
+.ba-back{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:none;border:1px solid rgba(212,168,67,.55);color:var(--gold);border-radius:6px;padding:11px 18px;min-height:44px;font:600 13px Montserrat,sans-serif;letter-spacing:.3px;text-decoration:none;cursor:pointer}.ba-back:hover{background:rgba(212,168,67,.1)}.ba-back-row{text-align:center;margin-top:16px}#ba-edit.ba-back{margin-top:14px}#ba-back-top{margin-bottom:8px}.edit-link{display:inline-block;margin-top:12px;font-size:12px;color:var(--gold);text-decoration:none;font-weight:600;}
 .terms-box{max-height:340px;overflow-y:auto;background:rgba(0,0,0,0.25);border:1px solid rgba(212,168,67,0.12);padding:16px 18px;font-size:12px;line-height:1.75;color:rgba(255,255,255,0.72);margin-bottom:18px;}
 .terms-box h3{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold);font-weight:600;margin:16px 0 6px;}
 .terms-box h3:first-child{margin-top:0;}
@@ -57,6 +57,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-he
 </head>
 <body>
 <div class=wrap>
+  <a class=ba-back id=ba-back-top href="#" style="display:none">&larr; Back to edit my booking</a>
   <div class=logo><img src=/kahoalogo.webp alt="Kahoa Coffee"></div>
   <div class=hero>
     <div><span class=badge id=ba-badge>Service Agreement</span></div>
@@ -75,7 +76,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-he
   <div class=card>
     <div class=sec-label id=ba-summary-label>Your Booking</div>
     <div id=ba-summary></div>
-    <a class=edit-link id=ba-edit href="#">&larr; Change my order</a>
+    <a class=ba-back id=ba-edit href="#">&larr; Back to edit my booking</a>
   </div>
 
   <div class=card id=ba-keg-card style=display:none>
@@ -213,6 +214,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-he
     <div class=field><label>Type Your Full Name To Sign *</label><input id=ba-signature placeholder="Type your full legal name" autocomplete=name aria-label="Type Your Full Name To Sign"></div>
     <div id=ba-err></div>
     <button type=submit class=sign-btn id=ba-submit>Sign &amp; Continue To Payment</button>
+    <div class=ba-back-row><a class=ba-back data-ba-back href="#">&larr; Forgot something? Back to edit</a></div>
   </div>
   </form>
 
@@ -441,6 +443,7 @@ $("ba-form").addEventListener("submit",function(e){
 
 initPage();
 </script>
+<script id="k7-ba-back">(function(){var framed=false;try{framed=window.self!==window.top}catch(e){framed=true}var edit=document.getElementById("ba-edit"),top=document.getElementById("ba-back-top");if(!edit)return;var href=edit.getAttribute("href");var links=[edit,top].concat([].slice.call(document.querySelectorAll("[data-ba-back]")));links.forEach(function(a){if(!a)return;if(a!==edit)a.setAttribute("href",href);a.addEventListener("click",function(e){if(framed){e.preventDefault();try{parent.postMessage({kahoa:"ba-back"},location.origin)}catch(x){}}})});if(top&&!framed&&href&&href!=="#")top.style.display=""})();</script>
 <script src="/kahoa-track.js?v=3" defer></script>
 </body>
 </html>
