@@ -14,7 +14,7 @@ FONTS = ('<link href=https://fonts.googleapis.com rel=preconnect><link crossorig
          '<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" media=print onload="this.media=\'all\'"><noscript><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap"></noscript>\n')
 
 PKG_TABLE = ('<table><tr><th>Package</th><th>Price</th><th>What you get</th></tr>'
-  '<tr><td><strong>Coffee Break</strong></td><td>$500</td><td>1 hour, up to about 30 guests, 1 barista. Drip coffee, hot cocoa and Kenyan tea with our house syrups.</td></tr>'
+  '<tr><td><strong>Coffee Break</strong></td><td>$500</td><td>1 hour, up to about 30 guests, 1 barista. Drip coffee, hot cocoa and Kenyan tea with whole milk, oat milk and our house syrups.</td></tr>'
   '<tr><td><strong>Essentials</strong></td><td>$750</td><td>2 hours, about 50 guests, 1 barista. Espresso bar plus Kifaru Spice Cold Brew on tap, 1 signature drink.</td></tr>'
   '<tr><td><strong>Premium</strong></td><td>$1,100</td><td>3 hours, about 100 guests, 2 baristas. Full espresso bar, Kifaru Spice Cold Brew or Nitro on tap, 2 signature drinks, custom menu cards.</td></tr>'
   '<tr><td><strong>Full Experience</strong></td><td>$1,850</td><td>4+ hours, 150+ guests, 2 to 3 baristas. Cold brew or nitro on tap, co-branded cart and signage, latte art printer, 3 signature drinks.</td></tr></table>'
