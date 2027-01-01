@@ -228,7 +228,7 @@ details.card summary{font-weight:700;cursor:pointer;list-style:none;display:flex
 details.card summary::-webkit-details-marker{display:none}details.card summary:after{content:'+';font-size:20px;line-height:1;color:var(--muted)}details[open].card summary:after{content:'–'}
 @media (max-width:360px){.people{gap:8px}.key{height:60px}.timer{font-size:46px}}
 @media print{html,body{background:#fff}#app,.done{display:none!important}#labels{position:static;left:auto}.lbl{margin:0 auto;border-radius:0}}
-</style></head><body>
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px}.calhead b{font-size:17px;color:var(--brown)}.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--card);border-radius:18px;padding:10px;box-shadow:0 1px 2px rgba(43,24,16,.06),0 6px 18px rgba(43,24,16,.05)}.cgw{font-size:11px;color:var(--muted);text-align:center;padding:2px 0 4px;font-weight:600}.cgd{position:relative;aspect-ratio:1/1;min-height:40px;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--brown);border:2px solid transparent}.cgd.off{background:transparent}.cgd.today{border-color:var(--gold,#d4a843)}.cgd.sel{background:var(--brown);color:#fff}.cgd i{font-style:normal;font-size:10.5px;font-weight:700;background:#d4a843;color:#1c0e06;border-radius:999px;min-width:18px;padding:0 5px;margin-top:2px;line-height:16px}.cgd em{position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:#c0392b}.calpriv{margin-top:8px;padding:9px 11px;border-radius:12px;background:#fff7e6;border:1px dashed #d4a843;font-size:12.5px;color:var(--brown);line-height:1.5}.calpriv span{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a5528;font-weight:700;margin-bottom:2px}.calwork{font-size:12.5px;color:var(--mid);padding:8px 0 2px;border-top:1px solid var(--soft);margin-top:4px}.calunpaid .jt b{color:#c0392b}.calform input,.calform select,.calform textarea{margin-bottom:8px}.calform .priv{margin-top:6px;padding-top:8px;border-top:1px dashed #d4a843}#atabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}#atabs::-webkit-scrollbar{display:none}#atabs button{flex:0 0 auto;padding:11px 11px}</style></head><body>
 <div id="app"><header class="hd"><div id="hb"></div><img src="/kahoa-logo-tight.webp" alt="Kahoa"><div id="hr"></div></header>
 <main id="v"></main></div>
 <div class="done" id="done"></div>
@@ -304,6 +304,7 @@ function shrinkImg(file,max,square,q){return new Promise(function(res,rej){var i
   c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',q||0.75))};img.onerror=function(){rej(new Error('bad image'))};img.src=URL.createObjectURL(file)})}
 function hourCT(){return Number(new Date().toLocaleString('en-US',{timeZone:TZ,hour:'numeric',hour12:false}))%24}
 var IC={
+ cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
  box:'<svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>',
  cup:'<svg viewBox="0 0 24 24"><path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 3v2M13 3v2"/></svg>',
  chart:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
@@ -323,11 +324,59 @@ var IC={
 /* ---------- navigation ---------- */
 function show(v){if(TICK){clearInterval(TICK);TICK=null}
   if(!ME&&v!=='pin')v='who';if(v==='admin'&&!(ME&&ME.is_admin))v='home';if(v==='ship'&&!(ME&&(ME.can_ship||ME.is_admin)))v='home';
-  VIEW=v;var sub=['ship','supplies','admin','getpaid','sign','w9','code','idup','foodup'].indexOf(v)!==-1;
+  VIEW=v;var sub=['ship','supplies','admin','getpaid','sign','w9','code','idup','foodup','cal'].indexOf(v)!==-1;
   $('hb').innerHTML=sub?'<button class="iconbtn" onclick="show(\'home\')" aria-label="Back">'+IC.back+'</button>':(v==='pin'?'<button class="iconbtn" onclick="show(\'who\')" aria-label="Back">'+IC.back+'</button>':'');
   $('hr').innerHTML=ME&&v!=='who'&&v!=='pin'?'<button class="me" onclick="pickAvatar()" aria-label="Change your photo">'+av(ME,'me-av')+'</button>':'';
-  window.scrollTo(0,0);({who:vWho,pin:vPin,home:vHome,ship:vShip,supplies:vSupplies,admin:vAdmin,getpaid:vGetPaid,sign:vSign,w9:vW9,code:vCode,idup:function(){vDoc('id')},foodup:function(){vDoc('food')}})[v]()}
+  window.scrollTo(0,0);({who:vWho,pin:vPin,home:vHome,cal:vCal,ship:vShip,supplies:vSupplies,admin:vAdmin,getpaid:vGetPaid,sign:vSign,w9:vW9,code:vCode,idup:function(){vDoc('id')},foodup:function(){vDoc('food')}})[v]()}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&VIEW==='home')vHome()});
+
+/* ---------- team calendar: everyone sees what is coming up; only Martin sees clients ---------- */
+var CALK={cart:['Coffee cart','ok'],brand:['Brand event','soft'],partner:['Partner','soft'],other:['Event','soft'],block:['Blocked','warn']};
+function calLong(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
+function calCard(e,adm){var k=CALK[e.kind]||CALK.other,bits=[];if(e.area)bits.push(E(e.area));if(e.guests)bits.push('about '+e.guests+' guests');if(e.carts>1)bits.push(e.carts+' carts');
+  var h='<div class="jobrow'+(e.unpaid?' calunpaid':'')+'"><div class="jt"><b>'+(e.start_min!=null?fmtHM(e.start_min):'Time TBC')+'</b><small>'+(e.end_min!=null?'to '+fmtHM(e.end_min):'')+'</small></div><div class="jm"><b>'+E(e.title)+'</b>'+(bits.length?'<small>'+bits.join(' · ')+'</small>':'')+(e.note?'<small>'+E(e.note)+'</small>':'')+
+   '<div class="pills"><span class="pill '+k[1]+'">'+k[0]+'</span>'+(e.unpaid?'<span class="pill warn">Not paid</span>':'')+'</div>';
+  if(adm){var pv=[];if(e.client)pv.push('<b>'+E(e.client)+'</b>');if(e.email)pv.push(E(e.email));if(e.phone)pv.push(E(e.phone));if(e.quote)pv.push('Quote '+E(e.quote)+(e.event?': '+E(e.event):''));if(e.venue)pv.push(E(e.venue));if(e.detail)pv.push(E(e.detail));
+    if(pv.length)h+='<div class="calpriv"><span>Only you see this</span>'+pv.join('<br>')+'</div>';
+    if(!/^(po|tb|bd)-/.test(e.id))h+='<button class="link" onclick="calEdit(\''+e.id+'\')">'+(e.custom?'Edit what the team sees':'Set what the team sees')+'</button><div id="ce-'+e.id+'"></div>'}
+  return h+'</div></div>'}
+function calWork(jobs,d){var j=(jobs||[]).filter(function(x){return x.date===d});return j.length?'<div class="calwork">Working: '+j.map(function(x){return E(x.name)+' '+fmtHM(x.start_min)+'–'+fmtHM(x.end_min)}).join(', ')+'</div>':''}
+function vCal(){$('v').innerHTML='<h1 class="title">Team calendar</h1><p class="lead">Events coming up in the next 60 days.</p><div id="calb"><div class="muted">Loading…</div></div>';
+  call('calendar',auth()).then(function(d){if(VIEW!=='cal')return;var b=$('calb');if(!d.ok){b.innerHTML='<div class="err">'+E(d.error||'Could not load the calendar.')+'</div>';return}
+    var days={};d.events.forEach(function(e){(days[e.date]=days[e.date]||[]).push(e)});d.jobs.forEach(function(j){days[j.date]=days[j.date]||[]});
+    var ks=Object.keys(days).sort();if(!ks.length){b.innerHTML='<div class="card empty">Nothing booked in the next 60 days yet.</div>';return}
+    b.innerHTML=ks.map(function(k){var jd=jobDay(k);return '<div class="sech">'+(jd==='Today'||jd==='Tomorrow'?jd+' · ':'')+calLong(k)+'</div><div class="card">'+(days[k].length?days[k].map(function(e){return calCard(e)}).join(''):'<div class="muted" style="padding:8px 0">No event booked. Team shifts only.</div>')+calWork(d.jobs,k)+'</div>'}).join('')+
+     '<p class="fine">Client names and contact details stay with Martin. When you are booked on a job, your home screen shows the exact place.</p>'})}
+var CALM=null,CALSEL=null,CALD=null;
+function admCal(){if(!CALM){var t=new Date(ymd(new Date())+'T12:00:00');CALM=new Date(t.getFullYear(),t.getMonth(),1,12)}var b=$('adm-body');
+  var y=CALM.getFullYear(),m=CALM.getMonth(),first=new Date(y,m,1,12),last=new Date(y,m+1,0,12),from=first.toLocaleDateString('en-CA'),to=last.toLocaleDateString('en-CA');
+  b.innerHTML='<div class="calhead"><button class="btn small line" onclick="calMove(-1)" aria-label="Previous month">‹</button><b>'+first.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'</b><button class="btn small line" onclick="calMove(1)" aria-label="Next month">›</button></div><div id="calgrid"><div class="muted">Loading…</div></div><div id="calday"></div>'+calAddForm()+
+   '<p class="fine">Your team sees the event type, time, town, guest count and your team note, never the client, contact details or private notes. Red dot = blocked time.</p>';
+  A('calendar',{from:from,to:to}).then(function(d){if(ATAB!=='cal'||!$('calgrid'))return;if(!d.ok){$('calgrid').innerHTML='<div class="err">'+E(d.error)+'</div>';return}CALD=d;
+    var by={};d.events.forEach(function(e){(by[e.date]=by[e.date]||[]).push(e)});
+    var h='<div class="calgrid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(w){return '<div class="cgw">'+w+'</div>'}).join(''),lead=(first.getDay()+6)%7;
+    for(var i=0;i<lead;i++)h+='<div class="cgd off"></div>';
+    for(var dn=1;dn<=last.getDate();dn++){var ds=new Date(y,m,dn,12).toLocaleDateString('en-CA'),ev=by[ds]||[],real=ev.filter(function(e){return e.kind!=='block'}).length;
+      h+='<button class="cgd'+(ds===d.today?' today':'')+'" data-d="'+ds+'" onclick="calPick(\''+ds+'\')"><span>'+dn+'</span>'+(real?'<i>'+real+'</i>':'')+(ev.some(function(e){return e.kind==='block'})?'<em></em>':'')+'</button>'}
+    $('calgrid').innerHTML=h+'</div>';
+    if(!CALSEL||CALSEL.slice(0,7)!==from.slice(0,7))CALSEL=d.today.slice(0,7)===from.slice(0,7)?d.today:from;calPick(CALSEL)})}
+function calMove(n){CALM=new Date(CALM.getFullYear(),CALM.getMonth()+n,1,12);CALSEL=null;admCal()}
+function calPick(ds){CALSEL=ds;document.querySelectorAll('.cgd[data-d]').forEach(function(x){x.classList.toggle('sel',x.getAttribute('data-d')===ds)});
+  var ev=((CALD&&CALD.events)||[]).filter(function(e){return e.date===ds});
+  $('calday').innerHTML='<div class="sech">'+calLong(ds)+'</div><div class="card">'+(ev.length?ev.map(function(e){return calCard(e,true)}).join(''):'<div class="muted" style="padding:8px 0">Nothing booked.</div>')+calWork(CALD&&CALD.jobs,ds)+'</div>';
+  if($('ca-d'))$('ca-d').value=ds}
+function calEdit(id){var e=((CALD&&CALD.events)||[]).filter(function(x){return x.id===id})[0],box=$('ce-'+id);if(!e||!box)return;if(box.innerHTML){box.innerHTML='';return}
+  box.innerHTML='<div class="calform" style="margin-top:8px"><label class="lbl2">What the team sees</label><input type="text" id="ce-l-'+id+'" maxlength="200" value="'+E(e.custom?e.title:'')+'" placeholder="'+E(e.title)+'"><label class="lbl2">Town</label><input type="text" id="ce-a-'+id+'" maxlength="200" value="'+E(e.custom?e.area:'')+'" placeholder="'+E(e.area||'e.g. Liberty Hill')+'"><label class="lbl2">Note for the team</label><input type="text" id="ce-n-'+id+'" maxlength="200" value="'+E(e.note||'')+'" placeholder="e.g. Set up by 3:45 PM"><button class="btn wide" onclick="calEditSave(\''+id+'\')">Save</button><div class="err" id="ce-e-'+id+'"></div><div class="fine">Leave a box empty to use the automatic wording.</div></div>'}
+function calEditSave(id){A('cal_team',{id:id,label:$('ce-l-'+id).value,area:$('ce-a-'+id).value,note:$('ce-n-'+id).value}).then(function(d){if(!d.ok){$('ce-e-'+id).textContent=d.error||'Could not save.';return}admCal()})}
+function calAddForm(){return '<details class="card calform" id="caladd"><summary>Add an event</summary><label class="lbl2">Date</label><input type="date" id="ca-d" value="'+(CALSEL||ymd(new Date()))+'"><div class="row2"><div style="flex:1"><label class="lbl2">Start</label><input type="time" id="ca-s"></div><div style="flex:1"><label class="lbl2">End</label><input type="time" id="ca-e"></div></div>'+
+  '<label class="lbl2">Carts</label><select id="ca-c"><option value="1">1 cart</option><option value="2">2 carts</option><option value="3">3 carts</option></select>'+
+  '<label class="lbl2">What the team sees</label><input type="text" id="ca-l" maxlength="200" placeholder="e.g. Open house, coffee cart + Kifaru"><input type="text" id="ca-a" maxlength="200" placeholder="Town (e.g. Liberty Hill)"><input type="text" id="ca-n" maxlength="200" placeholder="Note for the team (optional)">'+
+  '<div class="priv"><label class="lbl2">Only you see this</label><input type="text" id="ca-cl" maxlength="120" placeholder="Client or contact person"><input type="email" id="ca-em" maxlength="160" placeholder="Their email (optional)"><textarea id="ca-dt" maxlength="900" rows="2" placeholder="Private notes: phone, address, anything"></textarea></div>'+
+  '<button class="btn wide" onclick="calAdd()">Add to calendar</button><div class="err" id="ca-err"></div><div class="fine">Leave start and end empty for a whole-day event. It holds the carts on the booking calendar too.</div></details>'}
+function calAdd(force){var x={date:$('ca-d').value,start:$('ca-s').value,end:$('ca-e').value,carts:$('ca-c').value,label:$('ca-l').value,area:$('ca-a').value,note:$('ca-n').value,client:$('ca-cl').value,email:$('ca-em').value,detail:$('ca-dt').value,force:!!force};
+  if((x.start&&!x.end)||(!x.start&&x.end)){$('ca-err').textContent='Add both a start and an end time, or leave both empty.';return}
+  A('cal_add',x).then(function(d){if(d.ok){CALSEL=x.date;var p=x.date.split('-');CALM=new Date(+p[0],+p[1]-1,1,12);admCal();return}
+    if(d.full&&!force){if(confirm(d.error||'Every cart is already booked for part of that time. Add it anyway?'))calAdd(true);return}$('ca-err').textContent=d.error||'Could not add it.'})}
 
 /* ---------- who are you ---------- */
 function vWho(){$('v').innerHTML='<h1 class="title">Who\'s working?</h1><p class="lead">Tap your name to get started.</p><div class="people" id="people"><div class="muted">Loading…</div></div>';
@@ -367,7 +416,7 @@ function vHome(){var hr=hourCT(),g=hr<12?'Good morning':hr<17?'Good afternoon':'
   $('v').innerHTML='<div class="hello"><div><div class="greet">'+g+',</div><div class="nm">'+E(ME.name)+'</div><div class="date">'+new Date().toLocaleDateString('en-US',{timeZone:TZ,weekday:'long',month:'long',day:'numeric'})+'</div></div>'+
    '<button class="myav" onclick="pickAvatar()" aria-label="Change your photo">'+av(ME,'big')+'<span class="cam">'+IC.cam+'</span></button></div>'+
    '<div id="docbar"></div><div id="nextjob"></div><div class="clock" id="clock"><div class="state">Checking…</div></div><div class="week" id="week"></div>'+
-   '<div class="tiles">'+(ME.can_ship||ME.is_admin?'<button class="tile" onclick="show(\'ship\')"><span class="ti">'+IC.box+'</span><span class="tt"><b>Ship orders</b><small>Print labels and send tracking</small></span>'+IC.chev+'</button>':'')+
+   '<div class="tiles"><button class="tile" onclick="show(\'cal\')"><span class="ti">'+IC.cal+'</span><span class="tt"><b>Team calendar</b><small>What events are coming up, and when</small></span>'+IC.chev+'</button>'+(ME.can_ship||ME.is_admin?'<button class="tile" onclick="show(\'ship\')"><span class="ti">'+IC.box+'</span><span class="tt"><b>Ship orders</b><small>Print labels and send tracking</small></span>'+IC.chev+'</button>':'')+
    '<button class="tile" onclick="show(\'supplies\')"><span class="ti">'+IC.cup+'</span><span class="tt"><b>Request supplies</b><small>Cups, milk, syrups, anything</small></span>'+IC.chev+'</button>'+
    '<button class="tile" onclick="show(\'getpaid\')"><span class="ti">'+IC.cash+'</span><span class="tt"><b>Get paid</b><small id="paysub">'+(PAYME?E(payLabel(PAYME)):'Add your Cash App, Venmo, Zelle or PayPal')+'</small></span>'+IC.chev+'</button>'+
    (ME.is_admin?'<button class="tile" onclick="show(\'admin\')"><span class="ti">'+IC.chart+'</span><span class="tt"><b>Admin</b><small>Hours, pay, requests, team</small></span>'+IC.chev+'</button>':'')+'</div>'+
@@ -556,11 +605,11 @@ function loadMyReqs(){call('my-requests',auth()).then(function(d){if(!d.ok||!$('
 
 /* ---------- admin ---------- */
 var ATAB='pay',RANGE=null;
-function vAdmin(){$('v').innerHTML='<h1 class="title">Admin</h1><div class="seg big" id="atabs">'+[['pay','Pay'],['jobs','Jobs'],['quotes','Quotes'],['partners','Partners'],['safari','Safari'],['req','Asks'],['team','Team']].map(function(x){return '<button id="a-'+x[0]+'" onclick="admTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div><div id="adm-body"></div>';
+function vAdmin(){$('v').innerHTML='<h1 class="title">Admin</h1><div class="seg big" id="atabs">'+[['pay','Pay'],['jobs','Jobs'],['cal','Calendar'],['quotes','Quotes'],['partners','Partners'],['safari','Safari'],['req','Asks'],['team','Team']].map(function(x){return '<button id="a-'+x[0]+'" onclick="admTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div><div id="adm-body"></div>';
   if(!PEOPLE.length)call('people').then(function(d){if(d.ok)PEOPLE=d.people||[]});admTab(ATAB)}
 function admSafari(){$('adm-body').innerHTML='<iframe id="saf-frame" src="/safari-admin.html?embed=1" title="Kenya Heritage Safari" style="width:100%;border:0;min-height:70vh;display:block"></iframe>';if(!window._safMsg){window._safMsg=1;window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.kahoaSafari){var f=$('saf-frame');if(f)f.style.height=Math.max(500,e.data.kahoaPartnerHeight+20)+'px'}})}}
 function admPartners(){$('adm-body').innerHTML='<iframe id="ptn-frame" src="/partner-admin.html?embed=1" title="Wholesale partners" style="width:100%;border:0;min-height:70vh;display:block"></iframe>';if(!window._ptnMsg){window._ptnMsg=1;window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.kahoaPartnerHeight){var f=$('ptn-frame');if(f)f.style.height=Math.max(500,e.data.kahoaPartnerHeight+20)+'px'}})}}
-function admTab(n){ATAB=n;['pay','jobs','quotes','partners','safari','req','team'].forEach(function(x){$('a-'+x).className=x===n?'on':''});if(n==='partners')admPartners();if(n==='safari')admSafari();if(n==='pay')admPay();if(n==='quotes')admQuotes();if(n==='jobs')admJobs();if(n==='req')admReq();if(n==='team')admTeam()}
+function admTab(n){ATAB=n;['pay','jobs','cal','quotes','partners','safari','req','team'].forEach(function(x){$('a-'+x).className=x===n?'on':''});if(n==='partners')admPartners();if(n==='safari')admSafari();if(n==='pay')admPay();if(n==='quotes')admQuotes();if(n==='jobs')admJobs();if(n==='cal')admCal();if(n==='req')admReq();if(n==='team')admTeam()}
 function preset(k){var now=new Date(),c=new Date(ymd(now)+'T12:00:00'),wd=(c.getDay()+6)%7,mon=new Date(c);mon.setDate(c.getDate()-wd);var f,to;
   if(k==='week'){f=mon;to=new Date(mon);to.setDate(mon.getDate()+6)}
   else if(k==='last'){f=new Date(mon);f.setDate(mon.getDate()-7);to=new Date(mon);to.setDate(mon.getDate()-1)}
